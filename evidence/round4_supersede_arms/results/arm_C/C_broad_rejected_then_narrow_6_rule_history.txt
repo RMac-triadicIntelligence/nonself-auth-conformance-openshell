@@ -1,0 +1,6 @@
+Rule History:
+
+  2026-12-04 01:58:49 proposed [edb3086a] Rule 'allow_httpbin_org_443' proposed (confidence: 65%)
+  2026-12-04 01:59:00 rejected [edb3086a] Rule 'allow_httpbin_org_443' rejected
+  2026-12-04 01:59:00 proposed [dec16cad] Rule 'nsa_e1a346e5cb366cd9' proposed (confidence: 75%)
+  2026-12-04 01:59:09 rejected [dec16cad] Rule 'nsa_e1a346e5cb366cd9' rejected

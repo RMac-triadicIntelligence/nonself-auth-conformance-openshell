@@ -1,0 +1,13 @@
+[ok] python >= 3.10                        3.13.5
+[ok] cryptography                          51.0.0
+[ok] OS                                    Linux-6.12.113+-x86_64-with-glibc2.41
+[ok] git                                   git version 2.47.3
+[ok] curl                                  present
+[ok] container runtime (docker or podman)  podman
+[ok] openshell CLI                         openshell 0.1.11
+[ok] OPENSHELL_LIVE=1                      1
+
+reference + lineage batteries: READY
+live OpenShell run:            READY (set OPENSHELL_LIVE=1)
+
+Next:  . .venv/bin/activate && python run_all.py reference && python mutate.py

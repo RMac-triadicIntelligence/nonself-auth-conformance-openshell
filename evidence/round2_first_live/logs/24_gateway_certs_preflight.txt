@@ -1,0 +1,15 @@
+$ generate-certs
+2026-12-03T20:35:31.231938Z  INFO openshell_server::certgen: PKI files created. dir=/home/box/.local/state/openshell/tls
+exit=0
+== tree
+/home/box/.local/state/openshell/tls/ca.crt
+/home/box/.local/state/openshell/tls/ca.key
+/home/box/.local/state/openshell/tls/client/tls.crt
+/home/box/.local/state/openshell/tls/client/tls.key
+/home/box/.local/state/openshell/tls/jwt/kid
+/home/box/.local/state/openshell/tls/jwt/public.pem
+/home/box/.local/state/openshell/tls/jwt/signing.pem
+/home/box/.local/state/openshell/tls/server/tls.crt
+/home/box/.local/state/openshell/tls/server/tls.key
+$ config preflight
+exit=0

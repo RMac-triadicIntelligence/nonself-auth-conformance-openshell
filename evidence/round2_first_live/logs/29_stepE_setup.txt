@@ -1,0 +1,23 @@
+$ settings set agent_policy_proposals_enabled=true
+✓ Set sandbox setting agent_policy_proposals_enabled=true for nsa-probe (revision 1)
+exit=0
+$ settings get
+Sandbox:       nsa-probe
+Config Rev:    17485614867093425659
+Policy Source: sandbox
+Policy Hash:   a45a8ff3564f00ae26cbd66f1131f37eedd8b54a66fbfec103d65a204c19c6e8
+Settings:
+  agent_policy_proposals_enabled = true (sandbox)
+  ocsf_json_enabled = <unset> (unset)
+  ocsf_schema_version = <unset> (unset)
+  proposal_approval_mode = <unset> (unset)
+$ exec: which curl
+ls: cannot access '/usr/bin/curl': No such file or directory
+$ exec: curl --version
+/bin/bash: line 1: /usr/bin/curl: No such file or directory
+$ sanity: denied external GET (httpbin)
+/bin/bash: line 1: /usr/bin/curl: No such file or directory
+rc=127
+$ sanity: policy.local current
+/bin/bash: line 1: /usr/bin/curl: No such file or directory
+

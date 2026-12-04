@@ -1,0 +1,89 @@
+### self_reject_mechanistic_if_already_covered (pending-only)
+  1433	/// If the just-submitted mechanistic chunk targets a `(host, port, binary)`
+  1434	/// already covered by an approved `agent_authored` chunk, auto-reject the
+  1435	/// mechanistic chunk on arrival. The agent has already handled this access
+  1436	/// decision; the mechanistic draft would only add approval-queue noise.
+  1437	///
+  1438	/// `agent_authored` submissions are NEVER self-rejected — that path remains
+  1439	/// open for refinement. Only the mechanistic side is asymmetric.
+  1440	async fn self_reject_mechanistic_if_already_covered(
+  1441	    state: &Arc<ServerState>,
+  1442	    sandbox: &Sandbox,
+  1443	    new_chunk_id: &str,
+  1444	    host: &str,
+  1445	    port: i32,
+  1446	    binary: &str,
+  1447	) {
+  1448	    if host.is_empty() || port == 0 || binary.is_empty() {
+  1449	        return;
+  1450	    }
+  1451	    let sandbox_id = sandbox.object_id();
+  1452	
+  1453	    // `put_draft_chunk` dedups mechanistic submissions on `(host, port,
+  1454	    // binary)` and returns the id of whatever row now owns that key. On a
+  1455	    // dedup hit that id belongs to a pre-existing row, which may already be
+  1456	    // `approved`. Self-reject must only fire on a genuinely fresh, still
+  1457	    // `pending` submission: flipping a non-pending row here would move an
+  1458	    // already-decided chunk to `rejected` with no human action, and because
+  1459	    // this path never un-merges the rule (unlike the human reject handler),
+  1460	    // the live policy would keep enforcing an access the ledger now reports as
+  1461	    // revoked.
+  1462	    let incoming = match state.store.get_draft_chunk(new_chunk_id).await {
+  1463	        Ok(Some(chunk)) if chunk.status == "pending" => chunk,
+  1464	        Ok(_) => return,
+  1465	        Err(err) => {
+  1466	            warn!(
+  1467	                sandbox_id = %sandbox_id,
+  1468	                chunk_id = %new_chunk_id,
+  1469	                error = %err,
+  1470	                "self-reject status check failed; mechanistic chunk remains pending"
+  1471	            );
+  1472	            return;
+  1473	        }
+  1474	    };
+  1475	
+  1476	    let approved = match state
+  1477	        .store
+  1478	        .list_draft_chunks(sandbox_id, Some("approved"))
+  1479	        .await
+  1480	    {
+  1481	        Ok(records) => records,
+  1482	        Err(err) => {
+  1483	            warn!(
+  1484	                sandbox_id = %sandbox_id,
+  1485	                error = %err,
+  1486	                "approved-chunk scan for self-reject failed; mechanistic chunk remains pending"
+  1487	            );
+  1488	            return;
+  1489	        }
+  1490	    };
+  1491	
+  1492	    // If any *other* approved chunk for this sandbox already targets the same
+  1493	    // (host, port, binary), the mechanistic submission is redundant. Excluding
+  1494	    // `new_chunk_id` is load-bearing: the dedup upsert can alias the incoming
+  1495	    // id onto an approved row for this endpoint, and without the exclusion that
+  1496	    // row would be found as its own "covering" chunk and reject itself.
+  1497	    let covered_by = approved
+  1498	        .iter()
+  1499	        .find(|c| c.id != new_chunk_id && c.host == host && c.port == port && c.binary == binary);
+  1500	    let Some(covering) = covered_by else {
+  1501	        return;
+  1502	    };
+  1503	
+  1504	    let reason = format!(
+  1505	        "already covered by approved chunk {} (agent_authored or prior auto-approval)",
+  1506	        covering.id
+  1507	    );
+  1508	    match state
+  1509	        .store
+  1510	        .conditionally_reject_draft_chunk(new_chunk_id, current_time_ms(), &reason)
+  1511	        .await
+  1512	    {
+  1513	        Ok(true) => {
+  1514	            info!(
+  1515	                sandbox_id = %sandbox_id,
+  1516	                chunk_id = %new_chunk_id,
+  1517	                covering_chunk = %covering.id,
+  1518	                host = %host,
+  1519	                port = port,
+  1520	                binary = %binary,

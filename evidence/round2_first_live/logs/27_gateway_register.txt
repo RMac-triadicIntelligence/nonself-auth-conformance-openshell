@@ -1,0 +1,20 @@
+$ gateway add
+✓ Gateway 'openshell' added and set as active
+  Endpoint: https://127.0.0.1:17670
+  Type: local
+✓ TLS certificates present
+exit=0
+$ gateway select
+✓ Active gateway set to 'openshell'
+$ gateway list
+  NAME       ENDPOINT                 TYPE   SOURCE  AUTH
+* openshell  https://127.0.0.1:17670  local  user    mtls
+$ status
+Server Status
+
+  Gateway: openshell
+  Server: https://127.0.0.1:17670
+  Status: Connected
+  Authentication: Authenticated (mTLS transport)
+  Version: 0.1.11
+exit=0

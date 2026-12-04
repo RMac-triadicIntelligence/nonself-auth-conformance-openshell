@@ -1,0 +1,3 @@
+# Only dependency. The reference adapter and the lineage batteries use it.
+# The lineage batteries were frozen against cryptography 50.0.x on Python 3.12/3.13.
+cryptography>=42

@@ -1,0 +1,2 @@
+  NAME       ENDPOINT                 TYPE   SOURCE  AUTH
+* openshell  https://127.0.0.1:17670  local  user    mtls

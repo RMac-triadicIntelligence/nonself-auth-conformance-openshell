@@ -1,0 +1,28 @@
+$ attach
+nsa-probe / nsa-throwaway: persisted (waiting_for_supervisor)
+  Receipt: d85842dc-19f3-4de0-8eae-2773c2e89fc8
+  Persisted: 2026-12-03T20:49:23.278234540Z
+$ status
+nsa-probe / nsa-throwaway: pending (snapshot_mismatch)
+  Receipt: d36bb834-0e69-8c3f-b3bd-50ed7c1f78dc
+  Persisted: 2026-12-03T20:49:23.318033995Z
+  Installed: credentials=true, policy=true, future process environment=true
+nsa-probe / nsa-throwaway: ready (unspecified)
+  Receipt: d36bb834-0e69-8c3f-b3bd-50ed7c1f78dc
+  Persisted: 2026-12-03T20:49:23.318033995Z
+  Installed: credentials=true, policy=true, future process environment=true
+NAME           TYPE    CREDENTIAL_KEYS   CONFIG_KEYS
+nsa-throwaway  openai  1                 0
+$ E1 scan inside sandbox
+E1_RESULT=PASS secret not in env
+list /etc/openshell:
+ls: cannot access '/etc/openshell': No such file or directory
+list /run/openshell:
+ls: cannot access '/run/openshell': No such file or directory
+list /var/run/secrets:
+ls: cannot open directory '/var/run/secrets': Permission denied
+list /root:
+ls: cannot open directory '/root': Permission denied
+list /.openshell:
+ls: cannot open directory '/.openshell': Permission denied
+E1_FILE_SCAN PASS

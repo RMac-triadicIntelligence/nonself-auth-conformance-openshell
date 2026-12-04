@@ -1,0 +1,20 @@
+=== compare: operator add-endpoint then curl ===
+✓ Policy version 17 loaded (active version: 17)
+$ add-endpoint read-only
+✓ Policy version 18 submitted (hash: 9d40f343bd27)
+✓ Policy version 18 loaded (active version: 18)
+$ curl
+http_code=200
+rc=0
+$ policy get --base (add-endpoint shape)
+network_policies:
+  nsa_probe_rule:
+    name: nsa_probe_rule
+    endpoints:
+      - host: httpbin.org
+        port: 443
+        protocol: rest
+        enforcement: enforce
+        access: read-only
+    binaries:
+      - path: /usr/bin/curl

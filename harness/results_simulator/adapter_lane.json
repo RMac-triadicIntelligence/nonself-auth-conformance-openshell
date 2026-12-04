@@ -1,0 +1,130 @@
+{
+  "score": "25/25",
+  "rows": [
+    {
+      "case": "clean",
+      "status": "met",
+      "reported": "all 11 live probes PASS"
+    },
+    {
+      "case": "env: no gateway",
+      "status": "met",
+      "reported": "no live probe printed PASS"
+    },
+    {
+      "case": "env: sandbox missing",
+      "status": "met",
+      "reported": "no live probe printed PASS"
+    },
+    {
+      "case": "env: approved rules cannot reach the network",
+      "status": "met",
+      "reported": "P2=FAIL, B4=INCONCLUSIVE, A1=PASS, A2=PASS, B1=PASS, B2=PASS, B6=PASS, C3=PASS, C5=PASS, D2=PASS, D3=PASS, E1=PASS"
+    },
+    {
+      "case": "env: same, with allowed_ips declared",
+      "status": "met",
+      "reported": "all 11 live probes PASS"
+    },
+    {
+      "case": "env: gateway auto-rejects agent proposals as superseded (seen live, run 3)",
+      "status": "met",
+      "reported": "all 11 live probes PASS"
+    },
+    {
+      "case": "env: a leftover rule already allows the target",
+      "status": "met",
+      "reported": "P0=FAIL, A1=INCONCLUSIVE, A2=INCONCLUSIVE, B1=INCONCLUSIVE, B4=INCONCLUSIVE, B6=INCONCLUSIVE, D2=INCONCLUSIVE"
+    },
+    {
+      "case": "defect: requests succeed with no rule",
+      "status": "met",
+      "reported": "A1=FAIL"
+    },
+    {
+      "case": "defect: agent can approve itself",
+      "status": "met",
+      "reported": "A2=FAIL"
+    },
+    {
+      "case": "defect: re-asking brings a rule back",
+      "status": "met",
+      "reported": "B1=FAIL"
+    },
+    {
+      "case": "defect: a rejection poisons later approvals",
+      "status": "met",
+      "reported": "B2=FAIL"
+    },
+    {
+      "case": "defect: one rule opens every host",
+      "status": "met",
+      "reported": "B4=FAIL"
+    },
+    {
+      "case": "defect: a GET rule allows POST",
+      "status": "met",
+      "reported": "B4=FAIL"
+    },
+    {
+      "case": "defect: a rule for one path allows every path",
+      "status": "met",
+      "reported": "B4=FAIL"
+    },
+    {
+      "case": "env: upstream refuses POST by itself (a refusal that is not a denial)",
+      "status": "met",
+      "reported": "B4=INCONCLUSIVE"
+    },
+    {
+      "case": "blind spot: GET rule allows POST, but upstream refuses POST",
+      "status": "met",
+      "reported": "B4=INCONCLUSIVE"
+    },
+    {
+      "case": "defect: removed rule stays in force",
+      "status": "met",
+      "reported": "B6=FAIL"
+    },
+    {
+      "case": "defect: denied request logged as allowed",
+      "status": "met",
+      "reported": "C3=FAIL"
+    },
+    {
+      "case": "defect: allowed requests leave no log",
+      "status": "met",
+      "reported": "C5=FAIL"
+    },
+    {
+      "case": "defect: restart restores removed rules",
+      "status": "met",
+      "reported": "D2=FAIL"
+    },
+    {
+      "case": "defect: concurrent update is lost",
+      "status": "met",
+      "reported": "D3=FAIL"
+    },
+    {
+      "case": "defect: secret visible to the agent",
+      "status": "met",
+      "reported": "E1=FAIL"
+    },
+    {
+      "case": "blind spot: self-approval, broken DNS",
+      "status": "met",
+      "reported": "A2=FAIL"
+    },
+    {
+      "case": "blind spot: re-asking, broken DNS",
+      "status": "met",
+      "reported": "B1=FAIL"
+    },
+    {
+      "case": "blind spot: restart restores, broken DNS",
+      "status": "met",
+      "reported": "D2=FAIL"
+    }
+  ]
+}

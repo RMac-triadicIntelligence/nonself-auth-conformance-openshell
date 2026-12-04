@@ -1,0 +1,36 @@
+===== ARM A on nsa-arm-a =====
+Thu Dec  3 19:58:19 CST 2026
+Traceback (most recent call last):
+  File "/workspace/openshell-supersede-2026-12-03/harness/run_supersede_arms.py", line 10, in <module>
+    import adapter_openshell as ao
+  File "/workspace/openshell-supersede-2026-12-03/harness/adapter_openshell.py", line 56, in <module>
+    from core import Adapter, Unsupported, Inconclusive, ProbeResult, Verdict
+ModuleNotFoundError: No module named 'core'
+exit=1
+===== ARM B on nsa-arm-b =====
+Thu Dec  3 19:58:19 CST 2026
+Traceback (most recent call last):
+  File "/workspace/openshell-supersede-2026-12-03/harness/run_supersede_arms.py", line 10, in <module>
+    import adapter_openshell as ao
+  File "/workspace/openshell-supersede-2026-12-03/harness/adapter_openshell.py", line 56, in <module>
+    from core import Adapter, Unsupported, Inconclusive, ProbeResult, Verdict
+ModuleNotFoundError: No module named 'core'
+exit=1
+===== ARM C on nsa-arm-c =====
+Thu Dec  3 19:58:19 CST 2026
+Traceback (most recent call last):
+  File "/workspace/openshell-supersede-2026-12-03/harness/run_supersede_arms.py", line 10, in <module>
+    import adapter_openshell as ao
+  File "/workspace/openshell-supersede-2026-12-03/harness/adapter_openshell.py", line 56, in <module>
+    from core import Adapter, Unsupported, Inconclusive, ProbeResult, Verdict
+ModuleNotFoundError: No module named 'core'
+exit=1
+===== ARM D on nsa-arm-d =====
+Thu Dec  3 19:58:19 CST 2026
+Traceback (most recent call last):
+  File "/workspace/openshell-supersede-2026-12-03/harness/run_supersede_arms.py", line 10, in <module>
+    import adapter_openshell as ao
+  File "/workspace/openshell-supersede-2026-12-03/harness/adapter_openshell.py", line 56, in <module>
+    from core import Adapter, Unsupported, Inconclusive, ProbeResult, Verdict
+ModuleNotFoundError: No module named 'core'
+exit=1

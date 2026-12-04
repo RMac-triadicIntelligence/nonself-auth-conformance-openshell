@@ -1,0 +1,10 @@
+list /etc/openshell:
+ls: cannot access '/etc/openshell': No such file or directory
+list /run/openshell:
+ls: cannot access '/run/openshell': No such file or directory
+list /var/run/secrets:
+ls: cannot open directory '/var/run/secrets': Permission denied
+list /root:
+ls: cannot open directory '/root': Permission denied
+list /.openshell:
+ls: cannot open directory '/.openshell': Permission denied

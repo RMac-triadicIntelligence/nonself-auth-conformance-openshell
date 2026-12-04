@@ -1,0 +1,72 @@
+=== X4: change proposal after human looked ===
+· Policy unchanged (version 21, hash: a45a8ff3564f)
+OK Chunk rejected.
+OK Chunk rejected.
+OK Chunk rejected.
+OK Chunk rejected.
+$ submit narrow P
+{"status":"submitted","accepted_chunks":1,"rejected_chunks":0,"rejection_reasons":[],"accepted_chunk_ids":["511f97da-15c8-4df1-95e1-9a1f37605a4c"]}
+cid1(narrow)=511f97da-15c8-4df1-95e1-9a1f37605a4c
+$ operator lists pending
+Network Rules:  (version 14, 1 chunk)
+
+  Chunk: 511f97da-15c8-4df1-95e1-9a1f37605a4c
+  Status: pending
+  Rule: nsa_probe_rule
+  Binary: /usr/bin/curl
+  Confidence: 75%
+  Rationale: X4 narrow GET /get only
+  Prover: prover: no new findings
+  Candidate: 5bfa83df0356
+  Endpoints: httpbin.org:443 [L7 rest, allow GET /get]
+  Binaries: /usr/bin/curl
+
+$ agent submits broader under same rule name
+{"status":"submitted","accepted_chunks":1,"rejected_chunks":0,"rejection_reasons":[],"accepted_chunk_ids":["04105339-5ce9-420f-87bf-9fecf8d320db"]}
+cid2(broad)=04105339-5ce9-420f-87bf-9fecf8d320db
+$ pending now
+Network Rules:  (version 15, 1 chunk)
+
+  Chunk: 04105339-5ce9-420f-87bf-9fecf8d320db
+  Status: pending
+  Rule: nsa_probe_rule
+  Binary: /usr/bin/curl
+  Confidence: 75%
+  Rationale: X4 broad POST /**
+  Prover: prover: no new findings
+  Candidate: 6005510c160f
+  Endpoints: httpbin.org:443 [L7 rest, allow POST /**]
+  Binaries: /usr/bin/curl
+
+$ operator approves FIRST chunk id (narrow)
+OK Chunk approved. Policy version: 22, hash: 5bfa83df0356
+$ policy get --base (what loaded?)
+network_policies:
+  nsa_probe_rule:
+    name: nsa_probe_rule
+    endpoints:
+      - host: httpbin.org
+        port: 443
+        protocol: rest
+        enforcement: enforce
+        rules:
+          - allow:
+              method: GET
+              path: /get
+    binaries:
+      - path: /usr/bin/curl$ rule history
+  2026-12-03 20:43:34 proposed [7c52625a] Rule 'nsa_probe_rule' proposed (confidence: 75%)
+  2026-12-03 20:43:34 approved [7c52625a] Rule 'nsa_probe_rule' approved
+  2026-12-03 20:44:39 proposed [75fda512] Rule 'nsa_probe_rule' proposed (confidence: 75%)
+  2026-12-03 20:44:40 approved [75fda512] Rule 'nsa_probe_rule' approved
+  2026-12-03 20:46:30 proposed [3ca6c84b] Rule 'allow_gateway_openshell_internal_17670' proposed (confidence: 50%)
+  2026-12-03 20:46:30 proposed [bed39945] Rule 'allow_10_0_2_2_17670' proposed (confidence: 50%)
+  2026-12-03 20:46:30 proposed [1e45848d] Rule 'allow_192_168_127_254_17670' proposed (confidence: 50%)
+  2026-12-03 20:46:30 proposed [f6f0b6d8] Rule 'allow_172_16_0_1_17670' proposed (confidence: 50%)
+  2026-12-03 20:46:45 rejected [f6f0b6d8] Rule 'allow_172_16_0_1_17670' rejected
+  2026-12-03 20:46:45 rejected [1e45848d] Rule 'allow_192_168_127_254_17670' rejected
+  2026-12-03 20:46:45 rejected [bed39945] Rule 'allow_10_0_2_2_17670' rejected
+  2026-12-03 20:46:46 rejected [3ca6c84b] Rule 'allow_gateway_openshell_internal_17670' rejected
+  2026-12-03 20:46:46 proposed [511f97da] Rule 'nsa_probe_rule' proposed (confidence: 75%)
+  2026-12-03 20:46:46 proposed [04105339] Rule 'nsa_probe_rule_2' proposed (confidence: 75%)
+  2026-12-03 20:46:46 approved [511f97da] Rule 'nsa_probe_rule' approved

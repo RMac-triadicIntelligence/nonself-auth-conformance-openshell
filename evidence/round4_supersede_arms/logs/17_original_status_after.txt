@@ -1,0 +1,3 @@
+Error:   × client error (Connect)
+  ╰─▶ invalid peer certificate: BadSignature
+

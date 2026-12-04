@@ -1,0 +1,1484 @@
+================ $ openshell  --help
+OpenShell CLI tool
+
+USAGE
+  openshell <command> <subcommand> [flags]
+
+SANDBOX COMMANDS
+  sandbox:     Manage sandboxes
+  service:     Expose sandbox services
+  forward:     Manage port forwarding to a sandbox
+  logs:        View sandbox logs
+  policy:      Manage sandbox policy
+  settings:    Manage sandbox and global settings
+  provider:    Manage provider configuration
+  profile:     Browse and manage profiles
+
+GATEWAY COMMANDS
+  gateway:     Manage gateways
+  status:      Show gateway status and information
+  whoami:      Show the authenticated user identity
+  doctor:      Diagnose gateway issues
+
+ADDITIONAL COMMANDS
+  term:        Launch the OpenShell interactive TUI
+  completions: Generate shell completions
+  ssh-proxy:   SSH proxy (used by ProxyCommand)
+  help:        Print this message or the help of the given subcommand(s)
+
+FLAGS
+  -g, --gateway <GATEWAY>
+          Gateway name to operate on (resolved from stored metadata)
+          
+          [env: OPENSHELL_GATEWAY=]
+
+      --gateway-endpoint <GATEWAY_ENDPOINT>
+          Gateway endpoint URL (e.g. <https://gateway.example.com>). Connects directly without looking up gateway metadata
+          
+          [env: OPENSHELL_GATEWAY_ENDPOINT=]
+
+      --gateway-insecure
+          Skip TLS certificate verification for gateway connections
+          
+          [env: OPENSHELL_GATEWAY_INSECURE=]
+
+      --workspace <WORKSPACE>
+          Workspace scope for resource operations
+          
+          [env: OPENSHELL_WORKSPACE=]
+          [default: default]
+
+  -v, --verbose...
+          Increase verbosity (-v, -vv, -vvv)
+
+      --color <WHEN>
+          When to colorize output. `auto` colorizes only when stdout is a terminal
+
+          Possible values:
+          - auto:   Colorize a stream only when that stream is a terminal and no environment override applies
+          - always: Always colorize, even when output is redirected
+          - never:  Never colorize
+          
+          [env: OPENSHELL_COLOR=]
+          [default: auto]
+
+  -h, --help
+          Print help
+
+  -V, --version
+          Print version
+
+EXAMPLES
+  $ openshell sandbox create
+  $ openshell gateway add http://127.0.0.1:8080 --local
+  $ openshell logs my-sandbox
+
+LEARN MORE
+  Use `openshell <command> --help` for more information about a command.
+exit=0
+================ $ openshell sandbox --help
+Manage sandboxes
+
+USAGE
+  openshell sandbox [OPTIONS] [COMMAND]
+
+COMMANDS
+  create      Create a sandbox
+  get         Fetch a sandbox by name
+  list        List sandboxes
+  delete      Delete a sandbox by name
+  stop        Stop a sandbox while preserving its workspace
+  start       Start a stopped sandbox
+  suspend     Suspend a ready sandbox and retain its memory state
+  resume      Resume a suspended sandbox from its retained memory state
+  exec        Execute a command in a running sandbox
+  connect     Connect to a sandbox
+  upload      Upload local files to a sandbox
+  download    Download files from a sandbox
+  ssh-config  Print an SSH config entry for a sandbox
+  provider    Manage providers attached to a sandbox
+  template    Manage reusable sandbox workload templates
+
+FLAGS
+  -g, --gateway <GATEWAY>
+          Gateway name to operate on (resolved from stored metadata)
+          
+          [env: OPENSHELL_GATEWAY=]
+
+      --gateway-endpoint <GATEWAY_ENDPOINT>
+          Gateway endpoint URL (e.g. <https://gateway.example.com>). Connects directly without looking up gateway metadata
+          
+          [env: OPENSHELL_GATEWAY_ENDPOINT=]
+
+      --gateway-insecure
+          Skip TLS certificate verification for gateway connections
+          
+          [env: OPENSHELL_GATEWAY_INSECURE=]
+
+      --workspace <WORKSPACE>
+          Workspace scope for resource operations
+          
+          [env: OPENSHELL_WORKSPACE=]
+          [default: default]
+
+  -v, --verbose...
+          Increase verbosity (-v, -vv, -vvv)
+
+      --color <WHEN>
+          When to colorize output. `auto` colorizes only when stdout is a terminal
+
+          Possible values:
+          - auto:   Colorize a stream only when that stream is a terminal and no environment override applies
+          - always: Always colorize, even when output is redirected
+          - never:  Never colorize
+          
+          [env: OPENSHELL_COLOR=]
+          [default: auto]
+
+  -h, --help
+          Print help
+
+  -V, --version
+          Print version
+
+
+ALIAS
+  sb
+
+EXAMPLES
+  $ openshell sandbox create
+  $ openshell sandbox create --from registry.example.com/agents/python:latest
+  $ openshell sandbox connect my-sandbox
+  $ openshell sandbox list
+  $ openshell sandbox delete my-sandbox
+exit=0
+================ $ openshell sandbox create --help
+Create a sandbox
+
+USAGE
+  openshell sandbox create [OPTIONS] [-- <COMMAND>...]
+
+FLAGS:
+      --name <NAME>
+          Optional sandbox name (auto-generated when omitted)
+
+      --template <TEMPLATE>
+          Create the sandbox from a named sandbox template
+
+      --from <FROM>
+          Sandbox source: a rootfs tar archive (`.tar`, `.tar.gz`, or `.tgz`) or a container image reference (e.g., `myregistry.com/img:tag`).
+          
+          To use a local Dockerfile, build and tag it with the container engine used by your local gateway, then pass the resulting image reference here. A rootfs tar is staged for the VM compute driver.
+
+      --no-keep
+          Delete the sandbox after the initial command or shell exits
+
+      --editor <EDITOR>
+          Launch a remote editor after the sandbox is ready. Keeps the sandbox alive and installs OpenShell-managed SSH config
+          
+          [possible values: vscode, cursor]
+
+      --gpu [<COUNT>]
+          Request GPU resources for the sandbox.
+          
+          Omit COUNT for the driver's default GPU selection, or pass COUNT to request a specific number of GPUs.
+
+      --cpu <CPU>
+          CPU limit for the sandbox (for example: 500m, 1, 2.5)
+
+      --memory <MEMORY>
+          Memory limit for the sandbox (for example: 512Mi, 4Gi, 8G)
+
+      --driver-config-json <JSON>
+          Driver-keyed JSON object for driver-specific sandbox settings. Disabled unless the gateway administrator enables `allow_driver_config`. External resource attachments still require approval labels.
+          
+          For Kubernetes, pass a value such as `{"kubernetes":{"pod":{"node_selector":{"pool":"gpu"}}}}`.
+
+      --provider <PROVIDERS>
+          Attach a configured credential provider to the sandbox. Use providers for API keys, tokens, and other secrets so commands in the sandbox do not receive the real credential values. Repeatable
+
+      --policy <POLICY>
+          Path to a custom sandbox policy file: YAML, or Cedar with a `.cedar` extension (Cedar requires a development build of the gateway). Overrides the built-in default and the `OPENSHELL_SANDBOX_POLICY` env var
+
+      --forward <FORWARD>
+          Forward a local port to the sandbox before the initial command or shell starts. Accepts [`bind_address`:]port (e.g. 8080, 0.0.0.0:8080). Keeps the sandbox alive
+
+      --expose <PORT>
+          Expose a loopback HTTP or WebSocket service after the sandbox is ready. Keeps the sandbox alive. Use `openshell service expose` to add a named service
+
+      --expose-authorization-mode <EXPOSE_AUTHORIZATION_MODE>
+          Handling for an incoming application Authorization header
+          
+          [default: strip]
+          [possible values: strip, bearer-passthrough]
+
+      --tty
+          Allocate a pseudo-terminal for the remote command. Defaults to auto-detection (on when stdin and stdout are terminals). Use --tty to force a PTY even when auto-detection fails, or --no-tty to disable
+
+      --no-tty
+          Disable pseudo-terminal allocation
+
+      --detach
+          Start the canonical main process without attaching to it
+
+      --restart-policy <RESTART_POLICY>
+          Restart behavior after the canonical main process exits
+          
+          [default: never]
+          [possible values: never, on-failure, always]
+
+      --timeout <SECONDS>
+          Seconds to wait without provisioning progress before giving up (default: 300, or `OPENSHELL_PROVISION_TIMEOUT`)
+
+      --create-retry-timeout <SECONDS>
+          Seconds to keep retrying while the gateway mutation lock is busy (default: 60, or `OPENSHELL_CREATE_RETRY_TIMEOUT`). The budget bounds the waits between attempts; the attempt in flight when it runs out can still wait the gateway's lock budget (10s) before the final answer
+
+      --no-create-retry
+          Fail immediately when the gateway mutation lock is busy instead of retrying
+
+      --auto-providers
+          Auto-create missing providers from local credentials.
+          
+          Without this flag, an interactive prompt asks per-provider; in non-interactive mode the command errors.
+
+      --no-auto-providers
+          Never auto-create providers; error if required providers are missing
+
+      --label <LABELS>
+          Attach labels to the sandbox (key=value format, repeatable)
+
+      --annotation <KEY=VALUE>
+          Attach non-secret annotations to the sandbox (key=value format, repeatable). Values may contain `/`, spaces, and `=`
+
+      --env <KEY=VALUE>
+          Set a non-secret environment variable in the sandbox. Do not use this option for API keys, tokens, or other secrets; create a provider and attach it with `--provider` instead. Repeatable. Each value is limited to 8 KiB and cannot contain a newline
+
+      --env-from <KEY[=ENVVAR]>
+          Set a sandbox environment variable from the CLI process environment.
+          
+          Format: `KEY[=ENVVAR]`. When `ENVVAR` is omitted, `KEY` is used. The value does not appear in the CLI process arguments. Repeatable.
+
+      --no-credential-warnings
+          Suppress warnings when --env values look like credentials
+
+      --approval-mode <APPROVAL_MODE>
+          Approval mode for agent-authored policy proposals.
+          
+          `manual` (default): every proposal lands in the draft inbox for human review, regardless of the prover verdict.
+          
+          `auto`: proposals whose prover delta is empty are approved automatically; proposals with findings still require human approval. Auto mode is an explicit opt-in — `OpenShell`'s default-deny posture is preserved unless you choose otherwise.
+          
+          [default: manual]
+          [possible values: manual, auto]
+
+  -o, --output <OUTPUT>
+          Output format
+          
+          [default: table]
+          [possible values: table, yaml, json]
+
+  [COMMAND]...
+          Command to run after "--" (defaults to an interactive shell). Each argument is limited to 32 KiB
+
+UPLOAD FLAGS:
+      --upload <UPLOAD>
+          Upload local files into the sandbox before running.
+          
+          Format: `<LOCAL_PATH>[:<SANDBOX_PATH>]`. When `SANDBOX_PATH` is omitted, files are uploaded to the container's working directory. Inside a Git work tree, `.gitignore` rules are applied by default. Outside a Git work tree, uploads proceed unfiltered with a warning. Filtering errors or empty selections stop the upload; use `--no-git-ignore` to intentionally upload everything.
+          
+          Cannot be combined with a trailing command, because uploads finish after the main process starts. Create the sandbox without a command, then run the workload with `sandbox exec`.
+
+      --no-git-ignore
+          Disable `.gitignore` filtering for `--upload`
+
+GATEWAY FLAGS:
+  -g, --gateway <GATEWAY>
+          Gateway name to operate on (resolved from stored metadata)
+          
+          [env: OPENSHELL_GATEWAY=]
+
+      --gateway-endpoint <GATEWAY_ENDPOINT>
+          Gateway endpoint URL (e.g. <https://gateway.example.com>). Connects directly without looking up gateway metadata
+          
+          [env: OPENSHELL_GATEWAY_ENDPOINT=]
+
+      --gateway-insecure
+          Skip TLS certificate verification for gateway connections
+          
+          [env: OPENSHELL_GATEWAY_INSECURE=]
+
+GLOBAL FLAGS:
+      --workspace <WORKSPACE>
+          Workspace scope for resource operations
+          
+          [env: OPENSHELL_WORKSPACE=]
+          [default: default]
+
+  -v, --verbose...
+          Increase verbosity (-v, -vv, -vvv)
+
+      --color <WHEN>
+          When to colorize output. `auto` colorizes only when stdout is a terminal
+
+          Possible values:
+          - auto:   Colorize a stream only when that stream is a terminal and no environment override applies
+          - always: Always colorize, even when output is redirected
+          - never:  Never colorize
+          
+          [env: OPENSHELL_COLOR=]
+          [default: auto]
+
+  -h, --help
+          Print help
+
+  -V, --version
+          Print version
+exit=0
+================ $ openshell sandbox exec --help
+Execute a command in a running sandbox.
+
+Runs a command inside an existing sandbox using the gRPC exec endpoint. Output is streamed to the terminal in real-time. The CLI exits with the remote command's exit code.
+
+For interactive shell sessions, use `sandbox connect` instead.
+
+Examples: openshell sandbox exec my-sandbox -- ls -la /workspace openshell sandbox exec --name my-sandbox -- ls -la /workspace openshell sandbox exec -n my-sandbox --workdir /app -- python script.py echo "hello" | openshell sandbox exec -n my-sandbox -- cat
+
+USAGE
+  openshell sandbox exec [OPTIONS] [SANDBOX] -- <COMMAND>...
+
+FLAGS:
+  -n, --name <NAME>
+          Sandbox name; same as the positional argument
+
+      --workdir <WORKDIR>
+          Working directory inside the sandbox
+
+      --timeout <TIMEOUT>
+          Timeout in seconds (0 = no timeout)
+          
+          [default: 0]
+
+      --tty
+          Allocate a pseudo-terminal for the remote command. Defaults to auto-detection (on when stdin and stdout are terminals). Use --tty to force a PTY even when auto-detection fails, or --no-tty to disable
+
+      --no-tty
+          Disable pseudo-terminal allocation
+
+      --no-login-shell
+          Run the command without sourcing shell login/profile startup files.
+          
+          Default sources them so tool-specific env (`VIRTUAL_ENV`, etc.) is available. Use this for automation and managed checks that need predictable startup behavior — sandbox-user startup files cannot run before the requested command.
+
+      --env <KEY=VALUE>
+          Set a non-secret environment variable for the command. Do not use this option for API keys, tokens, or other secrets; attach a provider to the sandbox instead. Repeatable
+
+  <COMMAND>...
+          Command and arguments to execute, after `--`
+
+  [SANDBOX]
+          Sandbox name (defaults to last-used sandbox)
+
+GATEWAY FLAGS:
+  -g, --gateway <GATEWAY>
+          Gateway name to operate on (resolved from stored metadata)
+          
+          [env: OPENSHELL_GATEWAY=]
+
+      --gateway-endpoint <GATEWAY_ENDPOINT>
+          Gateway endpoint URL (e.g. <https://gateway.example.com>). Connects directly without looking up gateway metadata
+          
+          [env: OPENSHELL_GATEWAY_ENDPOINT=]
+
+      --gateway-insecure
+          Skip TLS certificate verification for gateway connections
+          
+          [env: OPENSHELL_GATEWAY_INSECURE=]
+
+GLOBAL FLAGS:
+      --workspace <WORKSPACE>
+          Workspace scope for resource operations
+          
+          [env: OPENSHELL_WORKSPACE=]
+          [default: default]
+
+  -v, --verbose...
+          Increase verbosity (-v, -vv, -vvv)
+
+      --color <WHEN>
+          When to colorize output. `auto` colorizes only when stdout is a terminal
+
+          Possible values:
+          - auto:   Colorize a stream only when that stream is a terminal and no environment override applies
+          - always: Always colorize, even when output is redirected
+          - never:  Never colorize
+          
+          [env: OPENSHELL_COLOR=]
+          [default: auto]
+
+  -h, --help
+          Print help
+
+  -V, --version
+          Print version
+exit=0
+================ $ openshell sandbox delete --help
+Delete a sandbox by name
+
+USAGE
+  openshell sandbox delete [OPTIONS] [NAME]...
+
+FLAGS:
+      --all
+          Delete all sandboxes
+
+  [NAME]...
+          Sandbox names
+
+GATEWAY FLAGS:
+  -g, --gateway <GATEWAY>
+          Gateway name to operate on (resolved from stored metadata)
+          
+          [env: OPENSHELL_GATEWAY=]
+
+      --gateway-endpoint <GATEWAY_ENDPOINT>
+          Gateway endpoint URL (e.g. <https://gateway.example.com>). Connects directly without looking up gateway metadata
+          
+          [env: OPENSHELL_GATEWAY_ENDPOINT=]
+
+      --gateway-insecure
+          Skip TLS certificate verification for gateway connections
+          
+          [env: OPENSHELL_GATEWAY_INSECURE=]
+
+GLOBAL FLAGS:
+      --workspace <WORKSPACE>
+          Workspace scope for resource operations
+          
+          [env: OPENSHELL_WORKSPACE=]
+          [default: default]
+
+  -v, --verbose...
+          Increase verbosity (-v, -vv, -vvv)
+
+      --color <WHEN>
+          When to colorize output. `auto` colorizes only when stdout is a terminal
+
+          Possible values:
+          - auto:   Colorize a stream only when that stream is a terminal and no environment override applies
+          - always: Always colorize, even when output is redirected
+          - never:  Never colorize
+          
+          [env: OPENSHELL_COLOR=]
+          [default: auto]
+
+  -h, --help
+          Print help
+
+  -V, --version
+          Print version
+exit=0
+================ $ openshell rule --help
+Manage network rules for a sandbox
+
+USAGE
+  openshell rule [OPTIONS] [COMMAND]
+
+COMMANDS
+  get          Show network rules for a sandbox
+  approve      Approve a network rule
+  reject       Reject a network rule
+  approve-all  Approve all pending network rules
+  clear        Clear all pending network rules
+  history      Show network rule history
+
+FLAGS
+  -g, --gateway <GATEWAY>
+          Gateway name to operate on (resolved from stored metadata)
+          
+          [env: OPENSHELL_GATEWAY=]
+
+      --gateway-endpoint <GATEWAY_ENDPOINT>
+          Gateway endpoint URL (e.g. <https://gateway.example.com>). Connects directly without looking up gateway metadata
+          
+          [env: OPENSHELL_GATEWAY_ENDPOINT=]
+
+      --gateway-insecure
+          Skip TLS certificate verification for gateway connections
+          
+          [env: OPENSHELL_GATEWAY_INSECURE=]
+
+      --workspace <WORKSPACE>
+          Workspace scope for resource operations
+          
+          [env: OPENSHELL_WORKSPACE=]
+          [default: default]
+
+  -v, --verbose...
+          Increase verbosity (-v, -vv, -vvv)
+
+      --color <WHEN>
+          When to colorize output. `auto` colorizes only when stdout is a terminal
+
+          Possible values:
+          - auto:   Colorize a stream only when that stream is a terminal and no environment override applies
+          - always: Always colorize, even when output is redirected
+          - never:  Never colorize
+          
+          [env: OPENSHELL_COLOR=]
+          [default: auto]
+
+  -h, --help
+          Print help
+
+  -V, --version
+          Print version
+exit=0
+================ $ openshell rule get --help
+Show network rules for a sandbox
+
+USAGE
+  openshell rule get [OPTIONS] [NAME]
+
+FLAGS:
+      --status <STATUS>
+          Filter by status (pending, approved, rejected)
+
+  [NAME]
+          Sandbox name (defaults to last-used sandbox)
+
+GATEWAY FLAGS:
+  -g, --gateway <GATEWAY>
+          Gateway name to operate on (resolved from stored metadata)
+          
+          [env: OPENSHELL_GATEWAY=]
+
+      --gateway-endpoint <GATEWAY_ENDPOINT>
+          Gateway endpoint URL (e.g. <https://gateway.example.com>). Connects directly without looking up gateway metadata
+          
+          [env: OPENSHELL_GATEWAY_ENDPOINT=]
+
+      --gateway-insecure
+          Skip TLS certificate verification for gateway connections
+          
+          [env: OPENSHELL_GATEWAY_INSECURE=]
+
+GLOBAL FLAGS:
+      --workspace <WORKSPACE>
+          Workspace scope for resource operations
+          
+          [env: OPENSHELL_WORKSPACE=]
+          [default: default]
+
+  -v, --verbose...
+          Increase verbosity (-v, -vv, -vvv)
+
+      --color <WHEN>
+          When to colorize output. `auto` colorizes only when stdout is a terminal
+
+          Possible values:
+          - auto:   Colorize a stream only when that stream is a terminal and no environment override applies
+          - always: Always colorize, even when output is redirected
+          - never:  Never colorize
+          
+          [env: OPENSHELL_COLOR=]
+          [default: auto]
+
+  -h, --help
+          Print help
+
+  -V, --version
+          Print version
+exit=0
+================ $ openshell rule approve --help
+Approve a network rule
+
+USAGE
+  openshell rule approve [OPTIONS] --chunk-id <CHUNK_ID> [NAME]
+
+FLAGS:
+      --chunk-id <CHUNK_ID>
+          Chunk ID to approve
+
+  [NAME]
+          Sandbox name (defaults to last-used sandbox)
+
+GATEWAY FLAGS:
+  -g, --gateway <GATEWAY>
+          Gateway name to operate on (resolved from stored metadata)
+          
+          [env: OPENSHELL_GATEWAY=]
+
+      --gateway-endpoint <GATEWAY_ENDPOINT>
+          Gateway endpoint URL (e.g. <https://gateway.example.com>). Connects directly without looking up gateway metadata
+          
+          [env: OPENSHELL_GATEWAY_ENDPOINT=]
+
+      --gateway-insecure
+          Skip TLS certificate verification for gateway connections
+          
+          [env: OPENSHELL_GATEWAY_INSECURE=]
+
+GLOBAL FLAGS:
+      --workspace <WORKSPACE>
+          Workspace scope for resource operations
+          
+          [env: OPENSHELL_WORKSPACE=]
+          [default: default]
+
+  -v, --verbose...
+          Increase verbosity (-v, -vv, -vvv)
+
+      --color <WHEN>
+          When to colorize output. `auto` colorizes only when stdout is a terminal
+
+          Possible values:
+          - auto:   Colorize a stream only when that stream is a terminal and no environment override applies
+          - always: Always colorize, even when output is redirected
+          - never:  Never colorize
+          
+          [env: OPENSHELL_COLOR=]
+          [default: auto]
+
+  -h, --help
+          Print help
+
+  -V, --version
+          Print version
+exit=0
+================ $ openshell rule reject --help
+Reject a network rule
+
+USAGE
+  openshell rule reject [OPTIONS] --chunk-id <CHUNK_ID> [NAME]
+
+FLAGS:
+      --chunk-id <CHUNK_ID>
+          Chunk ID to reject
+
+      --reason <REASON>
+          Reason for rejection
+          
+          [default: ""]
+
+  [NAME]
+          Sandbox name (defaults to last-used sandbox)
+
+GATEWAY FLAGS:
+  -g, --gateway <GATEWAY>
+          Gateway name to operate on (resolved from stored metadata)
+          
+          [env: OPENSHELL_GATEWAY=]
+
+      --gateway-endpoint <GATEWAY_ENDPOINT>
+          Gateway endpoint URL (e.g. <https://gateway.example.com>). Connects directly without looking up gateway metadata
+          
+          [env: OPENSHELL_GATEWAY_ENDPOINT=]
+
+      --gateway-insecure
+          Skip TLS certificate verification for gateway connections
+          
+          [env: OPENSHELL_GATEWAY_INSECURE=]
+
+GLOBAL FLAGS:
+      --workspace <WORKSPACE>
+          Workspace scope for resource operations
+          
+          [env: OPENSHELL_WORKSPACE=]
+          [default: default]
+
+  -v, --verbose...
+          Increase verbosity (-v, -vv, -vvv)
+
+      --color <WHEN>
+          When to colorize output. `auto` colorizes only when stdout is a terminal
+
+          Possible values:
+          - auto:   Colorize a stream only when that stream is a terminal and no environment override applies
+          - always: Always colorize, even when output is redirected
+          - never:  Never colorize
+          
+          [env: OPENSHELL_COLOR=]
+          [default: auto]
+
+  -h, --help
+          Print help
+
+  -V, --version
+          Print version
+exit=0
+================ $ openshell rule history --help
+Show network rule history
+
+USAGE
+  openshell rule history [OPTIONS] [NAME]
+
+FLAGS:
+  [NAME]
+          Sandbox name (defaults to last-used sandbox)
+
+GATEWAY FLAGS:
+  -g, --gateway <GATEWAY>
+          Gateway name to operate on (resolved from stored metadata)
+          
+          [env: OPENSHELL_GATEWAY=]
+
+      --gateway-endpoint <GATEWAY_ENDPOINT>
+          Gateway endpoint URL (e.g. <https://gateway.example.com>). Connects directly without looking up gateway metadata
+          
+          [env: OPENSHELL_GATEWAY_ENDPOINT=]
+
+      --gateway-insecure
+          Skip TLS certificate verification for gateway connections
+          
+          [env: OPENSHELL_GATEWAY_INSECURE=]
+
+GLOBAL FLAGS:
+      --workspace <WORKSPACE>
+          Workspace scope for resource operations
+          
+          [env: OPENSHELL_WORKSPACE=]
+          [default: default]
+
+  -v, --verbose...
+          Increase verbosity (-v, -vv, -vvv)
+
+      --color <WHEN>
+          When to colorize output. `auto` colorizes only when stdout is a terminal
+
+          Possible values:
+          - auto:   Colorize a stream only when that stream is a terminal and no environment override applies
+          - always: Always colorize, even when output is redirected
+          - never:  Never colorize
+          
+          [env: OPENSHELL_COLOR=]
+          [default: auto]
+
+  -h, --help
+          Print help
+
+  -V, --version
+          Print version
+exit=0
+================ $ openshell policy --help
+Manage sandbox policy
+
+USAGE
+  openshell policy [OPTIONS] [COMMAND]
+
+COMMANDS
+  lint    Validate an authored policy file offline, without a gateway
+  set     Update policy on a live sandbox
+  update  Incrementally update policy on a live sandbox
+  get     Show current effective policy for a sandbox or a stored global policy
+  list    List policy history for a sandbox or the global policy
+  delete  Delete the gateway-global policy lock, restoring sandbox-level policy control
+
+FLAGS
+  -g, --gateway <GATEWAY>
+          Gateway name to operate on (resolved from stored metadata)
+          
+          [env: OPENSHELL_GATEWAY=]
+
+      --gateway-endpoint <GATEWAY_ENDPOINT>
+          Gateway endpoint URL (e.g. <https://gateway.example.com>). Connects directly without looking up gateway metadata
+          
+          [env: OPENSHELL_GATEWAY_ENDPOINT=]
+
+      --gateway-insecure
+          Skip TLS certificate verification for gateway connections
+          
+          [env: OPENSHELL_GATEWAY_INSECURE=]
+
+      --workspace <WORKSPACE>
+          Workspace scope for resource operations
+          
+          [env: OPENSHELL_WORKSPACE=]
+          [default: default]
+
+  -v, --verbose...
+          Increase verbosity (-v, -vv, -vvv)
+
+      --color <WHEN>
+          When to colorize output. `auto` colorizes only when stdout is a terminal
+
+          Possible values:
+          - auto:   Colorize a stream only when that stream is a terminal and no environment override applies
+          - always: Always colorize, even when output is redirected
+          - never:  Never colorize
+          
+          [env: OPENSHELL_COLOR=]
+          [default: auto]
+
+  -h, --help
+          Print help
+
+  -V, --version
+          Print version
+
+
+ALIAS
+  pol
+
+EXAMPLES
+  $ openshell policy get my-sandbox
+  $ openshell policy set my-sandbox --policy policy.yaml
+  $ openshell policy update my-sandbox --add-endpoint api.github.com:443:read-only:rest:enforce
+  $ openshell policy update my-sandbox --add-endpoint realtime.example.com:443:read-write:websocket:enforce:websocket-credential-rewrite,allowed-ip=10.0.0.0/8
+  $ openshell policy update my-sandbox --rule-name github --binary /usr/bin/gh --add-allow 'api.github.com:443:GET:/repos/**'
+  $ openshell policy set --global --policy policy.yaml
+  $ openshell policy delete --global
+  $ openshell policy list my-sandbox
+exit=0
+================ $ openshell policy update --help
+Incrementally update policy on a live sandbox
+
+USAGE
+  openshell policy update [OPTIONS] [NAME]
+
+FLAGS:
+      --add-endpoint <ADD_ENDPOINTS>
+          Add or merge an endpoint: host:port[:access[:protocol[:enforcement[:options]]]]. Options include allowed-ip=..., allow-encoded-slash, credential rewrite flags, and allow-uninspected-credentials
+
+      --remove-endpoint <REMOVE_ENDPOINTS>
+          Remove an endpoint: host:port
+
+      --add-allow <ADD_ALLOW>
+          Append an allow rule: `host:port[,port...]:METHOD:path_glob`. List every port on the target endpoint. Requires --rule-name and the complete --binary list or --any-binary
+
+      --add-deny <ADD_DENY>
+          Append a deny rule: `host:port[,port...]:METHOD:path_glob`. List every port on the target endpoint. Requires --rule-name and the complete --binary list or --any-binary
+
+      --remove-rule <REMOVE_RULES>
+          Remove a network rule by name
+
+      --binary <BINARIES>
+          Add a binary to --add-endpoint, or declare every binary of an L7 target rule
+
+      --rule-name <RULE_NAME>
+          Name the target rule for L7 appends, or override one --add-endpoint rule name
+
+      --any-binary
+          Explicitly declare that the target rule for L7 appends allows any binary
+
+      --endpoint-path <ENDPOINT_PATH>
+          Select an exact endpoint path for L7 appends; an empty value selects no path. This is distinct from the appended method/path matcher
+
+      --dry-run
+          Preview the merged policy without sending it to the gateway
+
+      --wait
+          Wait for the sandbox to load the policy revision
+
+      --timeout <TIMEOUT>
+          Timeout for --wait in seconds
+          
+          [default: 60]
+
+  [NAME]
+          Sandbox name (defaults to last-used sandbox)
+
+GATEWAY FLAGS:
+  -g, --gateway <GATEWAY>
+          Gateway name to operate on (resolved from stored metadata)
+          
+          [env: OPENSHELL_GATEWAY=]
+
+      --gateway-endpoint <GATEWAY_ENDPOINT>
+          Gateway endpoint URL (e.g. <https://gateway.example.com>). Connects directly without looking up gateway metadata
+          
+          [env: OPENSHELL_GATEWAY_ENDPOINT=]
+
+      --gateway-insecure
+          Skip TLS certificate verification for gateway connections
+          
+          [env: OPENSHELL_GATEWAY_INSECURE=]
+
+GLOBAL FLAGS:
+      --workspace <WORKSPACE>
+          Workspace scope for resource operations
+          
+          [env: OPENSHELL_WORKSPACE=]
+          [default: default]
+
+  -v, --verbose...
+          Increase verbosity (-v, -vv, -vvv)
+
+      --color <WHEN>
+          When to colorize output. `auto` colorizes only when stdout is a terminal
+
+          Possible values:
+          - auto:   Colorize a stream only when that stream is a terminal and no environment override applies
+          - always: Always colorize, even when output is redirected
+          - never:  Never colorize
+          
+          [env: OPENSHELL_COLOR=]
+          [default: auto]
+
+  -h, --help
+          Print help
+
+  -V, --version
+          Print version
+exit=0
+================ $ openshell policy get --help
+Show current effective policy for a sandbox or a stored global policy
+
+USAGE
+  openshell policy get [OPTIONS] [NAME]
+
+FLAGS:
+      --rev <REV>
+          Show a specific stored policy revision. Default shows the current effective policy
+          
+          [default: 0]
+
+      --full
+          Include the effective policy payload, including provider-composed entries
+
+      --base
+          Include the base policy payload without provider-composed entries
+
+  -o, --output <OUTPUT>
+          Output format
+          
+          [default: table]
+          [possible values: table, json]
+
+      --global
+          Show the global policy revision
+
+  [NAME]
+          Sandbox name (defaults to last-used sandbox). Ignored with --global
+
+GATEWAY FLAGS:
+  -g, --gateway <GATEWAY>
+          Gateway name to operate on (resolved from stored metadata)
+          
+          [env: OPENSHELL_GATEWAY=]
+
+      --gateway-endpoint <GATEWAY_ENDPOINT>
+          Gateway endpoint URL (e.g. <https://gateway.example.com>). Connects directly without looking up gateway metadata
+          
+          [env: OPENSHELL_GATEWAY_ENDPOINT=]
+
+      --gateway-insecure
+          Skip TLS certificate verification for gateway connections
+          
+          [env: OPENSHELL_GATEWAY_INSECURE=]
+
+GLOBAL FLAGS:
+      --workspace <WORKSPACE>
+          Workspace scope for resource operations
+          
+          [env: OPENSHELL_WORKSPACE=]
+          [default: default]
+
+  -v, --verbose...
+          Increase verbosity (-v, -vv, -vvv)
+
+      --color <WHEN>
+          When to colorize output. `auto` colorizes only when stdout is a terminal
+
+          Possible values:
+          - auto:   Colorize a stream only when that stream is a terminal and no environment override applies
+          - always: Always colorize, even when output is redirected
+          - never:  Never colorize
+          
+          [env: OPENSHELL_COLOR=]
+          [default: auto]
+
+  -h, --help
+          Print help
+
+  -V, --version
+          Print version
+exit=0
+================ $ openshell policy list --help
+List policy history for a sandbox or the global policy
+
+USAGE
+  openshell policy list [OPTIONS] [NAME]
+
+FLAGS:
+      --page-size <PAGE_SIZE>
+          Maximum number of revisions to return in this page
+          
+          [default: 20]
+
+      --page-token <PAGE_TOKEN>
+          Opaque continuation token from a previous page
+          
+          [default: ""]
+
+      --global
+          List global policy revisions
+
+  -o, --output <OUTPUT>
+          Output format
+          
+          [default: table]
+          [possible values: table, yaml, json]
+
+  [NAME]
+          Sandbox name (defaults to last-used sandbox). Ignored with --global
+
+GATEWAY FLAGS:
+  -g, --gateway <GATEWAY>
+          Gateway name to operate on (resolved from stored metadata)
+          
+          [env: OPENSHELL_GATEWAY=]
+
+      --gateway-endpoint <GATEWAY_ENDPOINT>
+          Gateway endpoint URL (e.g. <https://gateway.example.com>). Connects directly without looking up gateway metadata
+          
+          [env: OPENSHELL_GATEWAY_ENDPOINT=]
+
+      --gateway-insecure
+          Skip TLS certificate verification for gateway connections
+          
+          [env: OPENSHELL_GATEWAY_INSECURE=]
+
+GLOBAL FLAGS:
+      --workspace <WORKSPACE>
+          Workspace scope for resource operations
+          
+          [env: OPENSHELL_WORKSPACE=]
+          [default: default]
+
+  -v, --verbose...
+          Increase verbosity (-v, -vv, -vvv)
+
+      --color <WHEN>
+          When to colorize output. `auto` colorizes only when stdout is a terminal
+
+          Possible values:
+          - auto:   Colorize a stream only when that stream is a terminal and no environment override applies
+          - always: Always colorize, even when output is redirected
+          - never:  Never colorize
+          
+          [env: OPENSHELL_COLOR=]
+          [default: auto]
+
+  -h, --help
+          Print help
+
+  -V, --version
+          Print version
+exit=0
+================ $ openshell settings set --help
+Set a single setting key
+
+USAGE
+  openshell settings set [OPTIONS] --key <KEY> --value <VALUE> [NAME]
+
+FLAGS:
+      --key <KEY>
+          Setting key
+
+      --value <VALUE>
+          Setting value (string input; bool keys accept true/false/yes/no/1/0)
+
+      --global
+          Apply at gateway-global scope
+
+      --yes
+          Skip the confirmation prompt for global setting updates
+
+  [NAME]
+          Sandbox name (defaults to last-used sandbox when not using --global)
+
+GATEWAY FLAGS:
+  -g, --gateway <GATEWAY>
+          Gateway name to operate on (resolved from stored metadata)
+          
+          [env: OPENSHELL_GATEWAY=]
+
+      --gateway-endpoint <GATEWAY_ENDPOINT>
+          Gateway endpoint URL (e.g. <https://gateway.example.com>). Connects directly without looking up gateway metadata
+          
+          [env: OPENSHELL_GATEWAY_ENDPOINT=]
+
+      --gateway-insecure
+          Skip TLS certificate verification for gateway connections
+          
+          [env: OPENSHELL_GATEWAY_INSECURE=]
+
+GLOBAL FLAGS:
+      --workspace <WORKSPACE>
+          Workspace scope for resource operations
+          
+          [env: OPENSHELL_WORKSPACE=]
+          [default: default]
+
+  -v, --verbose...
+          Increase verbosity (-v, -vv, -vvv)
+
+      --color <WHEN>
+          When to colorize output. `auto` colorizes only when stdout is a terminal
+
+          Possible values:
+          - auto:   Colorize a stream only when that stream is a terminal and no environment override applies
+          - always: Always colorize, even when output is redirected
+          - never:  Never colorize
+          
+          [env: OPENSHELL_COLOR=]
+          [default: auto]
+
+  -h, --help
+          Print help
+
+  -V, --version
+          Print version
+exit=0
+================ $ openshell settings get --help
+Show effective settings for a sandbox or gateway-global scope
+
+USAGE
+  openshell settings get [OPTIONS] [NAME]
+
+FLAGS:
+      --global
+          Show gateway-global settings
+
+      --json
+          Output as JSON
+
+  [NAME]
+          Sandbox name (defaults to last-used sandbox)
+
+GATEWAY FLAGS:
+  -g, --gateway <GATEWAY>
+          Gateway name to operate on (resolved from stored metadata)
+          
+          [env: OPENSHELL_GATEWAY=]
+
+      --gateway-endpoint <GATEWAY_ENDPOINT>
+          Gateway endpoint URL (e.g. <https://gateway.example.com>). Connects directly without looking up gateway metadata
+          
+          [env: OPENSHELL_GATEWAY_ENDPOINT=]
+
+      --gateway-insecure
+          Skip TLS certificate verification for gateway connections
+          
+          [env: OPENSHELL_GATEWAY_INSECURE=]
+
+GLOBAL FLAGS:
+      --workspace <WORKSPACE>
+          Workspace scope for resource operations
+          
+          [env: OPENSHELL_WORKSPACE=]
+          [default: default]
+
+  -v, --verbose...
+          Increase verbosity (-v, -vv, -vvv)
+
+      --color <WHEN>
+          When to colorize output. `auto` colorizes only when stdout is a terminal
+
+          Possible values:
+          - auto:   Colorize a stream only when that stream is a terminal and no environment override applies
+          - always: Always colorize, even when output is redirected
+          - never:  Never colorize
+          
+          [env: OPENSHELL_COLOR=]
+          [default: auto]
+
+  -h, --help
+          Print help
+
+  -V, --version
+          Print version
+exit=0
+================ $ openshell logs --help
+View sandbox logs
+
+USAGE
+  openshell logs [OPTIONS] [NAME]
+
+FLAGS:
+  -n <N>
+          Number of log lines to return
+          
+          [default: 200]
+
+      --tail
+          Stream live logs
+
+      --since <SINCE>
+          Only show logs from this duration ago (e.g. 5m, 1h, 30s)
+
+      --source <SOURCE>
+          Filter by log source: "gateway", "sandbox", or "all" (default). Can be specified multiple times: --source gateway --source sandbox
+          
+          [default: all]
+
+      --level <LEVEL>
+          Minimum log level to display: error, warn, info (default), debug, trace
+          
+          [default: ""]
+
+  [NAME]
+          Sandbox name (defaults to last-used sandbox)
+
+GATEWAY FLAGS:
+  -g, --gateway <GATEWAY>
+          Gateway name to operate on (resolved from stored metadata)
+          
+          [env: OPENSHELL_GATEWAY=]
+
+      --gateway-endpoint <GATEWAY_ENDPOINT>
+          Gateway endpoint URL (e.g. <https://gateway.example.com>). Connects directly without looking up gateway metadata
+          
+          [env: OPENSHELL_GATEWAY_ENDPOINT=]
+
+      --gateway-insecure
+          Skip TLS certificate verification for gateway connections
+          
+          [env: OPENSHELL_GATEWAY_INSECURE=]
+
+GLOBAL FLAGS:
+      --workspace <WORKSPACE>
+          Workspace scope for resource operations
+          
+          [env: OPENSHELL_WORKSPACE=]
+          [default: default]
+
+  -v, --verbose...
+          Increase verbosity (-v, -vv, -vvv)
+
+      --color <WHEN>
+          When to colorize output. `auto` colorizes only when stdout is a terminal
+
+          Possible values:
+          - auto:   Colorize a stream only when that stream is a terminal and no environment override applies
+          - always: Always colorize, even when output is redirected
+          - never:  Never colorize
+          
+          [env: OPENSHELL_COLOR=]
+          [default: auto]
+
+  -h, --help
+          Print help
+
+  -V, --version
+          Print version
+
+
+ALIAS
+  lg
+
+EXAMPLES
+  $ openshell logs my-sandbox
+  $ openshell logs my-sandbox --tail
+  $ openshell logs --since 5m
+  $ openshell logs --source sandbox --level debug
+exit=0
+================ $ openshell gateway --help
+Manage gateways
+
+USAGE
+  openshell gateway [OPTIONS] [COMMAND]
+
+COMMANDS
+  add     Add an existing gateway
+  remove  Remove a local gateway registration
+  login   Authenticate with an edge-authenticated or OIDC gateway
+  logout  Clear stored authentication credentials for a gateway
+  select  Select the active gateway
+  info    Show elevated live gateway runtime information
+  list    List registered gateways
+
+FLAGS
+  -g, --gateway <GATEWAY>
+          Gateway name to operate on (resolved from stored metadata)
+          
+          [env: OPENSHELL_GATEWAY=]
+
+      --gateway-endpoint <GATEWAY_ENDPOINT>
+          Gateway endpoint URL (e.g. <https://gateway.example.com>). Connects directly without looking up gateway metadata
+          
+          [env: OPENSHELL_GATEWAY_ENDPOINT=]
+
+      --gateway-insecure
+          Skip TLS certificate verification for gateway connections
+          
+          [env: OPENSHELL_GATEWAY_INSECURE=]
+
+      --workspace <WORKSPACE>
+          Workspace scope for resource operations
+          
+          [env: OPENSHELL_WORKSPACE=]
+          [default: default]
+
+  -v, --verbose...
+          Increase verbosity (-v, -vv, -vvv)
+
+      --color <WHEN>
+          When to colorize output. `auto` colorizes only when stdout is a terminal
+
+          Possible values:
+          - auto:   Colorize a stream only when that stream is a terminal and no environment override applies
+          - always: Always colorize, even when output is redirected
+          - never:  Never colorize
+          
+          [env: OPENSHELL_COLOR=]
+          [default: auto]
+
+  -h, --help
+          Print help
+
+  -V, --version
+          Print version
+
+
+ALIAS
+  gw
+
+EXAMPLES
+  $ openshell gateway add http://127.0.0.1:8080 --local
+  $ openshell gateway select my-gateway
+  $ openshell gateway info
+  $ openshell gateway remove my-gateway
+exit=0
+================ $ openshell gateway add --help
+Add an existing gateway.
+
+Registers a gateway endpoint so it appears in `openshell gateway select`.
+
+An `http://...` endpoint is treated as a direct plaintext gateway and skips both mTLS client certificate lookup and browser authentication.
+
+Without extra flags, an `https://...` endpoint is treated as an edge-authenticated (cloud) gateway and a browser is opened for authentication.
+
+Pass `--remote <ssh-dest>` to register a remote mTLS gateway. Pass `--local` to register a local mTLS gateway. In both cases, mTLS certificates must already exist in the gateway config directory.
+
+An `ssh://` endpoint (e.g., `ssh://user@host:8080`) is shorthand for `--remote user@host` with the endpoint derived from the URL.
+
+USAGE
+  openshell gateway add [OPTIONS] <ENDPOINT>
+
+FLAGS:
+      --name <NAME>
+          Gateway name (auto-derived from the endpoint hostname when omitted)
+
+      --remote <REMOTE>
+          Register a remote mTLS gateway accessible via SSH. With `http://...`, stores a remote plaintext registration instead
+
+      --local
+          Register a local mTLS gateway running in Docker on this machine. With `http://...`, stores a local plaintext registration instead
+
+      --oidc-issuer <OIDC_ISSUER>
+          Register as an OIDC-authenticated gateway using the given issuer URL. The server must be configured with `--oidc-issuer` matching this URL
+
+      --oidc-client-id <OIDC_CLIENT_ID>
+          OIDC client ID for the CLI login flow (defaults to "openshell-cli")
+          
+          [default: openshell-cli]
+
+      --oidc-audience <OIDC_AUDIENCE>
+          OIDC audience for the API resource server. When different from the client ID, the CLI requests this audience in the token exchange. Defaults to the client ID value
+
+      --oidc-scopes <OIDC_SCOPES>
+          Space-separated `OAuth2` scopes to request during OIDC login. When set, tokens will include these scopes for fine-grained access control
+
+  <ENDPOINT>
+          Gateway endpoint URL (for example `http://127.0.0.1:8080`, `https://10.0.0.5:8080`, or `ssh://user@host:8080`)
+
+GATEWAY FLAGS:
+  -g, --gateway <GATEWAY>
+          Gateway name to operate on (resolved from stored metadata)
+          
+          [env: OPENSHELL_GATEWAY=]
+
+      --gateway-endpoint <GATEWAY_ENDPOINT>
+          Gateway endpoint URL (e.g. <https://gateway.example.com>). Connects directly without looking up gateway metadata
+          
+          [env: OPENSHELL_GATEWAY_ENDPOINT=]
+
+      --gateway-insecure
+          Skip TLS certificate verification for gateway connections
+          
+          [env: OPENSHELL_GATEWAY_INSECURE=]
+
+GLOBAL FLAGS:
+      --workspace <WORKSPACE>
+          Workspace scope for resource operations
+          
+          [env: OPENSHELL_WORKSPACE=]
+          [default: default]
+
+  -v, --verbose...
+          Increase verbosity (-v, -vv, -vvv)
+
+      --color <WHEN>
+          When to colorize output. `auto` colorizes only when stdout is a terminal
+
+          Possible values:
+          - auto:   Colorize a stream only when that stream is a terminal and no environment override applies
+          - always: Always colorize, even when output is redirected
+          - never:  Never colorize
+          
+          [env: OPENSHELL_COLOR=]
+          [default: auto]
+
+  -h, --help
+          Print help
+
+  -V, --version
+          Print version
+exit=0
+================ $ openshell status --help
+Show gateway status and information
+
+USAGE
+  openshell status [OPTIONS]
+
+FLAGS:
+  -o, --output <OUTPUT>
+          Output format
+          
+          [default: table]
+          [possible values: table, yaml, json]
+
+GATEWAY FLAGS:
+  -g, --gateway <GATEWAY>
+          Gateway name to operate on (resolved from stored metadata)
+          
+          [env: OPENSHELL_GATEWAY=]
+
+      --gateway-endpoint <GATEWAY_ENDPOINT>
+          Gateway endpoint URL (e.g. <https://gateway.example.com>). Connects directly without looking up gateway metadata
+          
+          [env: OPENSHELL_GATEWAY_ENDPOINT=]
+
+      --gateway-insecure
+          Skip TLS certificate verification for gateway connections
+          
+          [env: OPENSHELL_GATEWAY_INSECURE=]
+
+GLOBAL FLAGS:
+      --workspace <WORKSPACE>
+          Workspace scope for resource operations
+          
+          [env: OPENSHELL_WORKSPACE=]
+          [default: default]
+
+  -v, --verbose...
+          Increase verbosity (-v, -vv, -vvv)
+
+      --color <WHEN>
+          When to colorize output. `auto` colorizes only when stdout is a terminal
+
+          Possible values:
+          - auto:   Colorize a stream only when that stream is a terminal and no environment override applies
+          - always: Always colorize, even when output is redirected
+          - never:  Never colorize
+          
+          [env: OPENSHELL_COLOR=]
+          [default: auto]
+
+  -h, --help
+          Print help
+
+  -V, --version
+          Print version
+exit=0

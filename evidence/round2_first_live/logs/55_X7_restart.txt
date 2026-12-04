@@ -1,0 +1,54 @@
+=== X7: does approval record survive restart? ===
+✓ Policy version 30 submitted (hash: ea2b3da71cea)
+✓ Policy version 30 loaded (active version: 30)
+$ save logs and history BEFORE restart
+before lines: gateway=98 history=161
+[1796330853.321] [gateway] [OCSF ] [ocsf] CONFIG:MERGED [INFO] gateway merged 1 incremental policy operation(s) [version:v28 hash:db24a23cf5a0e93d8658ea01015410011eb24f47feda3503e5857aa45a0565df]
+[1796330853.321] [gateway] [OCSF ] [ocsf] CONFIG:MERGED [INFO] gateway merged incremental policy op: add-endpoint x6b_trigger endpoints=[example.org:443 protocol=rest access=read-only enforcement=enforce ports=1] binaries=[/usr/bin/curl] [version:v28 hash:db24a23cf5a0e93d8658ea01015410011eb24f47feda3503e5857aa45a0565df]
+[1796330869.570] [gateway] [OCSF ] [ocsf] CONFIG:APPROVED [INFO] gateway approved draft chunk af2d3f46-0f26-4ef3-8f4d-157cde5e6382: add-rule x6b_1 endpoints=[example.com:8001 protocol=rest enforcement=enforce ports=1 allow=[GET /]] binaries=[/usr/bin/curl] [version:v29 hash:3b2826260acfc734b07c5bdf2f42d8220c1d8dbe93aec9bbc1066c4600330899]
+[1796330869.613] [gateway] [OCSF ] [ocsf] CONFIG:MERGED [INFO] gateway merged 1 incremental policy operation(s) [version:v30 hash:ea2b3da71cea9d2c29b7899978c0400fd1230b9f4a0c2443e6b0fc0e9017fff4]
+[1796330869.613] [gateway] [OCSF ] [ocsf] CONFIG:MERGED [INFO] gateway merged incremental policy op: add-endpoint x7_survive endpoints=[httpbin.org:443 protocol=rest access=read-only enforcement=enforce ports=1] binaries=[/usr/bin/curl] [version:v30 hash:ea2b3da71cea9d2c29b7899978c0400fd1230b9f4a0c2443e6b0fc0e9017fff4]
+$ restart gateway (NSA_GATEWAY_RESTART_CMD style)
+old_gateway_pid=386485
+new_gateway_pid=401154
+Server Status
+
+  Gateway: openshell
+  Server: https://127.0.0.1:17670
+  Status: Connected
+  Authentication: Authenticated (mTLS transport)
+  Version: 0.1.11
+$ save logs and history AFTER restart
+  x7_survive:
+    name: x7_survive
+    endpoints:
+      - host: httpbin.org
+        port: 443
+        protocol: rest
+        enforcement: enforce
+        access: read-only
+    binaries:
+      - path: /usr/bin/curl
+after lines: gateway=4 history=161
+=== history before (tail) ===
+  2026-12-03 20:47:32 proposed [08633cd0] Rule 'x6b_34' proposed (confidence: 75%)
+  2026-12-03 20:47:32 proposed [d5934396] Rule 'x6b_35' proposed (confidence: 75%)
+  2026-12-03 20:47:32 proposed [f2d77daf] Rule 'x6b_36' proposed (confidence: 75%)
+  2026-12-03 20:47:33 proposed [8fbf4235] Rule 'x6b_37' proposed (confidence: 75%)
+  2026-12-03 20:47:33 proposed [dc5eb3a1] Rule 'x6b_38' proposed (confidence: 75%)
+  2026-12-03 20:47:33 proposed [bb38397e] Rule 'x6b_39' proposed (confidence: 75%)
+  2026-12-03 20:47:33 proposed [d4c5bf20] Rule 'x6b_40' proposed (confidence: 75%)
+  2026-12-03 20:47:49 approved [af2d3f46] Rule 'x6b_1' approved
+=== history after (tail) ===
+  2026-12-03 20:47:32 proposed [08633cd0] Rule 'x6b_34' proposed (confidence: 75%)
+  2026-12-03 20:47:32 proposed [d5934396] Rule 'x6b_35' proposed (confidence: 75%)
+  2026-12-03 20:47:32 proposed [f2d77daf] Rule 'x6b_36' proposed (confidence: 75%)
+  2026-12-03 20:47:33 proposed [8fbf4235] Rule 'x6b_37' proposed (confidence: 75%)
+  2026-12-03 20:47:33 proposed [dc5eb3a1] Rule 'x6b_38' proposed (confidence: 75%)
+  2026-12-03 20:47:33 proposed [bb38397e] Rule 'x6b_39' proposed (confidence: 75%)
+  2026-12-03 20:47:33 proposed [d4c5bf20] Rule 'x6b_40' proposed (confidence: 75%)
+  2026-12-03 20:47:49 approved [af2d3f46] Rule 'x6b_1' approved
+=== gateway log before had APPROVED/MERGED? ===
+2
+=== gateway log after has those? ===
+0

@@ -1,0 +1,4 @@
+$ openshell-gateway --version
+openshell-gateway 0.1.11
+$ openshell-gateway config preflight   (diagnostic only; the systemd ExecStartPre step)
+exit=0

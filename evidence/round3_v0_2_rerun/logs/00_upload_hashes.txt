@@ -1,0 +1,2 @@
+6b67b11774fcaa732b23900149215a279ed0b5390a172fffb596cdf9904e817a  /workspace/openshell-battery-v02-2026-12-03/00_original_upload/01_GROK_BOT_BRIEF_v0_2.md
+4ae5a092677425cb55f07dd3e1a3718fffab774997f8a03981129919c1bf5d4c  /workspace/openshell-battery-v02-2026-12-03/00_original_upload/OpenShell_Conformance_Pack_v0_2.zip

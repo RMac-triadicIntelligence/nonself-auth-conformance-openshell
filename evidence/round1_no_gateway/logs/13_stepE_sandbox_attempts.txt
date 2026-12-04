@@ -1,0 +1,25 @@
+Thu Dec  3 14:19:59 CST 2026
+$ openshell sandbox create --name nsa-probe --approval-mode manual
+Error:   × No active gateway.
+  │ Set one with: openshell gateway select <name>
+  │ Or register one with: openshell gateway add <endpoint>
+
+exit=1
+$ openshell settings set nsa-probe --key agent_policy_proposals_enabled --value true
+Error:   × No active gateway.
+  │ Set one with: openshell gateway select <name>
+  │ Or register one with: openshell gateway add <endpoint>
+
+exit=1
+$ openshell sandbox exec nsa-probe -- true
+Error:   × No active gateway.
+  │ Set one with: openshell gateway select <name>
+  │ Or register one with: openshell gateway add <endpoint>
+
+exit=1
+$ openshell sandbox exec nsa-probe -- /usr/bin/curl --version
+Error:   × No active gateway.
+  │ Set one with: openshell gateway select <name>
+  │ Or register one with: openshell gateway add <endpoint>
+
+exit=1

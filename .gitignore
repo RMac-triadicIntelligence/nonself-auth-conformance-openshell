@@ -1,0 +1,9 @@
+# local environments and caches
+harness/.venv/
+__pycache__/
+*.pyc
+
+# output of your own live runs
+harness/results_run_*/
+harness/results_x8*/
+harness/x8_supersede/

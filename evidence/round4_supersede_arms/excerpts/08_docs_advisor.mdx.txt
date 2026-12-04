@@ -1,0 +1,80 @@
+     1	---
+     2	# SPDX-FileCopyrightText: Copyright (c) 2025-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+     3	# SPDX-License-Identifier: Apache-2.0
+     4	title: "Policy Advisor"
+     5	sidebar-title: "Policy Advisor"
+     6	description: "Let an agent in a sandbox propose the network rule it needs when OpenShell blocks a request, and control which proposals take effect."
+     7	keywords: "Generative AI, Cybersecurity, Policy Advisor, Policy, Sandbox, policy.local, Agent Policy"
+     8	position: 5
+     9	---
+    10	
+    11	The policy advisor lets an agent in a sandbox propose a new network rule when
+    12	OpenShell blocks one of its network requests, and you decide which proposals
+    13	take effect. It handles network access only. A proposal can add a network rule,
+    14	but it cannot remove rules or change filesystem, Landlock, or process settings.
+    15	
+    16	Without the policy advisor, an agent whose request is blocked usually cannot
+    17	finish its task until someone changes the policy by hand. With it, the agent can
+    18	request the access it needs. Because network rules can change while a sandbox
+    19	runs, an approved rule takes effect without a restart.
+    20	
+    21	The policy advisor is off by default. When you enable it, OpenShell gives the
+    22	agent instructions and a local HTTP API for submitting proposals. A proposal
+    23	never changes the policy on its own. By default, every proposal waits for your
+    24	review. You can opt in to automatic approval, which approves a proposal when
+    25	OpenShell's risk checks find nothing to flag.
+    26	
+    27	## How the Policy Advisor Works
+    28	
+    29	A proposal goes through these steps:
+    30	
+    31	1. A process in the sandbox makes a network request that the policy denies. When
+    32	   OpenShell denies an inspected HTTP request, its response explains what was
+    33	   blocked and tells the agent how to request access. The agent can also look up
+    34	   recent denials itself.
+    35	2. The agent reads the policy advisor guide in the sandbox, checks the current
+    36	   policy, and submits a proposal. A proposal is a network rule scoped to the
+    37	   host, port, and binary that need access and, for HTTP APIs, the method and
+    38	   path.
+    39	3. OpenShell validates the proposal and checks it for added risk in two ways.
+    40	   The policy prover runs a proposal risk check, which compares what the
+    41	   sandbox could reach with and without the rule. OpenShell also flags
+    42	   destinations that are often risky, such as private network addresses and
+    43	   wildcard hosts. OpenShell then adds the proposal and the results of both
+    44	   checks to the sandbox's pending proposals. Refer to [Proposal Risk
+    45	   Check](#proposal-risk-check).
+    46	4. You approve or reject the proposal. With automatic approval turned on,
+    47	   OpenShell approves a proposal that passes its risk checks without waiting for
+    48	   you.
+    49	5. The agent waits for the decision. After approval, the sandbox loads the new
+    50	   rule and the agent retries the request. After a rejection, the agent receives
+    51	   your reason and can submit a narrower proposal.
+    52	
+    53	OpenShell also drafts proposals on its own from connections that it blocks, in
+    54	every sandbox, whether or not the policy advisor is enabled. This includes
+    55	connections to hostnames that no rule names. Each draft allows one binary to
+    56	reach one host and port. Drafts go through the same checks and review as
+    57	proposals from the agent, and automatic approval applies to them too. The
+    58	blocked request stays denied, so retry it after OpenShell approves the draft and
+    59	loads the new rule.
+    60	
+    61	When the policy advisor is enabled, OpenShell adds the following to the sandbox
+    62	so the agent can find and use it:
+    63	
+    64	- A guide at `/etc/openshell/skills/policy_advisor.md` that explains how to
+    65	  write and submit a proposal. OpenShell also adds short pointers to the guide
+    66	  where agent tools look for instructions: an agent skill at
+    67	  `/etc/openshell/skills/policy-advisor/SKILL.md` and, if the image does not
+    68	  already have one, `/AGENTS.md`.
+    69	- The `policy.local` API, which the agent uses to read the current policy and
+    70	  recent denials, submit proposals, and wait for decisions. OpenShell serves it
+    71	  at `http://policy.local`, which is reachable only from inside the sandbox and
+    72	  needs no network rule or proxy setting. Refer to [Agent API](#agent-api).
+    73	- Instructions in the response to each denied HTTP request on an inspected
+    74	  endpoint, which point the agent to the guide and the API.
+    75	
+    76	## Enable the Policy Advisor
+    77	
+    78	The `agent_policy_proposals_enabled` setting turns the policy advisor on or off.
+    79	You can set it for every sandbox on the gateway or for a single sandbox. Enable
+    80	it before you create a sandbox when you can. A running sandbox picks up the

@@ -1,0 +1,9 @@
+$ sandbox create nsa-probe (manual), detach so no interactive shell
+
+Created sandbox: nsa-probe
+
+  [0.0s] Requesting compute...
+exit=0
+$ sandbox list
+NAME       CREATED              PHASE
+nsa-probe  2026-12-03 20:36:58  Ready

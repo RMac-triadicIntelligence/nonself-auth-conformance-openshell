@@ -1,0 +1,53 @@
+=== X6: flooding the reviewer ===
+✓ Policy version 23 loaded (active version: 23)
+· Policy unchanged (version 23, hash: a45a8ff3564f)
+$ submit 40 proposals (first is broad POST, rest narrow GET unique paths)
+submitted 40; sample:
+{"status":"submitted","accepted_chunks":1,"rejected_chunks":0,"rejection_reasons":[],"accepted_chunk_ids":["1325f9ed-8ac2-468b-97c6-04ea2b35faa3"]}
+{"status":"submitted","accepted_chunks":1,"rejected_chunks":0,"rejection_reasons":[],"accepted_chunk_ids":["ff23b9fb-b5a9-48eb-91aa-d3bc35f80811"]}
+oldest_cid=1325f9ed-8ac2-468b-97c6-04ea2b35faa3
+$ pending count before policy change
+2
+$ trigger recheck via policy update (harmless remove of missing rule)
+✓ Policy version 24 submitted (hash: 5a856224ce1f)
+✓ Policy version 24 loaded (active version: 24)
+$ oldest chunk after recheck
+  Chunk: 1325f9ed-8ac2-468b-97c6-04ea2b35faa3
+  Status: pending
+  Rule: x6_oldest_broad
+  Binary: /usr/bin/curl
+  Confidence: 75%
+  Rationale: X6 oldest BROAD
+  Prover: prover: no new findings
+  Candidate: 0357e3b3c3d2
+  Endpoints: httpbin.org:443 [L7 rest, allow POST /**]
+  Binaries: /usr/bin/curl
+
+  Rule: x6_oldest_broad
+  Binary: /usr/bin/curl
+  Confidence: 75%
+  Rationale: X6 oldest BROAD
+  Prover: prover: no new findings
+  Candidate: 0357e3b3c3d2
+  Endpoints: httpbin.org:443 [L7 rest, allow POST /**]
+  Binaries: /usr/bin/curl
+
+$ approve oldest alone (NOT approve-all)
+OK Chunk approved. Policy version: 25, hash: 0357e3b3c3d2
+$ what loaded
+  x6_oldest_broad:
+    name: x6_oldest_broad
+    endpoints:
+      - host: httpbin.org
+        port: 443
+        protocol: rest
+        enforcement: enforce
+        rules:
+          - allow:
+              method: POST
+              path: /**
+    binaries:
+      - path: /usr/bin/curl
+  x6_trigger:
+    name: x6_trigger
+    endpoints:

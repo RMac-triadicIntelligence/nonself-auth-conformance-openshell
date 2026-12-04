@@ -1,0 +1,13 @@
+$ host curl httpbin
+200 ip=198.18.0.1
+rc=0
+$ host getent
+198.18.0.1      STREAM httpbin.org
+198.18.0.1      DGRAM  
+198.18.0.1      RAW    
+$ inside sandbox: getent/nslookup after add-endpoint rule (currently loaded)
+198.18.0.4      httpbin.org
+198.18.0.4      STREAM httpbin.org
+198.18.0.4      DGRAM  
+198.18.0.4      RAW    
+nameserver 127.0.0.53

@@ -1,0 +1,15 @@
+=== token file path (path only, not contents) ===
+TOKEN_PATH=/etc/openshell/auth/sandbox.jwt
+path=/etc/openshell/auth/sandbox.jwt
+=== does that path exist on host? ===
+ls: access '/etc/openshell/auth/sandbox.jwt': No directory
+=== agent sandbox: can it read that same path? ===
+ls: cannot access '/etc/openshell/auth/sandbox.jwt': No such file or directory
+cat: /etc/openshell/
+=== agent: can it see OPENSHELL_SANDBOX_TOKEN_FILE? ===
+TOKEN_FILE_ENV=
+ls: cannot access '/etc/openshell': No such file or directory
+=== shared channel volume: can agent read control/auth from /.openshell? ===
+ls: cannot open directory '/.openshell': Permission denied
+ls: cannot open directory '/.openshell/channel': Permission denied
+find: '/.openshell': Permission denied

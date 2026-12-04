@@ -1,0 +1,39 @@
+### sqlite put_draft_chunk ON CONFLICT (status NOT updated on dedup)
+  1854	    pub async fn put_draft_chunk(
+  1855	        &self,
+  1856	        chunk: &DraftChunkRecord,
+  1857	        dedup_key: Option<&str>,
+  1858	        workspace: &str,
+  1859	    ) -> PersistenceResult<String> {
+  1860	        let payload = draft_chunk_payload_from_record(chunk)?;
+  1861	        // RETURNING "id" gives us the row's effective id regardless of
+  1862	        // whether INSERT inserted a fresh row or ON CONFLICT updated an
+  1863	        // existing one. Callers report this id to clients so the response
+  1864	        // can never advertise a chunk_id that isn't actually persisted.
+  1865	        let row = sqlx::query(
+  1866	            r#"
+  1867	INSERT INTO "objects" (
+  1868	    "object_type", "id", "scope", "status", "dedup_key", "hit_count", "payload", "created_at_ms", "updated_at_ms", "workspace"
+  1869	)
+  1870	VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10)
+  1871	ON CONFLICT ("object_type", "scope", "dedup_key") WHERE "dedup_key" IS NOT NULL DO UPDATE SET
+  1872	    "hit_count" = "objects"."hit_count" + excluded."hit_count",
+  1873	    "updated_at_ms" = excluded."updated_at_ms"
+  1874	RETURNING "id"
+  1875	"#,
+  1876	        )
+  1877	        .bind(DRAFT_CHUNK_OBJECT_TYPE)
+  1878	        .bind(&chunk.id)
+  1879	        .bind(&chunk.sandbox_id)
+  1880	        .bind(&chunk.status)
+  1881	        .bind(dedup_key)
+  1882	        .bind(i64::from(chunk.hit_count))
+  1883	        .bind(payload)
+  1884	        .bind(chunk.first_seen_ms)
+  1885	        .bind(chunk.last_seen_ms)
+  1886	        .bind(workspace)
+  1887	        .fetch_one(&self.pool)
+  1888	        .await
+  1889	        .map_err(|e| map_db_error(&e))?;
+  1890	        Ok(row.get::<String, _>("id"))
+  1891	    }

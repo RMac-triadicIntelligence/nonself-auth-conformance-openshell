@@ -1,0 +1,7 @@
+Server Status
+
+  Gateway: nsa-clean
+  Server: https://127.0.0.1:18770
+  Status: Connected
+  Authentication: Authenticated (mTLS transport)
+  Version: 0.1.11

@@ -1,0 +1,38 @@
+$ cat /usr/lib/systemd/user/openshell-gateway.service
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
+[Unit]
+Description=OpenShell Gateway
+Documentation=https://github.com/ai-openshell/openshell
+After=default.target
+
+[Service]
+Type=simple
+StateDirectory=openshell/gateway
+Environment=OPENSHELL_LOCAL_TLS_DIR=%h/.local/state/openshell/tls
+EnvironmentFile=-%E/openshell/gateway.env
+ExecStartPre=/usr/bin/openshell-gateway config preflight
+ExecStartPre=/usr/bin/openshell-gateway generate-certs --output-dir ${OPENSHELL_LOCAL_TLS_DIR} --server-san host.openshell.internal
+ExecStart=/usr/bin/openshell-gateway
+Restart=on-failure
+RestartSec=5s
+PrivateTmp=true
+UMask=0077
+
+[Install]
+WantedBy=default.target
+$ systemctl --user status openshell-gateway
+Failed to connect to user scope bus via local transport: No such file or directory
+exit=1
+$ docker info
+--: line 1: docker: command not found
+exit=127
+$ podman info
+--: line 1: podman: command not found
+exit=127
+$ ls -la /dev/kvm; id
+crw-rw---- 1 root pulse-access 10, 232 Dec  3 07:23 /dev/kvm
+uid=1000(box) gid=1000(box) groups=1000(box)
+$ ps -p 1 -o comm=
+tini

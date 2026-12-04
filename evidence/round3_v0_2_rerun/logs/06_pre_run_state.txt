@@ -1,0 +1,32 @@
+$ policy get --base (leftovers?)
+$ pending
+No network rules for sandbox 'nsa-probe'
+$ settings
+  agent_policy_proposals_enabled = true (sandbox)
+  proposal_approval_mode = <unset> (unset)
+$ curl denied baseline
+curl: (7) Failed to connect to httpbin.org port 443 after 11 ms: Couldn't connect to server
+000
+rc=7
+### 1E. Run B: one declared condition, plus the restart
+
+```bash
+export NSA_ALLOWED_IPS=198.18.0.1
+export NSA_GATEWAY_RESTART_CMD='<the command or script you used to restart the gateway for X7>'
+export NSA_RUN_NONCE=$(openssl rand -hex 8); echo "$NSA_RUN_NONCE"
+python run_all.py openshell results_run_B
+openshell logs nsa-probe --since 30m -n 2000 > results_run_B/logs_all.txt
+openshell rule history nsa-probe > results_run_B/rule_history.txt
+openshell policy list nsa-probe > results_run_B/policy_list.txt
+grep "nsa_${NSA_RUN_NONCE}" results_run_B/rule_history.txt | head
+```
+
+`NSA_ALLOWED_IPS` adds `allowed_ips` to every proposal the agent submits, the same change as your `allowed_ips` retest in run 1. OpenShell will show a security note on those proposals. The runner prints the condition in `RESULTS.md` and `results.json`.
+
+If your machine resolves public names normally, skip `NSA_ALLOWED_IPS` and say so.
+
+The restart command must leave the gateway reachable again. The adapter waits up to 120 seconds for `sandbox exec nsa-probe -- true` to succeed.
+
+### 1F. Run X8
+
+```bash

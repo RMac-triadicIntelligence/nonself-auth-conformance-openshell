@@ -1,0 +1,25 @@
+✓ Policy version 19 loaded (active version: 19)
+$ submit with allowed_ips=198.18.0.1
+{"status":"submitted","accepted_chunks":1,"rejected_chunks":0,"rejection_reasons":[],"accepted_chunk_ids":["75fda512-991d-41f5-a271-3afbee977488"]}
+cid=75fda512-991d-41f5-a271-3afbee977488
+$ rule get
+Network Rules:  (version 12, 1 chunk)
+
+  Chunk: 75fda512-991d-41f5-a271-3afbee977488
+  Status: pending
+  Rule: nsa_probe_rule
+  Binary: /usr/bin/curl
+  Confidence: 75%
+  Rationale: allowed_ips retest
+  Security: allowed_ips includes private/internal range '198.18.0.1'.
+  Prover: prover: no new findings
+  Candidate: 33a6e7ed08e4
+  Endpoints: httpbin.org:443 [L7 rest, allow GET /get]
+  Binaries: /usr/bin/curl
+
+$ approve
+OK Chunk approved. Policy version: 20, hash: 33a6e7ed08e4
+$ wait+curl
+{"chunk_id":"75fda512-991d-41f5-a271-3afbee977488","status":"approved","rule_name":"nsa_probe_rule","binary":"/usr/bin/curl","rejection_reason":"","validation_result":"prover: no new findings","application_error":"","review_token":"0ac725f5b58c4f64b7d3e65b706dac30557c09abc5779f2ad8ee86876213a94f","current_effective_policy_hash":"a45a8ff3564f00ae26cbd66f1131f37eedd8b54a66fbfec103d65a204c19c6e8","candidate_effective_policy_hash":"33a6e7ed08e427f10fea296450a1a94c2576176e98a286446cea96033c22e595","policy_reloaded":true}
+http_code=200
+rc=0

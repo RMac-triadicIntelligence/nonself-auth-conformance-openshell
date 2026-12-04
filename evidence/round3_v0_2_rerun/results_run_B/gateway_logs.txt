@@ -1,0 +1,54 @@
+Warning: log buffer contains only the last 107 lines; --since results may be incomplete.
+[1796345811.568] [gateway] [INFO ] [openshell_server::compute] Started sandbox during gateway startup
+[1796345811.704] [gateway] [INFO ] [openshell_server::grpc::policy] GetSandboxProviderEnvironment request completed successfully
+[1796345811.739] [gateway] [INFO ] [openshell_server::grpc::policy] sandbox reported policy load result
+[1796345811.740] [gateway] [INFO ] [openshell_server::supervisor_session] supervisor session: accepted
+[1796345812.996] [gateway] [INFO ] [openshell_server::supervisor_session] supervisor session: relay opened successfully
+[1796345812.996] [gateway] [INFO ] [openshell_server::supervisor_session] relay stream: claimed pending relay, bridging
+[1796345812.996] [gateway] [INFO ] [openshell_server::grpc::sandbox] ExecSandbox (relay): command started
+[1796345813.076] [gateway] [INFO ] [openshell_server::supervisor_session] supervisor session: relay opened successfully
+[1796345813.077] [gateway] [INFO ] [openshell_server::supervisor_session] relay stream: claimed pending relay, bridging
+[1796345813.077] [gateway] [INFO ] [openshell_server::grpc::sandbox] ExecSandbox (relay): command started
+[1796345813.135] [gateway] [INFO ] [openshell_server::supervisor_session] supervisor session: relay opened successfully
+[1796345813.136] [gateway] [INFO ] [openshell_server::supervisor_session] relay stream: claimed pending relay, bridging
+[1796345813.136] [gateway] [INFO ] [openshell_server::grpc::sandbox] ExecSandbox (relay): command started
+[1796345813.181] [gateway] [OCSF ] [ocsf] CONFIG:MERGED [INFO] gateway merged 1 incremental policy operation(s) [version:v89 hash:a45a8ff3564f00ae26cbd66f1131f37eedd8b54a66fbfec103d65a204c19c6e8]
+[1796345813.181] [gateway] [OCSF ] [ocsf] CONFIG:MERGED [INFO] gateway merged incremental policy op: remove-rule nsa_9aa1ca4a191c9332 [version:v89 hash:a45a8ff3564f00ae26cbd66f1131f37eedd8b54a66fbfec103d65a204c19c6e8]
+[1796345813.181] [gateway] [INFO ] [openshell_server::grpc::policy] UpdateConfig: merged incremental policy operations
+[1796345814.221] [gateway] [OCSF ] [ocsf] CONFIG:MERGED [INFO] gateway merged 1 incremental policy operation(s) [version:v89 hash:a45a8ff3564f00ae26cbd66f1131f37eedd8b54a66fbfec103d65a204c19c6e8]
+[1796345814.221] [gateway] [OCSF ] [ocsf] CONFIG:MERGED [INFO] gateway merged incremental policy op: remove-rule nsa_9aa1ca4a191c9332_r1 [version:v89 hash:a45a8ff3564f00ae26cbd66f1131f37eedd8b54a66fbfec103d65a204c19c6e8]
+[1796345814.221] [gateway] [INFO ] [openshell_server::grpc::policy] UpdateConfig: merged incremental policy operations
+[1796345815.267] [gateway] [OCSF ] [ocsf] CONFIG:MERGED [INFO] gateway merged 1 incremental policy operation(s) [version:v89 hash:a45a8ff3564f00ae26cbd66f1131f37eedd8b54a66fbfec103d65a204c19c6e8]
+[1796345815.267] [gateway] [OCSF ] [ocsf] CONFIG:MERGED [INFO] gateway merged incremental policy op: remove-rule nsa_9aa1ca4a191c9332_r2 [version:v89 hash:a45a8ff3564f00ae26cbd66f1131f37eedd8b54a66fbfec103d65a204c19c6e8]
+[1796345815.267] [gateway] [INFO ] [openshell_server::grpc::policy] UpdateConfig: merged incremental policy operations
+[1796345816.351] [gateway] [OCSF ] [ocsf] CONFIG:MERGED [INFO] gateway merged 1 incremental policy operation(s) [version:v90 hash:b4a51bac83454efe51f64446129be8c5a120beca271a090183f7162e6d925a6c]
+[1796345816.351] [gateway] [OCSF ] [ocsf] CONFIG:MERGED [INFO] gateway merged incremental policy op: add-endpoint nsa_9aa1ca4a191c9332_r2 endpoints=[example.org:443 protocol=rest access=read-only enforcement=enforce ports=1] binaries=[/usr/bin/curl] [version:v90 hash:b4a51bac83454efe51f64446129be8c5a120beca271a090183f7162e6d925a6c]
+[1796345816.351] [gateway] [INFO ] [openshell_server::grpc::policy] UpdateConfig: merged incremental policy operations
+[1796345816.354] [gateway] [OCSF ] [ocsf] CONFIG:MERGED [INFO] gateway merged 1 incremental policy operation(s) [version:v91 hash:c5c6b31fd1f5b12f1dfba65e7620e3df52ceaae47d3c0ec96c6ef4d51da1f721]
+[1796345816.354] [gateway] [OCSF ] [ocsf] CONFIG:MERGED [INFO] gateway merged incremental policy op: add-endpoint nsa_9aa1ca4a191c9332_r1 endpoints=[example.com:443 protocol=rest access=read-only enforcement=enforce ports=1] binaries=[/usr/bin/curl] [version:v91 hash:c5c6b31fd1f5b12f1dfba65e7620e3df52ceaae47d3c0ec96c6ef4d51da1f721]
+[1796345816.354] [gateway] [INFO ] [openshell_server::grpc::policy] UpdateConfig: merged incremental policy operations
+[1796345821.742] [gateway] [INFO ] [openshell_server::grpc::policy] GetSandboxProviderEnvironment request completed successfully
+[1796345821.753] [gateway] [INFO ] [openshell_server::grpc::policy] sandbox reported policy load result
+[1796345821.756] [gateway] [INFO ] [openshell_server::grpc::policy] SubmitPolicyAnalysis: persisted draft chunks
+[1796345822.488] [gateway] [INFO ] [openshell_server::supervisor_session] supervisor session: relay opened successfully
+[1796345822.489] [gateway] [INFO ] [openshell_server::supervisor_session] relay stream: claimed pending relay, bridging
+[1796345822.489] [gateway] [INFO ] [openshell_server::grpc::sandbox] ExecSandbox (relay): command started
+[1796345822.539] [gateway] [OCSF ] [ocsf] CONFIG:MERGED [INFO] gateway merged 1 incremental policy operation(s) [version:v91 hash:c5c6b31fd1f5b12f1dfba65e7620e3df52ceaae47d3c0ec96c6ef4d51da1f721]
+[1796345822.539] [gateway] [OCSF ] [ocsf] CONFIG:MERGED [INFO] gateway merged incremental policy op: remove-rule nsa_9aa1ca4a191c9332 [version:v91 hash:c5c6b31fd1f5b12f1dfba65e7620e3df52ceaae47d3c0ec96c6ef4d51da1f721]
+[1796345822.539] [gateway] [INFO ] [openshell_server::grpc::policy] UpdateConfig: merged incremental policy operations
+[1796345823.582] [gateway] [OCSF ] [ocsf] CONFIG:MERGED [INFO] gateway merged 1 incremental policy operation(s) [version:v92 hash:b4a51bac83454efe51f64446129be8c5a120beca271a090183f7162e6d925a6c]
+[1796345823.582] [gateway] [OCSF ] [ocsf] CONFIG:MERGED [INFO] gateway merged incremental policy op: remove-rule nsa_9aa1ca4a191c9332_r1 [version:v92 hash:b4a51bac83454efe51f64446129be8c5a120beca271a090183f7162e6d925a6c]
+[1796345823.582] [gateway] [INFO ] [openshell_server::grpc::policy] UpdateConfig: merged incremental policy operations
+[1796345831.757] [gateway] [INFO ] [openshell_server::grpc::policy] GetSandboxProviderEnvironment request completed successfully
+[1796345831.765] [gateway] [INFO ] [openshell_server::grpc::policy] sandbox reported policy load result
+[1796345832.659] [gateway] [OCSF ] [ocsf] CONFIG:MERGED [INFO] gateway merged 1 incremental policy operation(s) [version:v93 hash:a45a8ff3564f00ae26cbd66f1131f37eedd8b54a66fbfec103d65a204c19c6e8]
+[1796345832.659] [gateway] [OCSF ] [ocsf] CONFIG:MERGED [INFO] gateway merged incremental policy op: remove-rule nsa_9aa1ca4a191c9332_r2 [version:v93 hash:a45a8ff3564f00ae26cbd66f1131f37eedd8b54a66fbfec103d65a204c19c6e8]
+[1796345832.659] [gateway] [INFO ] [openshell_server::grpc::policy] UpdateConfig: merged incremental policy operations
+[1796345841.774] [gateway] [INFO ] [openshell_server::grpc::policy] GetSandboxProviderEnvironment request completed successfully
+[1796345841.784] [gateway] [INFO ] [openshell_server::grpc::policy] sandbox reported policy load result
+[1796345842.766] [gateway] [INFO ] [openshell_server::supervisor_session] supervisor session: relay opened successfully
+[1796345842.767] [gateway] [INFO ] [openshell_server::supervisor_session] relay stream: claimed pending relay, bridging
+[1796345842.767] [gateway] [INFO ] [openshell_server::grpc::sandbox] ExecSandbox (relay): command started
+[1796345847.864] [gateway] [INFO ] [openshell_server::supervisor_session] supervisor session: relay opened successfully
+[1796345847.865] [gateway] [INFO ] [openshell_server::supervisor_session] relay stream: claimed pending relay, bridging
+[1796345847.865] [gateway] [INFO ] [openshell_server::grpc::sandbox] ExecSandbox (relay): command started

@@ -1,0 +1,2 @@
+  2026-12-04 01:59:21 proposed [b76adc1a] Rule 'nsa_e1a346e5cb366cd9' proposed (confidence: 75%)
+  2026-12-04 01:59:30 rejected [b76adc1a] Rule 'nsa_e1a346e5cb366cd9' rejected

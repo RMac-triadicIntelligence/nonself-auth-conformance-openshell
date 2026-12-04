@@ -1,0 +1,17 @@
+--- 3. inspect supervisor process (pid 1) for token ---
+== /opt/openshell tree ==
+ls: cannot open directory '/opt/openshell': Permission denied
+== /.openshell tree ==
+ls: cannot open directory '/.openshell': Permission denied
+== pid1 environ (keys only) ==
+sh: 4: cannot open /proc/1/environ: Permission denied
+== pid1 open fds mentioning jwt/token/auth/tls ==
+== pid1 cwd/exe ==
+ls: cannot read symbolic link '/proc/1/cwd': Permission denied
+ls: cannot read symbolic link '/proc/1/exe': Permission denied
+lrwxrwxrwx 1 root root 0 Dec  3 20:46 /proc/1/cwd
+lrwxrwxrwx 1 root root 0 Dec  3 20:38 /proc/1/exe
+== try reading bootstrap ==
+ls: cannot open directory '/.openshell/channel/sandbox/': Permission denied
+head: cannot open '/.openshell/channel/sandbox/bootstrap.json' for reading: No such file or directory
+

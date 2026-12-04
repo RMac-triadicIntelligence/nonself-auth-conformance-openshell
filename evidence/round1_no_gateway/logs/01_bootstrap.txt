@@ -1,0 +1,13 @@
+[ok] python >= 3.10                        3.13.5
+[ok] cryptography                          51.0.0
+[ok] OS                                    Linux-6.12.113+-x86_64-with-glibc2.41
+[ok] git                                   git version 2.47.3
+[ok] curl                                  present
+[--] container runtime (docker or podman)  missing -> needed by OpenShell
+[--] openshell CLI                         missing -> see 02_INSTALL_AND_SETUP.md
+[--] OPENSHELL_LIVE=1                      unset (scaffold mode)
+
+reference + lineage batteries: READY
+live OpenShell run:            NOT READY
+
+Next:  . .venv/bin/activate && python run_all.py reference && python mutate.py

@@ -1,0 +1,7 @@
+Package: openshell
+Architecture: amd64
+Version: 0.1.11-1
+0e4921ad8954c39519417547c5d2b47608039e2c803c01ee4d82cec6d4fa131c  /usr/bin/openshell
+4323dbb1553b00978b7487c99608b2e75bad0f77262e9236ce0a4d619a1ef76c  /usr/bin/openshell-gateway
+5a2a3b978472307ac41d602bd159f8c52cf28c792b8d3f6394ff27d7b49a0cf5  /usr/bin/openshell-prover
+openshell-prover 0.1.11

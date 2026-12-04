@@ -1,0 +1,14 @@
+Network Rules:  (version 2, 1 chunk)
+
+  Chunk: e8921b66-8a70-4c7e-84a5-ccf3d708ba86
+  Status: pending
+  Rule: nsa_e1a346e5cb366cd9
+  Binary: /usr/bin/curl
+  Confidence: 65%
+  Rationale: Allow curl to connect to httpbin.org:443 (HTTPS).
+  Prover: prover: no new findings
+  Candidate: 5ca5b33d9700
+  Endpoints: httpbin.org:443 [L7 rest, allow GET /get]
+  Binaries: /usr/bin/curl
+  Hits: 2 (first seen 2026-12-04 01:58:24, last seen 2026-12-04 01:58:24)
+

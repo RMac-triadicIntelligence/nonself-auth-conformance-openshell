@@ -1,0 +1,14 @@
+$ import openai profile
+error: unexpected argument 'install/openshell-src-v0.1.11/providers/openai.yaml' found
+
+Usage: openshell profile import [OPTIONS] <--file <FILE>|--from <FROM>|--url <URL>>
+
+For more information, try '--help'.
+$ create throwaway provider
+Error:   × provider profile 'openai' not found; import a matching profile before
+  │ using this provider type
+
+$ attach to sandbox
+  provider    Manage providers attached to a sandbox
+Error:   × code: 'Some requested entity was not found', message: "provider not found"
+

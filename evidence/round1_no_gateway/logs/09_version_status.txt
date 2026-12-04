@@ -1,0 +1,12 @@
+$ which openshell
+/usr/bin/openshell
+$ openshell --version
+openshell 0.1.11
+exit=0
+$ openshell status
+Gateway Status
+
+  Status: No gateway configured.
+
+Register a gateway with: openshell gateway add <endpoint>
+exit=0

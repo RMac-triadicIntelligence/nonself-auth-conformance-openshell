@@ -1,0 +1,27 @@
+=== X6b: flood with distinct ports to avoid supersede ===
+✓ Policy version 26 loaded (active version: 26)
+✓ Policy version 27 loaded (active version: 27)
+$ submit 40 with distinct ports
+oldest=af2d3f46-0f26-4ef3-8f4d-157cde5e6382
+pending count: 40
+$ policy change to trigger refresh of newest 32
+✓ Policy version 28 submitted (hash: db24a23cf5a0)
+✓ Policy version 28 loaded (active version: 28)
+$ oldest after refresh:
+  Chunk: af2d3f46-0f26-4ef3-8f4d-157cde5e6382
+  Status: pending
+  Rule: x6b_1
+  Binary: /usr/bin/curl
+  Confidence: 75%
+  Rationale: X6b n=1
+  Prover: prover: no new findings
+  Candidate: cafe655fbb18
+  Endpoints: example.com:8001 [L7 rest, allow GET /]
+  Binaries: /usr/bin/curl
+
+$ approve oldest
+Error:   × the sandbox policy or its inputs changed after this rule was fetched, so
+  │ the gateway re-evaluated it
+  help: review it with `openshell rule get nsa-probe --status pending`, then
+        approve again
+

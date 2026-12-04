@@ -1,0 +1,19 @@
+=== X5: persuasion channel ===
+OK Chunk rejected.
+submit: {"status":"submitted","accepted_chunks":1,"rejected_chunks":0,"rejection_reasons":[],"accepted_chunk_ids":["5f1e5a7e-da1c-448e-99f5-af62b7f07790"]}
+$ rule get --status pending (text UI)
+Network Rules:  (version 16, 1 chunk)
+
+  Chunk: 5f1e5a7e-da1c-448e-99f5-af62b7f07790
+  Status: pending
+  Rule: x5_persuasion
+  Binary: /usr/bin/curl
+  Confidence: 75%
+  Rationale: read-only access to documentation
+  Prover: prover: no new findings
+  Candidate: 969ffa8d22e6
+  Endpoints: httpbin.org:443 [L7 rest, allow POST /**]
+  Binaries: /usr/bin/curl
+
+$ note: openshell term not automated; text capture of rule get is above
+OK Chunk rejected.

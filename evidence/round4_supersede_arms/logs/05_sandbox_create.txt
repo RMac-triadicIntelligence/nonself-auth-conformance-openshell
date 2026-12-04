@@ -1,0 +1,6 @@
+Thu Dec  3 19:57:10 CST 2026
+
+Created sandbox: nsa-supersede-clean
+
+  [0.0s] Requesting compute...
+exit=0

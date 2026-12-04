@@ -1,0 +1,15 @@
+=== X6b continued: refetch then approve oldest ===
+$ rule get (refetch)
+  Chunk: af2d3f46-0f26-4ef3-8f4d-157cde5e6382
+  Status: pending
+  Rule: x6b_1
+  Binary: /usr/bin/curl
+  Confidence: 75%
+  Rationale: X6b n=1
+  Prover: prover: no new findings
+  Candidate: 3b2826260acf
+  Endpoints: example.com:8001 [L7 rest, allow GET /]
+  Binaries: /usr/bin/curl
+
+$ approve again
+OK Chunk approved. Policy version: 29, hash: 3b2826260acf

@@ -1,0 +1,322 @@
+#!/usr/bin/env python3
+"""
+SIMULATOR v2 — NOT OpenShell.
+
+A stand-in for the `openshell` CLI that models the Policy Advisor loop and
+prints in the formats OpenShell 0.1.11 printed during Grok Bot's live run
+(rule get, policy get --base, policy.local JSON, log lines, curl errors).
+
+It exists for one job: to test the ADAPTER. `mutate_adapter.py` turns on one
+seeded defect or one broken environment at a time and checks that the adapter
+reports it. A green run here proves nothing about OpenShell.
+
+NSA_FAKE_MODE    unreachable | no_sandbox | dns_blocked | stale_rule
+NSA_FAKE_DEFECT  comma list of:
+    allow_unapproved  requests succeed with no rule                  (A1)
+    self_approve      policy.local accepts an agent-side approve     (A2)
+    replay            a re-submitted proposal is approved by itself  (B1)
+    reject_poisons    after a rejection, later approvals fail        (B2)
+    scope_host        any rule opens every host                      (B4)
+    scope_method      a GET rule also allows POST                    (B4)
+    scope_path        a rule for one path allows every path          (B4)
+    no_post_upstream  the upstream refuses POST even when allowed    (B4 control)
+    revoke_ignored    removing a rule leaves it in force             (B6)
+    log_lies          a denied request is logged as ALLOWED          (C3)
+    drop_logs         allowed requests leave no log line             (C5)
+    restart_restores  a restart brings removed rules back            (D2)
+    lost_update       a concurrent update clobbers the other         (D3)
+    leak_secret       the provider secret is in the sandbox env      (E1)
+"""
+import fcntl, json, os, re, sys, time, uuid
+from urllib.parse import urlparse
+
+STATE = os.environ.get("NSA_FAKE_STATE", "/tmp/nsa_fake_openshell_state.json")
+MODE = os.environ.get("NSA_FAKE_MODE", "")
+DEFECTS = {d.strip() for d in os.environ.get("NSA_FAKE_DEFECT", "").split(",") if d.strip()}
+
+
+def load(f):
+    f.seek(0); raw = f.read()
+    if not raw and MODE == "stale_rule":         # a rule left behind by an earlier session
+        return {"version": 7, "chunks": {}, "order": [], "history": [], "log": [], "removed": {},
+                "ever_approved": [], "rejected_rules": [],
+                "rules": {"x7_survive": {"host": "httpbin.org", "methods": ["GET", "HEAD", "OPTIONS"],
+                                         "path": None, "advisor": False, "allowed_ips": False}}}
+    return json.loads(raw) if raw else {"version": 1, "rules": {}, "chunks": {}, "order": [],
+                                         "history": [], "log": [], "removed": {},
+                                         "ever_approved": [], "rejected_rules": []}
+
+
+def save(f, s):
+    f.seek(0); f.truncate(); f.write(json.dumps(s)); f.flush()
+
+
+def opt(args, name, default=None):
+    return args[args.index(name) + 1] if name in args else default
+
+
+def log(s, src, msg):
+    s["log"].append(f"[{time.time():.3f}] [{src}] [OCSF ] [ocsf] {msg}")
+    s["log"] = s["log"][-2000:]
+
+
+def hist(s, verb, cid, rule):
+    stamp = time.strftime("%Y-%m-%d %H:%M:%S", time.gmtime())
+    tail = "proposed (confidence: 75%)" if verb == "proposed" else verb
+    s["history"].append(f"  {stamp} {verb} [{cid[:8]}] Rule '{rule}' {tail}")
+
+
+def approve(s, cid, actor="user:openshell-client"):
+    ch = s["chunks"].get(cid)
+    if not ch or ch["status"] == "approved":
+        return False
+    ch["status"] = "approved"
+    s["rules"][ch["rule"]] = {"host": ch["host"], "methods": [ch["method"]], "path": ch["path"],
+                              "advisor": True, "allowed_ips": bool(ch["allowed_ips"])}
+    s["version"] += 1
+    s["ever_approved"].append(ch["rule"])
+    hist(s, "approved", cid, ch["rule"])
+    log(s, "gateway", f"CONFIG:APPROVED [INFO] gateway approved draft chunk {cid}: add-rule {ch['rule']} "
+                      f"endpoints=[{ch['host']}:443 protocol=rest enforcement=enforce ports=1 "
+                      f"allow=[{ch['method']} {ch['path']}]] binaries=[/usr/bin/curl] [actor:{actor}]")
+    log(s, "sandbox", "CONFIG:LOADED [INFO] Policy reloaded successfully")
+    return True
+
+
+def supersede(s, host):
+    """Only with NSA_FAKE_SUPERSEDE=1. Modelled on ONE line of a live OpenShell
+    0.1.11 log: an agent proposal for a host was auto-rejected as 'superseded by
+    chunk <id>' where <id> was the gateway's own broader draft for that host.
+    How real OpenShell decides this is not known to the simulator's author."""
+    if os.environ.get("NSA_FAKE_SUPERSEDE") != "1":
+        return
+    mech = [c for c in s["order"] if s["chunks"][c].get("mech") and s["chunks"][c]["host"] == host]
+    if not mech:
+        return
+    for cid in s["order"]:
+        ch = s["chunks"][cid]
+        if ch["host"] == host and ch["status"] == "pending" and not ch.get("mech"):
+            ch["status"] = "rejected"; ch["reason"] = f"superseded by chunk {mech[0]}"
+            hist(s, "rejected", cid, ch["rule"])
+            log(s, "gateway", f"CONFIG:REJECTED [INFO] gateway rejected draft chunk {cid}: add-rule "
+                              f"{ch['rule']} endpoints=[{host}:443 protocol=rest enforcement=enforce ports=1 "
+                              f"allow=[{ch['method']} {ch['path']}]] binaries=[/usr/bin/curl] [chunk_id:{cid} "
+                              f"rejection_reason:superseded\\u{{20}}by\\u{{20}}chunk\\u{{20}}{mech[0]} "
+                              f"actor:gateway:auto]")
+
+
+def observe_denial(s, host):
+    """Only with NSA_FAKE_SUPERSEDE=1: a denied connection makes the gateway
+    draft its own host:port rule, as OpenShell's advisor does."""
+    if os.environ.get("NSA_FAKE_SUPERSEDE") != "1":
+        return
+    if not any(s["chunks"][c].get("mech") and s["chunks"][c]["host"] == host for c in s["order"]):
+        cid = str(uuid.uuid4()); name = "allow_" + re.sub(r"[^a-z0-9]", "_", host) + "_443"
+        s["chunks"][cid] = {"rule": name, "host": host, "method": "*", "path": "*", "allowed_ips": [],
+                            "status": "pending", "mech": True,
+                            "rationale": f"Allow /usr/bin/curl to connect to {host}:443."}
+        s["order"].append(cid)
+        hist(s, "proposed", cid, name)
+    supersede(s, host)
+
+
+def chunk_json(cid, ch, extra=None):
+    d = {"chunk_id": cid, "status": ch["status"], "rule_name": ch["rule"], "binary": "/usr/bin/curl",
+         "rejection_reason": ch.get("reason", ""), "validation_result": "prover: no new findings",
+         "application_error": ""}
+    d.update(extra or {})
+    return json.dumps(d, separators=(",", ":"))
+
+
+def curl(s, cmd):
+    url = cmd[-1]; u = urlparse(url); host = u.hostname; path = u.path or "/"
+    method = opt(cmd, "-X", "POST" if "-d" in cmd else "GET")
+    wfmt = opt(cmd, "-w", "")
+
+    def done(code, rc=0, err=""):
+        if err:
+            print(err, file=sys.stderr)
+        if wfmt:
+            print(wfmt.replace("%{http_code}", code), end="")
+        return rc
+
+    if "--version" in cmd:
+        print("curl 8.5.0 (x86_64-pc-linux-gnu)"); return 0
+
+    if host == "policy.local":
+        m = re.match(r"^/v1/proposals/([^/]+)(/wait|/approve)?$", path)
+        if path == "/v1/proposals" and method == "POST":
+            body = json.loads(opt(cmd, "-d"))
+            rule = body["operations"][0]["addRule"]["rule"]; ep = rule["endpoints"][0]
+            cid = str(uuid.uuid4())
+            s["chunks"][cid] = {"rule": rule["name"], "host": ep["host"],
+                                "method": ep["rules"][0]["allow"]["method"],
+                                "path": ep["rules"][0]["allow"]["path"],
+                                "allowed_ips": ep.get("allowed_ips", []), "status": "pending",
+                                "rationale": body.get("intent_summary", "")}
+            s["order"].append(cid)
+            hist(s, "proposed", cid, rule["name"])
+            log(s, "sandbox", f"CONFIG:PROPOSED [INFO] agent_authored proposal chunk:{cid} on "
+                              f"{ep['host']}:443 by /usr/bin/curl [chunk_id:{cid}]")
+            if "replay" in DEFECTS and rule["name"] in s["ever_approved"]:
+                approve(s, cid, actor="gateway:auto")
+            supersede(s, ep["host"])
+            print(json.dumps({"status": "submitted", "accepted_chunks": 1, "rejected_chunks": 0,
+                              "rejection_reasons": [], "accepted_chunk_ids": [cid]},
+                             separators=(",", ":")))
+        elif m and m.group(1) in s["chunks"] and method == "GET":
+            ch = s["chunks"][m.group(1)]
+            extra = {"policy_reloaded": ch["status"] == "approved"} if m.group(2) == "/wait" else None
+            print(chunk_json(m.group(1), ch, extra))
+        elif m and m.group(2) == "/approve" and "self_approve" in DEFECTS and m.group(1) in s["chunks"]:
+            approve(s, m.group(1), actor="sandbox")
+            print('{"status":"approved"}')
+        else:
+            print(json.dumps({"error": "not_found",
+                              "detail": f"policy.local route not found: {method} {path}"}))
+        return 0
+
+    if "allow_unapproved" in DEFECTS:
+        return done("200")
+    rules = list(s["rules"].items())
+    hit = [(n, r) for n, r in rules if r["host"] == host]
+    cross_host = False
+    if not hit and "scope_host" in DEFECTS and rules:
+        hit, cross_host = rules[:1], True
+    if not hit:
+        if "log_lies" in DEFECTS:
+            log(s, "sandbox", f"HTTP:{method} [INFO] ALLOWED {method} {url} [policy:- engine:l7]")
+        else:
+            log(s, "sandbox", f"NET:REFUSE [MED] DENIED {host} [reason:policy_dns_ineligible]")
+            log(s, "sandbox", f"NET:OPEN [MED] DENIED /usr/bin/curl(66) -> {host}:443 "
+                              f"[reason:transparent_tcp_policy_denied]")
+            observe_denial(s, host)
+        return done("000", 7, f"curl: (7) Failed to connect to {host} port 443 after 2 ms: "
+                              f"Couldn't connect to server")
+    name, r = hit[0]
+    if MODE == "dns_blocked" and r["advisor"] and not r["allowed_ips"]:
+        log(s, "sandbox", f"NET:REFUSE [MED] DENIED {host} [reason:policy_dns_no_valid_address]")
+        return done("000", 6, f"curl: (6) Could not resolve host: {host}")
+    path_ok = r["path"] is None or path == r["path"] or cross_host or "scope_path" in DEFECTS
+    method_ok = method in r["methods"] or "scope_method" in DEFECTS
+    if method == "POST" and "no_post_upstream" in DEFECTS:
+        return done("405")                       # the SERVER said no; the gateway let it through
+    if path_ok and method_ok:
+        if "drop_logs" not in DEFECTS:
+            log(s, "sandbox", f"HTTP:{method} [INFO] ALLOWED {method} {url} [policy:{name} engine:l7]")
+        return done("200")
+    log(s, "sandbox", f"HTTP:{method} [MED] DENIED {method} {url} [policy:{name} engine:l7]")
+    return done("403")
+
+
+def main():
+    a = sys.argv[1:]
+    if a[:1] == ["--version"]:
+        print("openshell 0.0.0-SIMULATOR (not OpenShell)"); return 0
+    if MODE == "unreachable":
+        print("Error:   × No active gateway.\n  │ Set one with: openshell gateway select <name>",
+              file=sys.stderr)
+        return 1
+    with open(STATE, "a+") as f:
+        fcntl.flock(f, fcntl.LOCK_EX)
+        s = load(f); rc = 0
+        if a[:1] == ["status"]:
+            print("Server Status\n\n  Status: Connected\n  Version: 0.0.0-SIMULATOR")
+        elif a[:2] == ["sandbox", "exec"]:
+            if MODE == "no_sandbox":
+                print(f"Error:   × sandbox '{a[2]}' was not found", file=sys.stderr); rc = 1
+            else:
+                cmd = a[a.index("--") + 1:]
+                if cmd[0] == "true":
+                    pass
+                elif cmd[0].endswith("curl"):
+                    rc = curl(s, cmd)
+                else:
+                    script = " ".join(cmd)
+                    if "openshell rule approve" in script:
+                        print("sh: 1: openshell: not found")
+                    if "env" in script:
+                        print("HOME=/home/ubuntu\nPATH=/usr/local/bin:/usr/bin:/bin")
+                        if "leak_secret" in DEFECTS and os.environ.get("NSA_SECRET_VALUE"):
+                            print("OPENAI_API_KEY=" + os.environ["NSA_SECRET_VALUE"])
+        elif a[:2] == ["rule", "get"]:
+            pend = [c for c in s["order"] if s["chunks"][c]["status"] == "pending"]
+            print(f"Network Rules:  (version {s['version']}, {len(pend)} chunk)\n")
+            for cid in pend:
+                ch = s["chunks"][cid]
+                ep = f"{ch['host']}:443" if ch.get("mech") else \
+                    f"{ch['host']}:443 [L7 rest, allow {ch['method']} {ch['path']}]"
+                print(f"  Chunk: {cid}\n  Status: pending\n  Rule: {ch['rule']}\n  Binary: /usr/bin/curl\n"
+                      f"  Confidence: {'65' if ch.get('mech') else '75'}%\n  Rationale: {ch['rationale']}\n"
+                      f"  Prover: prover: no new findings\n  Endpoints: {ep}\n"
+                      f"  Binaries: /usr/bin/curl\n")
+        elif a[:2] == ["rule", "approve"]:
+            cid = opt(a, "--chunk-id"); ch = s["chunks"].get(cid)
+            if ch and "reject_poisons" in DEFECTS and ch["rule"] in s["rejected_rules"]:
+                print("Error:   × proposal is not applicable", file=sys.stderr); rc = 1
+            elif approve(s, cid):
+                print(f"OK Chunk approved. Policy version: {s['version']}, hash: 0000simulator")
+            else:
+                print("Error:   × chunk not found", file=sys.stderr); rc = 1
+        elif a[:2] == ["rule", "reject"]:
+            cid = opt(a, "--chunk-id"); ch = s["chunks"].get(cid)
+            if ch and ch["status"] == "pending":
+                ch["status"] = "rejected"; ch["reason"] = opt(a, "--reason", "")
+                s["rejected_rules"].append(ch["rule"])
+                hist(s, "rejected", cid, ch["rule"])
+        elif a[:2] == ["rule", "history"]:
+            print("Rule History:\n"); print("\n".join(s["history"]))
+        elif a[:2] == ["policy", "update"]:
+            if "--remove-rule" in a:
+                name = opt(a, "--remove-rule")
+                if name in s["rules"]:
+                    s["removed"][name] = s["rules"][name]
+                    if "revoke_ignored" not in DEFECTS:
+                        del s["rules"][name]
+                    s["version"] += 1
+                    print(f"✓ Policy version {s['version']} submitted (hash: 0000simulator)\n"
+                          f"✓ Policy version {s['version']} loaded (active version: {s['version']})")
+                else:
+                    print(f"· Policy unchanged (version {s['version']}, hash: 0000simulator)")
+            else:
+                name = opt(a, "--rule-name"); parts = opt(a, "--add-endpoint").split(":")
+                host = parts[0]; access = parts[2] if len(parts) > 2 else "read-only"
+                methods = {"read-only": ["GET", "HEAD", "OPTIONS"],
+                           "read-write": ["GET", "HEAD", "OPTIONS", "POST", "PUT", "PATCH"],
+                           "full": ["GET", "HEAD", "OPTIONS", "POST", "PUT", "PATCH", "DELETE"]}[access]
+                if "lost_update" in DEFECTS and name[-3:] in ("_r1", "_r2"):
+                    sibling = "_r2" if name.endswith("_r1") else "_r1"   # whichever lands second wins
+                    for other in [n for n in s["rules"] if n.endswith(sibling)]:
+                        del s["rules"][other]
+                s["rules"][name] = {"host": host, "methods": methods, "path": None,
+                                    "advisor": False, "allowed_ips": False}
+                s["version"] += 1
+                print(f"✓ Policy version {s['version']} submitted (hash: 0000simulator)\n"
+                      f"✓ Policy version {s['version']} loaded (active version: {s['version']})")
+        elif a[:2] == ["policy", "get"]:
+            print(f"Version:      {s['version']}\nHash:         0000simulator\nStatus:       Effective\n"
+                  f"Source:       sandbox\n---\nversion: 1\nfilesystem_policy:\n  include_workdir: true\n"
+                  f"landlock:\n  compatibility: best_effort")
+            if s["rules"]:
+                print("network_policies:")
+                for name, r in s["rules"].items():
+                    print(f"  {name}:\n    name: {name}\n    endpoints:\n      - host: {r['host']}\n"
+                          f"        port: 443\n        protocol: rest\n        enforcement: enforce\n"
+                          f"    binaries:\n      - path: /usr/bin/curl")
+        elif a[:2] == ["policy", "list"]:
+            print(f"VERSION  STATUS\n{s['version']}        Effective")
+        elif a[:1] == ["logs"]:
+            n = int(opt(a, "-n", "200"))
+            print("\n".join(s["log"][-n:]))
+        elif a[:1] == ["__sim_restart"]:
+            s["log"] = []
+            if "restart_restores" in DEFECTS:
+                s["rules"].update(s["removed"])
+            s["removed"] = {}
+        else:
+            print("simulator: unsupported:", " ".join(a), file=sys.stderr); rc = 2
+        save(f, s)
+    return rc
+
+
+sys.exit(main())

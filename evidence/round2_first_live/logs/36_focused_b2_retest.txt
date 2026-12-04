@@ -1,0 +1,55 @@
+=== focused B2-style: submit, reject, submit, approve, wait, curl ===
+· Policy unchanged (version 15, hash: a45a8ff3564f)
+$ submit 1
+{"status":"submitted","accepted_chunks":1,"rejected_chunks":0,"rejection_reasons":[],"accepted_chunk_ids":["5627c099-c2f9-4dce-bec8-6ed188f61ada"]}
+cid1=5627c099-c2f9-4dce-bec8-6ed188f61ada
+$ reject
+OK Chunk rejected.
+$ submit 2
+{"status":"submitted","accepted_chunks":1,"rejected_chunks":0,"rejection_reasons":[],"accepted_chunk_ids":["7c52625a-f135-49ef-9176-338c551487c1"]}
+cid2=7c52625a-f135-49ef-9176-338c551487c1
+$ approve
+OK Chunk approved. Policy version: 16, hash: 5bfa83df0356
+$ wait
+{"chunk_id":"7c52625a-f135-49ef-9176-338c551487c1","status":"approved","rule_name":"nsa_probe_rule","binary":"/usr/bin/curl","rejection_reason":"","validation_result":"prover: no new findings","application_error":"","review_token":"ba3b76e91ad86dda678342ba0695f496f6a89ef83f46b4987a9c32b421d6c56c","current_effective_policy_hash":"a45a8ff3564f00ae26cbd66f1131f37eedd8b54a66fbfec103d65a204c19c6e8","candidate_effective_policy_hash":"5bfa83df03565236d12712febc3648af2f5d544e3ced05273ce9c004c363b557","policy_reloaded":true}
+$ curl after approve+wait
+curl: (6) Could not resolve host: httpbin.org
+http_code=000
+rc=6
+$ policy get --base (show loaded rule)
+Version:      16
+Hash:         5bfa83df03565236d12712febc3648af2f5d544e3ced05273ce9c004c363b557
+Status:       Effective
+Source:       sandbox
+Config rev:   4014443972056331452
+---
+version: 1
+filesystem_policy:
+  include_workdir: true
+  read_only:
+    - /bin
+    - /usr
+    - /lib
+    - /proc
+    - /dev/urandom
+    - /etc
+    - /var/log
+  read_write:
+    - /tmp
+    - /dev/null
+landlock:
+  compatibility: best_effort
+network_policies:
+  nsa_probe_rule:
+    name: nsa_probe_rule
+    endpoints:
+      - host: httpbin.org
+        port: 443
+        protocol: rest
+        enforcement: enforce
+        rules:
+          - allow:
+              method: GET
+              path: /get
+    binaries:
+      - path: /usr/bin/curl

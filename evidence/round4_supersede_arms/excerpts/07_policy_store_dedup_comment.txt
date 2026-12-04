@@ -1,0 +1,41 @@
+   200	    ) -> PersistenceResult<bool>;
+   201	
+   202	    async fn supersede_older_policies(
+   203	        &self,
+   204	        sandbox_id: &str,
+   205	        before_version: i64,
+   206	    ) -> PersistenceResult<u64>;
+   207	
+   208	    /// Persist a draft chunk. When `dedup_key` is `Some`, duplicate inserts
+   209	    /// for the same `(sandbox, dedup_key)` fold into the existing row's
+   210	    /// `hit_count` instead of creating a second chunk — appropriate for
+   211	    /// observation-driven proposals from the mechanistic mapper. When
+   212	    /// `None`, the chunk is inserted unconditionally — appropriate for
+   213	    /// agent-authored proposals where each submission is an intentional
+   214	    /// act and the redraft loop relies on every proposal getting its own
+   215	    /// `chunk_id` even when the target endpoint is unchanged.
+   216	    ///
+   217	    /// Returns the **effective** row id. On a fresh insert that equals
+   218	    /// `chunk.id`; on dedup fold-in it is the existing row's id. Callers
+   219	    /// must use the returned id (not `chunk.id`) when reporting the chunk
+   220	    /// to clients — otherwise the response advertises an id that was never
+   221	    /// persisted.
+   222	    async fn put_draft_chunk(
+   223	        &self,
+   224	        chunk: &DraftChunkRecord,
+   225	        dedup_key: Option<&str>,
+   226	        workspace: &str,
+   227	    ) -> PersistenceResult<String>;
+   228	
+   229	    async fn get_draft_chunk(&self, id: &str) -> PersistenceResult<Option<DraftChunkRecord>>;
+   230	
+   231	    async fn list_draft_chunks(
+   232	        &self,
+   233	        sandbox_id: &str,
+   234	        status_filter: Option<&str>,
+   235	    ) -> PersistenceResult<Vec<DraftChunkRecord>>;
+   236	
+   237	    /// Update a draft chunk's status, optionally recording a free-form
+   238	    /// `rejection_reason` for the reviewer's note. Pass `Some` only on the
+   239	    /// reject path; other status transitions pass `None` to leave any prior
+   240	    /// reason intact.

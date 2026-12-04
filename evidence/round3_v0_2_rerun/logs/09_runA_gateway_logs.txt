@@ -1,0 +1,17 @@
+Thu Dec  3 18:53:12 CST 2026
+Error: no container with name or ID "openshell-gateway" found: no such container
+No journal files were found.
+-- No entries --
+total 60
+drwx------   8 box  box   4096 Dec  3 14:36 .
+drwxrwxrwt. 35 root root 20480 Dec  3 18:53 ..
+srwxrwxrwx   1 box  box      0 Dec  2 07:46 bus
+-rw-r--r--   1 box  box      7 Dec  2 07:46 bus.lock
+drwx------   7 box  box   4096 Dec  3 14:33 containers
+drwx------   7 box  box   4096 Dec  3 14:52 crun
+-rw-r--r--   1 box  box     36 Dec  2 07:46 dbus-session-address
+drwx-----T   3 box  box   4096 Dec  3 14:33 libpod
+drwxr-xr-x   2 box  box   4096 Dec  3 14:34 netns
+drwxr-xr-x   2 box  box   4096 Dec  3 14:36 podman
+drwx------   2 box  box   4096 Dec  2 07:46 pulse
+-rw-r--r--   1 box  box      0 Dec  2 07:46 sand-desktop-panel

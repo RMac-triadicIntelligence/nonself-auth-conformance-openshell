@@ -1,0 +1,5 @@
+Rule History:
+
+  2026-12-04 01:58:24 proposed [e8921b66] Rule 'nsa_e1a346e5cb366cd9' proposed (confidence: 65%)
+  2026-12-04 01:58:24 proposed [7bd60b25] Rule 'nsa_e1a346e5cb366cd9' proposed (confidence: 75%)
+  2026-12-04 01:58:27 rejected [7bd60b25] Rule 'nsa_e1a346e5cb366cd9' rejected

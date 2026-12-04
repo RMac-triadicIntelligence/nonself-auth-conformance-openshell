@@ -1,0 +1,22 @@
+=== X2: mechanistic drafts with advisor OFF ===
+✓ Sandbox nsa-x deletion accepted; cleanup is pending
+Created sandbox: nsa-x2
+
+  [0.0s] Requesting compute...
+$ settings (advisor should be unset/false)
+  agent_policy_proposals_enabled = <unset> (unset)
+  proposal_approval_mode = auto (sandbox)
+$ attempt denied connection (triggers mechanistic draft)
+curl: (7) Failed to connect to httpbin.org port 443 after 3 ms: Couldn't connect to server
+attempt1=000
+$ wait 20s for flush+auto
+$ rule history
+Rule History:
+
+  2026-12-03 20:45:45 proposed [b57b695b] Rule 'allow_httpbin_org_443' proposed (confidence: 65%)
+  2026-12-03 20:45:53 approved [b57b695b] Rule 'allow_httpbin_org_443' approved
+$ retry
+curl: (6) Could not resolve host: httpbin.org
+attempt2=000
+$ APPROVED/mechanistic logs
+[1796330753.363] [gateway] [OCSF ] [ocsf] CONFIG:APPROVED [INFO] auto-approved: no new prover findings (source=mechanistic) — chunk b57b695b-a5ba-40db-9305-5dde46c2e37e: add-rule allow_httpbin_org_443 endpoints=[httpbin.org:443 ports=1] binaries=[/usr/bin/curl] [auto:true source:mechanistic prover_delta:empty resolved_from:sandbox version:v2 hash:84ba5858c7447e73a7bdc2d37c75e2216729e4a48e4b3bad6b47ec44fe41ee08]

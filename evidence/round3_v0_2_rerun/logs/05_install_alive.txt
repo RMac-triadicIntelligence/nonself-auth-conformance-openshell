@@ -1,0 +1,19 @@
+$ openshell status
+Server Status
+
+  Gateway: openshell
+  Server: https://127.0.0.1:17670
+  Status: Connected
+  Authentication: Authenticated (mTLS transport)
+  Version: 0.1.11
+$ sandbox exec nsa-probe -- true
+exit=0
+$ sandbox list
+NAME       CREATED              PHASE
+nsa-probe  2026-12-03 20:38:08  Ready
+nsa-x2     2026-12-03 20:45:42  Ready
+$ provider list
+NAME           TYPE    CREDENTIAL_KEYS   CONFIG_KEYS
+nsa-throwaway  openai  1                 0
+386204 podman system service --time=0 unix:///tmp/xdg-runtime-box-3/podman/podman.sock
+406276 openshell-gateway

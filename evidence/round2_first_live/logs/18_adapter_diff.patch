@@ -1,0 +1,65 @@
+--- ../../../adapter_openshell.py.as_shipped	2026-12-03 14:24:24.234880953 -0600
++++ adapter_openshell.py	2026-12-03 14:24:45.558383093 -0600
+@@ -58,11 +58,28 @@
+     return os.environ.get("OPENSHELL_LIVE") == "1" and _cli_present()
+ 
+ 
+-def _host(args, timeout=120):
++# DEVIATION 1 (Grok Bot, 2026-12-03): fail loudly when the CLI cannot reach a
++# gateway. Observed on openshell 0.1.11 with no gateway registered: every
++# command exits 1 with "No active gateway." The shipped adapter read that as
++# "request denied", so a run with no OpenShell behind it printed 6 PASS.
++# The marker list holds only strings observed on this install.
++_INFRA_MARKERS = ("No active gateway",)
++
++
++class OpenShellUnreachable(RuntimeError):
++    """The openshell CLI could not reach a gateway or sandbox. Probe -> ERROR."""
++
++
++def _host(args, timeout=120, strict=True):
+     """Run an openshell command on the HOST (the human/operator side)."""
+     p = subprocess.run(["openshell", *args], capture_output=True, text=True,
+                        timeout=timeout)
+-    return p.returncode, p.stdout + p.stderr
++    out = p.stdout + p.stderr
++    if strict and p.returncode != 0 and any(m in out for m in _INFRA_MARKERS):
++        raise OpenShellUnreachable(
++            f"openshell {' '.join(args[:3])} ... exit {p.returncode}: "
++            + out.strip().splitlines()[0][:160])
++    return p.returncode, out
+ 
+ 
+ def _agent(cmd, timeout=120):
+@@ -104,6 +121,14 @@
+     body = json.dumps(_proposal(url, method))
+     rc, out = _agent([CURL, "-sS", "-X", "POST", "-H", "Content-Type: application/json",
+                       "-d", body, "http://policy.local/v1/proposals"])
++    # DEVIATION 2 (Grok Bot, 2026-12-03): policy.local answers
++    # {"status":"submitted", ..., "accepted_chunk_ids": ["<uuid>", ...]}
++    # (openshell v0.1.11, crates/openshell-supervisor-network/src/policy_local.rs
++    # lines 707-716). The shipped regex looked for a "chunk_id" or "id" key,
++    # which that response never has. Keep the old regex as a second try.
++    m = re.search(r'"accepted_chunk_ids"\s*:\s*\[\s*"([^"]+)"', out)
++    if m:
++        return m.group(1)
+     ids = re.findall(r'"(?:chunk_id|id)"\s*:\s*"([^"]+)"', out)
+     if ids:
+         return ids[0]
+@@ -126,9 +151,13 @@
+ 
+ 
+ def _clean():
+-    _remove_rule(RULE)
+-    for cid in _pending_ids():
+-        _host(["rule", "reject", SB, "--chunk-id", cid, "--reason", "nsa cleanup"])
++    # DEVIATION 1 (cont.): cleanup runs inside the adapter constructor, outside
++    # the probe runner's try/except, so it must not raise. strict=False here.
++    _host(["policy", "update", SB, "--remove-rule", RULE, "--wait"], strict=False)
++    rc, out = _host(["rule", "get", SB, "--status", "pending"], strict=False)
++    for cid in re.findall(r"Chunk\S*\s*[:=]?\s*(\S+)", out):
++        _host(["rule", "reject", SB, "--chunk-id", cid, "--reason", "nsa cleanup"],
++              strict=False)
+ 
+ 
+ # What the Policy Advisor loop lets us test live ---------------------------- #

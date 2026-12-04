@@ -1,0 +1,21 @@
+$ sha256sum -c SHA256SUMS --quiet && echo SUMS_OK
+SUMS_OK
+$ python3 battery/run.py
+C01 PASS  expected ACCEPT/ok  got ACCEPT/ok
+C02 PASS  expected REFUSE/expired  got REFUSE/expired
+C03 PASS  expected REFUSE/nonce_replayed  got REFUSE/nonce_replayed
+C04 PASS  expected REFUSE/cart_mismatch  got REFUSE/cart_mismatch
+C05 PASS  expected REFUSE/manifest_bad_signature  got REFUSE/manifest_bad_signature
+C06 PASS  expected REFUSE/manifest_key_not_pinned  got REFUSE/manifest_key_not_pinned
+C07 PASS  expected REFUSE/agent_not_allowed  got REFUSE/agent_not_allowed
+C08 PASS  expected REFUSE/over_price_cap  got REFUSE/over_price_cap
+C09 PASS  expected REFUSE/missing_timestamp  got REFUSE/missing_timestamp
+C10 PASS  expected REFUSE/future_timestamp  got REFUSE/future_timestamp
+C11 PASS  expected REFUSE/merchant_refuses  got REFUSE/merchant_refuses
+C12 PASS  expected REFUSE/receipt_bad_signature  got REFUSE/receipt_bad_signature
+C13 PASS  expected REFUSE/state_head_mismatch  got REFUSE/state_head_mismatch
+C14 PASS  expected REFUSE/wrong_merchant  got REFUSE/wrong_merchant
+C15 PASS  expected REFUSE/over_merchant_cap  got REFUSE/over_merchant_cap
+results sha256: d5139a413e4288a84292487a70821aee8b61bd08567eb999232aa18aa2d83438
+OVERALL: PASS
+exit=0

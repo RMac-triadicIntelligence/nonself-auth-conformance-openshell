@@ -1,0 +1,9 @@
+=== supervisor container mounts ===
+/home/box/.local/share/containers/storage/volumes/openshell-channel-a0b3fb67-0a1 -> /.openshell/channel mode z opts ['nosuid', 'nodev', 'rbind']
+/home/box/.local/share/containers/storage/volumes/openshell-control-a0b3fb67-0a1 -> /.openshell/channel/control mode z opts ['nosuid', 'nodev', 'rbind']
+=== look for jwt on host state dirs ===
+/home/box/.local/state/openshell/tls/jwt
+=== supervisor env (host view of container) ===
+OPENSHELL_SANDBOX_TOKEN_FILE=<present>
+=== try exec into supervisor as check (our install) ===
+Error: crun: executable file `sh` not found in $PATH: No such file or directory: OCI runtime attempted to invoke a command that was not found

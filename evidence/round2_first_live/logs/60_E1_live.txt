@@ -1,0 +1,23 @@
+Error:   × code: 'Client specified an invalid argument', message: "provider
+  │ credentials are not declared by profile 'openai': api_key"
+
+$ attach to nsa-probe
+error: unexpected argument '--provider' found
+
+  tip: to pass '--provider' as a value, use '-- --provider'
+
+Usage: openshell sandbox provider attach <NAME> <PROVIDER>
+
+For more information, try '--help'.
+No providers attached to sandbox nsa-probe.
+$ wait for apply
+error: the following required arguments were not provided:
+  <PROVIDER>
+
+Usage: openshell sandbox provider status <NAME> <PROVIDER>
+
+For more information, try '--help'.
+$ E1: search for secret inside sandbox
+SECRET_NOT_IN_OUTPUT
+0
+grep_count done

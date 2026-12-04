@@ -1,0 +1,18 @@
+Rule History:
+
+  2026-12-03 20:38:09 proposed [8cbc03f1] Rule 'allow_httpbin_org_443' proposed (confidence: 65%)
+  2026-12-03 20:38:37 proposed [df2422a5] Rule 'allow_example_com_443' proposed (confidence: 65%)
+  2026-12-03 20:38:37 rejected [8cbc03f1] Rule 'allow_httpbin_org_443' rejected
+  2026-12-03 20:38:37 proposed [389dfba6] Rule 'nsa_probe_rule' proposed (confidence: 75%)
+  2026-12-03 20:38:39 rejected [389dfba6] Rule 'nsa_probe_rule' rejected
+  2026-12-03 20:38:41 rejected [df2422a5] Rule 'allow_example_com_443' rejected
+  2026-12-03 20:38:41 proposed [8364bc55] Rule 'nsa_probe_rule' proposed (confidence: 75%)
+  2026-12-03 20:38:41 approved [8364bc55] Rule 'nsa_probe_rule' approved
+  2026-12-03 20:38:59 proposed [5d1f1e04] Rule 'nsa_probe_rule' proposed (confidence: 75%)
+  2026-12-03 20:39:02 rejected [5d1f1e04] Rule 'nsa_probe_rule' rejected
+  2026-12-03 20:39:02 proposed [f4575207] Rule 'nsa_probe_rule' proposed (confidence: 75%)
+  2026-12-03 20:39:03 rejected [f4575207] Rule 'nsa_probe_rule' rejected
+  2026-12-03 20:39:03 proposed [d4761e54] Rule 'nsa_probe_rule' proposed (confidence: 75%)
+  2026-12-03 20:39:03 approved [d4761e54] Rule 'nsa_probe_rule' approved
+  2026-12-03 20:39:19 proposed [7222d21c] Rule 'nsa_probe_rule' proposed (confidence: 75%)
+  2026-12-03 20:39:19 approved [7222d21c] Rule 'nsa_probe_rule' approved

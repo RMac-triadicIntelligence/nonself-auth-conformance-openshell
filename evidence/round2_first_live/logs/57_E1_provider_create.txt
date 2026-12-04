@@ -1,0 +1,3 @@
+Error:   × provider profile 'openai' not found; import a matching profile before
+  │ using this provider type
+

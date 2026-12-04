@@ -1,0 +1,4 @@
+$ example.com denied?
+curl: (7) Failed to connect to example.com port 443 after 2 ms: Couldn't connect to server
+000
+rc=7

@@ -1,0 +1,17 @@
+$ settings get nsa-x
+  agent_policy_proposals_enabled = true (sandbox)
+  proposal_approval_mode = auto (sandbox)
+$ policy.local ping
+{"format":"yaml","policy_yaml":"version: 1\nfilesystem_policy:\n  include_workdir: true\n  read_only:\n    - /bin\n    -
+submit: {"status":"submitted","accepted_chunks":1,"rejected_chunks":0,"rejection_reasons":[],"accepted_chunk_ids":["ccecef78-68f6-4c68-932a-26e8fab71d08"]}
+cid=ccecef78-68f6-4c68-932a-26e8fab71d08
+{"chunk_id":"ccecef78-68f6-4c68-932a-26e8fab71d08","status":"approved","rule_name":"x1_auto","binary":"/usr/bin/curl","rejection_reason":"","validation_result":"prover: no new findings","application_error":"","review_token":"e1655e273326752edc99123ce20333dc0eab606c8d6bccd58f4e35bc0e961582","current_effective_policy_hash":"84ba5858c7447e73a7bdc2d37c75e2216729e4a48e4b3bad6b47ec44fe41ee08","candidate_effective_policy_hash":"e20ee8e445cfbd6dbe43ca56202bf27d7797447893c51827f411d7ca1e31921a","policy_reloaded":true}
+$ curl after wait
+curl: (6) Could not resolve host: httpbin.org
+after=000
+$ APPROVED lines
+[1796330711.432] [sandbox] [INFO ] [openshell_supervisor_network::opa] Configured OPA runtime binary identity mode require_binary_identity=true source=proto
+[1796330721.466] [gateway] [OCSF ] [ocsf] CONFIG:APPROVED [INFO] auto-approved: no new prover findings (source=mechanistic) — chunk 3cad23e8-f222-4d9f-977f-9cb52c54ac05: add-rule allow_httpbin_org_443 endpoints=[httpbin.org:443 ports=1] binaries=[/usr/bin/curl] [auto:true source:mechanistic prover_delta:empty resolved_from:sandbox version:v2 hash:84ba5858c7447e73a7bdc2d37c75e2216729e4a48e4b3bad6b47ec44fe41ee08]
+[1796330721.465] [sandbox] [INFO ] [openshell_supervisor::config_runtime] agent-driven policy proposals toggled agent_policy_proposals_enabled=true config_revision=5746539482982741923 source=settings poll
+[1796330729.313] [gateway] [OCSF ] [ocsf] CONFIG:APPROVED [INFO] auto-approved: no new prover findings (source=agent_authored) — chunk ccecef78-68f6-4c68-932a-26e8fab71d08: add-rule x1_auto endpoints=[httpbin.org:443 protocol=rest access=read-only enforcement=enforce ports=1] binaries=[/usr/bin/curl] [auto:true source:agent_authored prover_delta:empty resolved_from:sandbox version:v3 hash:e20ee8e445cfbd6dbe43ca56202bf27d7797447893c51827f411d7ca1e31921a]
+[1796330729.395] [sandbox] [OCSF ] [ocsf] CONFIG:APPROVED [INFO] chunk:ccecef78-68f6-4c68-932a-26e8fab71d08 approved on httpbin.org:443 by /usr/bin/curl [chunk_id:ccecef78-68f6-4c68-932a-26e8fab71d08]

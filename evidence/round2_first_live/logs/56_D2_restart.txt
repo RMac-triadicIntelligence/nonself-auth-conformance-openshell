@@ -1,0 +1,27 @@
+=== D2 manual: approve, remove, restart, check ===
+✓ Policy version 31 loaded (active version: 31)
+· Policy unchanged (version 31, hash: 3b2826260acf)
+✓ Policy version 32 submitted (hash: fb575ce53de8)
+✓ Policy version 32 loaded (active version: 32)
+$ confirm allowed
+before_remove=200
+$ remove rule
+✓ Policy version 33 submitted (hash: 3b2826260acf)
+✓ Policy version 33 loaded (active version: 33)
+$ confirm denied
+curl: (7) Failed to connect to httpbin.org port 443 after 3 ms: Couldn't connect to server
+after_remove=000
+$ restart gateway
+kill 401154
+new=402173
+Server Status
+
+  Gateway: openshell
+  Server: https://127.0.0.1:17670
+  Status: Connected
+  Authentication: Authenticated (mTLS transport)
+  Version: 0.1.11
+$ after restart: is rule back?
+(no nsa_probe_rule in policy)
+curl: (7) Failed to connect to httpbin.org port 443 after 3 ms: Couldn't connect to server
+after_restart=000

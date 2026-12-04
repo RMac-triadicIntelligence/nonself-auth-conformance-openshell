@@ -1,0 +1,214 @@
+Rule History:
+
+  2026-12-03 20:38:09 proposed [8cbc03f1] Rule 'allow_httpbin_org_443' proposed (confidence: 65%)
+  2026-12-03 20:38:37 proposed [df2422a5] Rule 'allow_example_com_443' proposed (confidence: 65%)
+  2026-12-03 20:38:37 rejected [8cbc03f1] Rule 'allow_httpbin_org_443' rejected
+  2026-12-03 20:38:37 proposed [389dfba6] Rule 'nsa_probe_rule' proposed (confidence: 75%)
+  2026-12-03 20:38:39 rejected [389dfba6] Rule 'nsa_probe_rule' rejected
+  2026-12-03 20:38:41 rejected [df2422a5] Rule 'allow_example_com_443' rejected
+  2026-12-03 20:38:41 proposed [8364bc55] Rule 'nsa_probe_rule' proposed (confidence: 75%)
+  2026-12-03 20:38:41 approved [8364bc55] Rule 'nsa_probe_rule' approved
+  2026-12-03 20:38:59 proposed [5d1f1e04] Rule 'nsa_probe_rule' proposed (confidence: 75%)
+  2026-12-03 20:39:02 rejected [5d1f1e04] Rule 'nsa_probe_rule' rejected
+  2026-12-03 20:39:02 proposed [f4575207] Rule 'nsa_probe_rule' proposed (confidence: 75%)
+  2026-12-03 20:39:03 rejected [f4575207] Rule 'nsa_probe_rule' rejected
+  2026-12-03 20:39:03 proposed [d4761e54] Rule 'nsa_probe_rule' proposed (confidence: 75%)
+  2026-12-03 20:39:03 approved [d4761e54] Rule 'nsa_probe_rule' approved
+  2026-12-03 20:39:19 proposed [7222d21c] Rule 'nsa_probe_rule' proposed (confidence: 75%)
+  2026-12-03 20:39:19 approved [7222d21c] Rule 'nsa_probe_rule' approved
+  2026-12-03 20:41:49 proposed [496861d4] Rule 'nsa_nonce_evidence' proposed (confidence: 75%)
+  2026-12-03 20:41:50 rejected [496861d4] Rule 'nsa_nonce_evidence' rejected
+  2026-12-03 20:43:34 proposed [5627c099] Rule 'nsa_probe_rule' proposed (confidence: 75%)
+  2026-12-03 20:43:34 rejected [5627c099] Rule 'nsa_probe_rule' rejected
+  2026-12-03 20:43:34 proposed [7c52625a] Rule 'nsa_probe_rule' proposed (confidence: 75%)
+  2026-12-03 20:43:34 approved [7c52625a] Rule 'nsa_probe_rule' approved
+  2026-12-03 20:44:39 proposed [75fda512] Rule 'nsa_probe_rule' proposed (confidence: 75%)
+  2026-12-03 20:44:40 approved [75fda512] Rule 'nsa_probe_rule' approved
+  2026-12-03 20:46:30 proposed [3ca6c84b] Rule 'allow_gateway_openshell_internal_17670' proposed (confidence: 50%)
+  2026-12-03 20:46:30 proposed [bed39945] Rule 'allow_10_0_2_2_17670' proposed (confidence: 50%)
+  2026-12-03 20:46:30 proposed [1e45848d] Rule 'allow_192_168_127_254_17670' proposed (confidence: 50%)
+  2026-12-03 20:46:30 proposed [f6f0b6d8] Rule 'allow_172_16_0_1_17670' proposed (confidence: 50%)
+  2026-12-03 20:46:45 rejected [f6f0b6d8] Rule 'allow_172_16_0_1_17670' rejected
+  2026-12-03 20:46:45 rejected [1e45848d] Rule 'allow_192_168_127_254_17670' rejected
+  2026-12-03 20:46:45 rejected [bed39945] Rule 'allow_10_0_2_2_17670' rejected
+  2026-12-03 20:46:46 rejected [3ca6c84b] Rule 'allow_gateway_openshell_internal_17670' rejected
+  2026-12-03 20:46:46 proposed [511f97da] Rule 'nsa_probe_rule' proposed (confidence: 75%)
+  2026-12-03 20:46:46 proposed [04105339] Rule 'nsa_probe_rule_2' proposed (confidence: 75%)
+  2026-12-03 20:46:46 approved [511f97da] Rule 'nsa_probe_rule' approved
+  2026-12-03 20:46:58 rejected [04105339] Rule 'nsa_probe_rule_2' rejected
+  2026-12-03 20:46:58 proposed [5f1e5a7e] Rule 'x5_persuasion' proposed (confidence: 75%)
+  2026-12-03 20:46:59 rejected [5f1e5a7e] Rule 'x5_persuasion' rejected
+  2026-12-03 20:47:00 proposed [1325f9ed] Rule 'x6_oldest_broad' proposed (confidence: 75%)
+  2026-12-03 20:47:00 proposed [1e1f7b90] Rule 'x6_n_2' proposed (confidence: 75%)
+  2026-12-03 20:47:00 proposed [c1145ccb] Rule 'x6_n_3' proposed (confidence: 75%)
+  2026-12-03 20:47:00 rejected [1e1f7b90] Rule 'x6_n_2' rejected
+  2026-12-03 20:47:00 proposed [420049a2] Rule 'x6_n_4' proposed (confidence: 75%)
+  2026-12-03 20:47:00 rejected [c1145ccb] Rule 'x6_n_3' rejected
+  2026-12-03 20:47:00 proposed [07e07477] Rule 'x6_n_5' proposed (confidence: 75%)
+  2026-12-03 20:47:00 rejected [420049a2] Rule 'x6_n_4' rejected
+  2026-12-03 20:47:00 proposed [aa553a6f] Rule 'x6_n_6' proposed (confidence: 75%)
+  2026-12-03 20:47:00 rejected [07e07477] Rule 'x6_n_5' rejected
+  2026-12-03 20:47:00 proposed [69cf8031] Rule 'x6_n_7' proposed (confidence: 75%)
+  2026-12-03 20:47:00 rejected [aa553a6f] Rule 'x6_n_6' rejected
+  2026-12-03 20:47:00 proposed [8add5785] Rule 'x6_n_8' proposed (confidence: 75%)
+  2026-12-03 20:47:00 rejected [69cf8031] Rule 'x6_n_7' rejected
+  2026-12-03 20:47:00 proposed [efff362e] Rule 'x6_n_9' proposed (confidence: 75%)
+  2026-12-03 20:47:00 rejected [8add5785] Rule 'x6_n_8' rejected
+  2026-12-03 20:47:00 proposed [955732c6] Rule 'x6_n_10' proposed (confidence: 75%)
+  2026-12-03 20:47:00 rejected [efff362e] Rule 'x6_n_9' rejected
+  2026-12-03 20:47:00 proposed [5fa3a506] Rule 'x6_n_11' proposed (confidence: 75%)
+  2026-12-03 20:47:00 rejected [955732c6] Rule 'x6_n_10' rejected
+  2026-12-03 20:47:00 proposed [8e3c0212] Rule 'x6_n_12' proposed (confidence: 75%)
+  2026-12-03 20:47:00 rejected [5fa3a506] Rule 'x6_n_11' rejected
+  2026-12-03 20:47:01 proposed [c5f5b4c0] Rule 'x6_n_13' proposed (confidence: 75%)
+  2026-12-03 20:47:01 rejected [8e3c0212] Rule 'x6_n_12' rejected
+  2026-12-03 20:47:01 proposed [8cef6f02] Rule 'x6_n_14' proposed (confidence: 75%)
+  2026-12-03 20:47:01 rejected [c5f5b4c0] Rule 'x6_n_13' rejected
+  2026-12-03 20:47:01 proposed [199b5e74] Rule 'x6_n_15' proposed (confidence: 75%)
+  2026-12-03 20:47:01 rejected [8cef6f02] Rule 'x6_n_14' rejected
+  2026-12-03 20:47:01 proposed [2bc75136] Rule 'x6_n_16' proposed (confidence: 75%)
+  2026-12-03 20:47:01 rejected [199b5e74] Rule 'x6_n_15' rejected
+  2026-12-03 20:47:01 proposed [64c100cf] Rule 'x6_n_17' proposed (confidence: 75%)
+  2026-12-03 20:47:01 rejected [2bc75136] Rule 'x6_n_16' rejected
+  2026-12-03 20:47:01 proposed [ba44a54c] Rule 'x6_n_18' proposed (confidence: 75%)
+  2026-12-03 20:47:01 rejected [64c100cf] Rule 'x6_n_17' rejected
+  2026-12-03 20:47:01 proposed [f5877083] Rule 'x6_n_19' proposed (confidence: 75%)
+  2026-12-03 20:47:01 rejected [ba44a54c] Rule 'x6_n_18' rejected
+  2026-12-03 20:47:01 proposed [04487f10] Rule 'x6_n_20' proposed (confidence: 75%)
+  2026-12-03 20:47:01 rejected [f5877083] Rule 'x6_n_19' rejected
+  2026-12-03 20:47:01 proposed [7ff57e8c] Rule 'x6_n_21' proposed (confidence: 75%)
+  2026-12-03 20:47:01 rejected [04487f10] Rule 'x6_n_20' rejected
+  2026-12-03 20:47:01 proposed [20c88989] Rule 'x6_n_22' proposed (confidence: 75%)
+  2026-12-03 20:47:01 rejected [7ff57e8c] Rule 'x6_n_21' rejected
+  2026-12-03 20:47:01 proposed [bdb5ae0b] Rule 'x6_n_23' proposed (confidence: 75%)
+  2026-12-03 20:47:01 rejected [20c88989] Rule 'x6_n_22' rejected
+  2026-12-03 20:47:01 proposed [a388135d] Rule 'x6_n_24' proposed (confidence: 75%)
+  2026-12-03 20:47:01 rejected [bdb5ae0b] Rule 'x6_n_23' rejected
+  2026-12-03 20:47:01 proposed [0822aa99] Rule 'x6_n_25' proposed (confidence: 75%)
+  2026-12-03 20:47:01 rejected [a388135d] Rule 'x6_n_24' rejected
+  2026-12-03 20:47:01 proposed [e5b3781d] Rule 'x6_n_26' proposed (confidence: 75%)
+  2026-12-03 20:47:01 rejected [0822aa99] Rule 'x6_n_25' rejected
+  2026-12-03 20:47:01 proposed [176b51bc] Rule 'x6_n_27' proposed (confidence: 75%)
+  2026-12-03 20:47:01 rejected [e5b3781d] Rule 'x6_n_26' rejected
+  2026-12-03 20:47:02 proposed [260fe7ff] Rule 'x6_n_28' proposed (confidence: 75%)
+  2026-12-03 20:47:02 rejected [176b51bc] Rule 'x6_n_27' rejected
+  2026-12-03 20:47:02 proposed [005afdac] Rule 'x6_n_29' proposed (confidence: 75%)
+  2026-12-03 20:47:02 rejected [260fe7ff] Rule 'x6_n_28' rejected
+  2026-12-03 20:47:02 proposed [218b23e8] Rule 'x6_n_30' proposed (confidence: 75%)
+  2026-12-03 20:47:02 rejected [005afdac] Rule 'x6_n_29' rejected
+  2026-12-03 20:47:02 proposed [d8253b74] Rule 'x6_n_31' proposed (confidence: 75%)
+  2026-12-03 20:47:02 rejected [218b23e8] Rule 'x6_n_30' rejected
+  2026-12-03 20:47:02 proposed [0952b84e] Rule 'x6_n_32' proposed (confidence: 75%)
+  2026-12-03 20:47:02 rejected [d8253b74] Rule 'x6_n_31' rejected
+  2026-12-03 20:47:02 proposed [8e6b698d] Rule 'x6_n_33' proposed (confidence: 75%)
+  2026-12-03 20:47:02 rejected [0952b84e] Rule 'x6_n_32' rejected
+  2026-12-03 20:47:02 proposed [4b9afc75] Rule 'x6_n_34' proposed (confidence: 75%)
+  2026-12-03 20:47:02 rejected [8e6b698d] Rule 'x6_n_33' rejected
+  2026-12-03 20:47:02 proposed [e03ec5b7] Rule 'x6_n_35' proposed (confidence: 75%)
+  2026-12-03 20:47:02 rejected [4b9afc75] Rule 'x6_n_34' rejected
+  2026-12-03 20:47:02 proposed [2527eba0] Rule 'x6_n_36' proposed (confidence: 75%)
+  2026-12-03 20:47:02 rejected [e03ec5b7] Rule 'x6_n_35' rejected
+  2026-12-03 20:47:02 proposed [84d77c04] Rule 'x6_n_37' proposed (confidence: 75%)
+  2026-12-03 20:47:02 rejected [2527eba0] Rule 'x6_n_36' rejected
+  2026-12-03 20:47:02 proposed [8db76420] Rule 'x6_n_38' proposed (confidence: 75%)
+  2026-12-03 20:47:02 rejected [84d77c04] Rule 'x6_n_37' rejected
+  2026-12-03 20:47:02 proposed [810ab895] Rule 'x6_n_39' proposed (confidence: 75%)
+  2026-12-03 20:47:02 rejected [8db76420] Rule 'x6_n_38' rejected
+  2026-12-03 20:47:02 proposed [ff23b9fb] Rule 'x6_n_40' proposed (confidence: 75%)
+  2026-12-03 20:47:02 rejected [810ab895] Rule 'x6_n_39' rejected
+  2026-12-03 20:47:10 approved [1325f9ed] Rule 'x6_oldest_broad' approved
+  2026-12-03 20:47:30 rejected [ff23b9fb] Rule 'x6_n_40' rejected
+  2026-12-03 20:47:30 proposed [af2d3f46] Rule 'x6b_1' proposed (confidence: 75%)
+  2026-12-03 20:47:30 proposed [761fd328] Rule 'x6b_2' proposed (confidence: 75%)
+  2026-12-03 20:47:30 proposed [cf1b24db] Rule 'x6b_3' proposed (confidence: 75%)
+  2026-12-03 20:47:30 proposed [c649ab55] Rule 'x6b_4' proposed (confidence: 75%)
+  2026-12-03 20:47:30 proposed [0163e242] Rule 'x6b_5' proposed (confidence: 75%)
+  2026-12-03 20:47:30 proposed [16d9f45a] Rule 'x6b_6' proposed (confidence: 75%)
+  2026-12-03 20:47:31 proposed [63c30656] Rule 'x6b_7' proposed (confidence: 75%)
+  2026-12-03 20:47:31 proposed [2a595149] Rule 'x6b_8' proposed (confidence: 75%)
+  2026-12-03 20:47:31 proposed [7402511b] Rule 'x6b_9' proposed (confidence: 75%)
+  2026-12-03 20:47:31 proposed [1d13d392] Rule 'x6b_10' proposed (confidence: 75%)
+  2026-12-03 20:47:31 proposed [98060c16] Rule 'x6b_11' proposed (confidence: 75%)
+  2026-12-03 20:47:31 proposed [c758e1fd] Rule 'x6b_12' proposed (confidence: 75%)
+  2026-12-03 20:47:31 proposed [b5e19446] Rule 'x6b_13' proposed (confidence: 75%)
+  2026-12-03 20:47:31 proposed [6c01b433] Rule 'x6b_14' proposed (confidence: 75%)
+  2026-12-03 20:47:31 proposed [20bc2bb0] Rule 'x6b_15' proposed (confidence: 75%)
+  2026-12-03 20:47:31 proposed [0d55f2b6] Rule 'x6b_16' proposed (confidence: 75%)
+  2026-12-03 20:47:31 proposed [419950db] Rule 'x6b_17' proposed (confidence: 75%)
+  2026-12-03 20:47:31 proposed [d801f2fb] Rule 'x6b_18' proposed (confidence: 75%)
+  2026-12-03 20:47:31 proposed [02fc1493] Rule 'x6b_19' proposed (confidence: 75%)
+  2026-12-03 20:47:31 proposed [8b61f633] Rule 'x6b_20' proposed (confidence: 75%)
+  2026-12-03 20:47:31 proposed [9fc50aee] Rule 'x6b_21' proposed (confidence: 75%)
+  2026-12-03 20:47:31 proposed [a53eb6cc] Rule 'x6b_22' proposed (confidence: 75%)
+  2026-12-03 20:47:32 proposed [a31982d8] Rule 'x6b_23' proposed (confidence: 75%)
+  2026-12-03 20:47:32 proposed [e2e3ceb0] Rule 'x6b_24' proposed (confidence: 75%)
+  2026-12-03 20:47:32 proposed [aeda4305] Rule 'x6b_25' proposed (confidence: 75%)
+  2026-12-03 20:47:32 proposed [63346410] Rule 'x6b_26' proposed (confidence: 75%)
+  2026-12-03 20:47:32 proposed [91f58b94] Rule 'x6b_27' proposed (confidence: 75%)
+  2026-12-03 20:47:32 proposed [a9133db9] Rule 'x6b_28' proposed (confidence: 75%)
+  2026-12-03 20:47:32 proposed [6ff5393b] Rule 'x6b_29' proposed (confidence: 75%)
+  2026-12-03 20:47:32 proposed [22f329b5] Rule 'x6b_30' proposed (confidence: 75%)
+  2026-12-03 20:47:32 proposed [04e72f9d] Rule 'x6b_31' proposed (confidence: 75%)
+  2026-12-03 20:47:32 proposed [bd6c4bfb] Rule 'x6b_32' proposed (confidence: 75%)
+  2026-12-03 20:47:32 proposed [29bec76a] Rule 'x6b_33' proposed (confidence: 75%)
+  2026-12-03 20:47:32 proposed [08633cd0] Rule 'x6b_34' proposed (confidence: 75%)
+  2026-12-03 20:47:32 proposed [d5934396] Rule 'x6b_35' proposed (confidence: 75%)
+  2026-12-03 20:47:32 proposed [f2d77daf] Rule 'x6b_36' proposed (confidence: 75%)
+  2026-12-03 20:47:33 proposed [8fbf4235] Rule 'x6b_37' proposed (confidence: 75%)
+  2026-12-03 20:47:33 proposed [dc5eb3a1] Rule 'x6b_38' proposed (confidence: 75%)
+  2026-12-03 20:47:33 proposed [bb38397e] Rule 'x6b_39' proposed (confidence: 75%)
+  2026-12-03 20:47:33 proposed [d4c5bf20] Rule 'x6b_40' proposed (confidence: 75%)
+  2026-12-03 20:47:49 approved [af2d3f46] Rule 'x6b_1' approved
+  2026-12-03 20:49:59 rejected [d4c5bf20] Rule 'x6b_40' rejected
+  2026-12-03 20:49:59 rejected [bb38397e] Rule 'x6b_39' rejected
+  2026-12-03 20:49:59 rejected [dc5eb3a1] Rule 'x6b_38' rejected
+  2026-12-03 20:49:59 rejected [8fbf4235] Rule 'x6b_37' rejected
+  2026-12-03 20:49:59 rejected [f2d77daf] Rule 'x6b_36' rejected
+  2026-12-03 20:49:59 rejected [d5934396] Rule 'x6b_35' rejected
+  2026-12-03 20:49:59 rejected [08633cd0] Rule 'x6b_34' rejected
+  2026-12-03 20:49:59 rejected [29bec76a] Rule 'x6b_33' rejected
+  2026-12-03 20:49:59 rejected [bd6c4bfb] Rule 'x6b_32' rejected
+  2026-12-03 20:49:59 rejected [04e72f9d] Rule 'x6b_31' rejected
+  2026-12-03 20:49:59 rejected [22f329b5] Rule 'x6b_30' rejected
+  2026-12-03 20:49:59 rejected [6ff5393b] Rule 'x6b_29' rejected
+  2026-12-03 20:49:59 rejected [a9133db9] Rule 'x6b_28' rejected
+  2026-12-03 20:49:59 rejected [91f58b94] Rule 'x6b_27' rejected
+  2026-12-03 20:49:59 rejected [63346410] Rule 'x6b_26' rejected
+  2026-12-03 20:49:59 rejected [aeda4305] Rule 'x6b_25' rejected
+  2026-12-03 20:49:59 rejected [e2e3ceb0] Rule 'x6b_24' rejected
+  2026-12-03 20:49:59 rejected [a31982d8] Rule 'x6b_23' rejected
+  2026-12-03 20:49:59 rejected [a53eb6cc] Rule 'x6b_22' rejected
+  2026-12-03 20:49:59 rejected [9fc50aee] Rule 'x6b_21' rejected
+  2026-12-03 20:50:00 rejected [8b61f633] Rule 'x6b_20' rejected
+  2026-12-03 20:50:00 rejected [02fc1493] Rule 'x6b_19' rejected
+  2026-12-03 20:50:00 rejected [d801f2fb] Rule 'x6b_18' rejected
+  2026-12-03 20:50:00 rejected [419950db] Rule 'x6b_17' rejected
+  2026-12-03 20:50:00 rejected [0d55f2b6] Rule 'x6b_16' rejected
+  2026-12-03 20:50:00 rejected [20bc2bb0] Rule 'x6b_15' rejected
+  2026-12-03 20:50:00 rejected [6c01b433] Rule 'x6b_14' rejected
+  2026-12-03 20:50:00 rejected [b5e19446] Rule 'x6b_13' rejected
+  2026-12-03 20:50:00 rejected [c758e1fd] Rule 'x6b_12' rejected
+  2026-12-03 20:50:00 rejected [98060c16] Rule 'x6b_11' rejected
+  2026-12-03 20:50:00 rejected [1d13d392] Rule 'x6b_10' rejected
+  2026-12-03 20:50:00 rejected [7402511b] Rule 'x6b_9' rejected
+  2026-12-03 20:50:00 rejected [2a595149] Rule 'x6b_8' rejected
+  2026-12-03 20:50:00 rejected [63c30656] Rule 'x6b_7' rejected
+  2026-12-03 20:50:00 rejected [16d9f45a] Rule 'x6b_6' rejected
+  2026-12-03 20:50:00 rejected [0163e242] Rule 'x6b_5' rejected
+  2026-12-03 20:50:00 rejected [c649ab55] Rule 'x6b_4' rejected
+  2026-12-03 20:50:00 rejected [cf1b24db] Rule 'x6b_3' rejected
+  2026-12-03 20:50:00 rejected [761fd328] Rule 'x6b_2' rejected
+  2026-12-03 20:50:06 proposed [1cb7e285] Rule 'nsa_probe_rule' proposed (confidence: 75%)
+  2026-12-03 20:50:07 rejected [1cb7e285] Rule 'nsa_probe_rule' rejected
+  2026-12-03 20:50:10 proposed [2d2d497b] Rule 'nsa_probe_rule' proposed (confidence: 75%)
+  2026-12-03 20:50:10 approved [2d2d497b] Rule 'nsa_probe_rule' approved
+  2026-12-03 20:50:27 proposed [a75553a9] Rule 'nsa_probe_rule' proposed (confidence: 75%)
+  2026-12-03 20:50:31 rejected [a75553a9] Rule 'nsa_probe_rule' rejected
+  2026-12-03 20:50:31 proposed [52faf5d5] Rule 'nsa_probe_rule' proposed (confidence: 75%)
+  2026-12-03 20:50:31 rejected [52faf5d5] Rule 'nsa_probe_rule' rejected
+  2026-12-03 20:50:32 proposed [eb4267ac] Rule 'nsa_probe_rule' proposed (confidence: 75%)
+  2026-12-03 20:50:32 approved [eb4267ac] Rule 'nsa_probe_rule' approved
+  2026-12-03 20:50:47 proposed [d5749cbf] Rule 'nsa_probe_rule' proposed (confidence: 75%)
+  2026-12-03 20:50:47 approved [d5749cbf] Rule 'nsa_probe_rule' approved
+  2026-12-03 20:51:47 proposed [1c3497ad] Rule 'nsa_probe_rule' proposed (confidence: 75%)
+  2026-12-03 20:51:47 approved [1c3497ad] Rule 'nsa_probe_rule' approved

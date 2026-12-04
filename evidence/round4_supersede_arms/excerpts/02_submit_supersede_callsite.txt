@@ -1,0 +1,59 @@
+### put_draft_chunk call site + supersede invoke
+  6066	        // Mechanistic mode dedups N denials targeting the same endpoint
+  6067	        // into one chunk. All other modes (agent-authored proposals, future
+  6068	        // modes) submit each chunk as a distinct row — the redraft loop
+  6069	        // relies on it, and the conservative default for an unknown mode
+  6070	        // is to keep the proposal rather than silently fold it away.
+  6071	        let dedup_key = matches!(req.analysis_mode.as_str(), "mechanistic")
+  6072	            .then(|| crate::policy_store::observation_dedup_key(&record));
+  6073	        let effective_id = state
+  6074	            .store
+  6075	            .put_draft_chunk(&record, dedup_key.as_deref(), &workspace)
+  6076	            .await
+  6077	            .map_err(|e| Status::internal(format!("persist draft chunk failed: {e}")))?;
+  6078	        if effective_id != record.id
+  6079	            && existing_mechanistic.as_ref().is_some_and(|existing| {
+  6080	                existing.status == "pending" && existing.review_token != evaluation.review_token
+  6081	            })
+  6082	            && let Some(existing) = existing_mechanistic.as_ref()
+  6083	        {
+  6084	            // Losing a race here means another path already stored a newer
+  6085	            // evaluation for this chunk; the submission itself succeeded.
+  6086	            store_refreshed_evaluation(state, existing, &evaluation).await?;
+  6087	        }
+  6088	        accepted += 1;
+  6089	
+  6090	        // Implicit supersede: any other pending chunk for the same
+  6091	        // (host, port, binary) in this sandbox is now stale because this
+  6092	        // newer submission covers the same access decision. Auto-reject the
+  6093	        // older chunks with a clear reason. This is what lets the agent
+  6094	        // refine a mechanistic L4 draft into an L7 narrow proposal without
+  6095	        // any explicit `supersedes_chunk_id` plumbing — the gateway figures
+  6096	        // out the relationship by structural overlap.
+  6097	        supersede_other_pending_chunks_for_endpoint(
+  6098	            state,
+  6099	            &sandbox,
+  6100	            &effective_id,
+  6101	            &record.host,
+  6102	            record.port,
+  6103	            &record.binary,
+  6104	        )
+  6105	        .await;
+  6106	
+  6107	        // Asymmetric self-reject: if this is a mechanistic proposal that
+  6108	        // arrived AFTER an already-approved agent_authored chunk covered the
+  6109	        // same (host, port, binary), the mechanistic submission is
+  6110	        // redundant — the agent already handled it. Auto-reject so it
+  6111	        // doesn't pile up as approval-queue noise. Agent_authored
+  6112	        // submissions never self-reject; refinement is always allowed.
+  6113	        if req.analysis_mode == "mechanistic" {
+  6114	            self_reject_mechanistic_if_already_covered(
+  6115	                state,
+  6116	                &sandbox,
+  6117	                &effective_id,
+  6118	                &record.host,
+  6119	                record.port,
+  6120	                &record.binary,
+  6121	            )
+  6122	            .await;
+  6123	        }

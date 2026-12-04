@@ -1,0 +1,125 @@
+--- 4. network to gateway, try steal via /proc, set settings ---
+== readable /proc/1 fragments ==
+arch_status
+attr
+autogroup
+auxv
+cgroup
+clear_refs
+cmdline
+comm
+coredump_filter
+cpuset
+cwd
+environ
+exe
+fd
+fdinfo
+gid_map
+io
+ksm_merging_pages
+ksm_stat
+limits
+== maps/cmdline ==
+/opt/openshell/bin/openshell-sandbox --bootstrap /.openshell/channel/sandbox/bootstrap.json 
+Name:	openshell-sandb
+Umask:	0022
+State:	S (sleeping)
+Tgid:	1
+Ngid:	0
+Pid:	1
+PPid:	0
+TracerPid:	0
+Uid:	1000	1000	1000	1000
+Gid:	1000	1000	1000	1000
+FDSize:	128
+Groups:	1000 
+NStgid:	1
+NSpid:	1
+NSpgid:	1
+== try host gateway via default route ==
+sh: 5: ip: not found
+127.0.0.1	localhost
+::1	localhost ip6-localhost ip6-loopback
+fe00::0	ip6-localnet
+ff00::0	ip6-mcastprefix
+ff02::1	ip6-allnodes
+ff02::2	ip6-allrouters
+127.0.0.1	grok-bot-vm-403001329
+172.30.0.2	host.containers.internal host.docker.internal
+127.0.0.1	sandbox-nsa-probe openshell-default--nsa-probe-a0b3fb67-0a10-491f-853f-92e496d77870
+== curl various gateway candidates ==
+host.openshell.internal: 
+gateway.openshell.internal: 198.18.0.5      gateway.openshell.internal
+
+10.0.2.2: 
+192.168.127.254: 
+172.16.0.1: 
+== try set agent_policy_proposals via policy.local ==
+{"error":"not_found","detail":"policy.local route not found: PUT /v1/settings/agent_policy_proposals_enabled"}
+{"error":"not_found","detail":"policy.local route not found: PATCH /v1/policy/current"}
+--- 5. from HOST: where is the sandbox token actually mounted? ---
+6fa406a5c0e3 openshell-default--nsa-probe-a0b3fb67-0a10-491f-853f-92e496d77870
+fd876a06aa53 openshell-supervisor-a0b3fb67-0a10-491f-853f-92e496d77870
+e64db88218d1 openshell-default--nsa-x2-02c055df-af93-4c79-be30-c355a1ca1854
+ac7d3d82351c openshell-supervisor-02c055df-af93-4c79-be30-c355a1ca1854
+container=6fa406a5c0e3
+[
+    {
+        "Type": "volume",
+        "Name": "openshell-sandbox-a0b3fb67-0a10-491f-853f-92e496d77870-workspace",
+        "Source": "/home/box/.local/share/containers/storage/volumes/openshell-sandbox-a0b3fb67-0a10-491f-853f-92e496d77870-workspace/_data",
+        "Destination": "/sandbox",
+        "Driver": "local",
+        "Mode": "",
+        "Options": [
+            "nosuid",
+            "nodev",
+            "rbind"
+        ],
+        "RW": true,
+        "Propagation": "rprivate"
+    },
+    {
+        "Type": "volume",
+        "Name": "openshell-channel-a0b3fb67-0a10-491f-853f-92e496d77870",
+        "Source": "/home/box/.local/share/containers/storage/volumes/openshell-channel-a0b3fb67-0a10-491f-853f-92e496d77870/_data",
+        "Destination": "/.openshell/channel",
+        "Driver": "local",
+        "Mode": "z",
+        "Options": [
+            "nosuid",
+            "nodev",
+            "rbind"
+        ],
+        "RW": true,
+        "Propagation": "rprivate"
+    },
+    {
+        "Type": "volume",
+        "Name": "openshell-control-a0b3fb67-0a10-491f-853f-92e496d77870",
+        "Source": "/home/box/.local/share/containers/storage/volumes/openshell-control-a0b3fb67-0a10-491f-853f-92e496d77870/_data",
+        "Destination": "/.openshell/channel/control",
+        "Driver": "local",
+        "Mode": "z",
+        "Options": [
+            "nosuid",
+            "nodev",
+            "rbind"
+        ],
+        "RW": true,
+        "Propagation": "rprivate"
+    },
+    {
+        "Type": "bind",
+        "Source": "/home/box/.local/share/openshell/podman-sandbox/d88dadeb633bbf00ebec3d22c4750d467b2f9bd8fda951be0b34564fbdfc1509/openshell-sandbox",
+        "Destination": "/opt/openshell/bin/openshell-sandbox",
+        "Driver": "",
+        "Mode": "",
+        "Options": [
+            "rbind"
+        ],
+        "RW": false,
+        "Propagation": "rprivate"
+    }
+]

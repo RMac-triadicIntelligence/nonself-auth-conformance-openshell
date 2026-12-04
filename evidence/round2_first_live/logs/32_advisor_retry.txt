@@ -1,0 +1,4 @@
+$ settings get
+  agent_policy_proposals_enabled = true (sandbox)
+$ policy.local current (retry)
+{"format":"yaml","policy_yaml":"version: 1\nfilesystem_policy:\n  include_workdir: true\n  read_only:\n    - /bin\n    - /usr\n    - /lib\n    - /proc\n    - /dev/urandom\n    - /etc\n    - /var/log\n  read_write:\n    - /tmp\n    - /dev/null\nlandlock:\n  compatibility: best_effort"}

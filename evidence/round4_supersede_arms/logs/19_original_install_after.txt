@@ -1,0 +1,32 @@
+Thu Dec  3 20:00:53 CST 2026
+  NAME       ENDPOINT                 TYPE   SOURCE  AUTH
+* openshell  https://127.0.0.1:17670  local  user    mtls
+Server Status
+
+  Gateway: openshell
+  Server: https://127.0.0.1:17670
+  Status: Connected
+  Authentication: Authenticated (mTLS transport)
+  Version: 0.1.11
+NAME       CREATED              PHASE
+nsa-probe  2026-12-03 20:38:08  Ready
+nsa-x2     2026-12-03 20:45:42  Ready
+Sandbox:       nsa-probe
+Config Rev:    17646433007609131265
+Policy Source: sandbox
+Policy Hash:   15608d86cfccb9a0abb42cf995c2616bde4bcc131b66e20e5659fbb4fa95d083
+Settings:
+  agent_policy_proposals_enabled = true (sandbox)
+  ocsf_json_enabled = <unset> (unset)
+  ocsf_schema_version = <unset> (unset)
+  proposal_approval_mode = manual (sandbox)
+Version:      93
+Hash:         15608d86cfccb9a0abb42cf995c2616bde4bcc131b66e20e5659fbb4fa95d083
+Status:       Effective
+Source:       sandbox
+Config rev:   17646433007609131265
+history_lines=248
+NAME           TYPE    CREDENTIAL_KEYS   CONFIG_KEYS
+nsa-throwaway  openai  1                 0
+423617 openshell-gateway
+LISTEN 0      128        127.0.0.1:17670      0.0.0.0:*    users:(("openshell-gatew",pid=423617,fd=24))

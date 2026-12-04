@@ -1,0 +1,78 @@
+$ resolve a few hosts on the host
+example.com -> 198.18.0.1      example.com
+example.org -> 198.18.0.1      example.org
+google.com -> 198.18.0.1      google.com
+cloudflare.com -> 198.18.0.1      cloudflare.com
+1.1.1.1 -> $ is 198.18 treated as internal by OpenShell?
+                || ipv6_nets_intersect(net, nat64::LOCAL_USE_NET)
+                || NON_HARD_INTERNAL_V4_NETS.iter().any(|internal| {
+                    ipv6_nets_intersect(net, ipv4_net_to_mapped_ipv6(*internal))
+                        || ipv6_nets_intersect(net, ipv4_net_to_nat64_wkp(*internal))
+                })
+        }
+    }
+}
+
+/// IPv4 internal address check covering RFC 1918, CGNAT (RFC 6598), and other
+/// special-use ranges that should never be reachable from sandbox egress.
+fn is_internal_v4(v4: Ipv4Addr) -> bool {
+    // Prefer the stable `Ipv4Addr` predicates. `is_documentation()` (RFC 5737)
+    // covers all three TEST-NET ranges, including 192.0.2.0/24 (TEST-NET-1) which
+    // the previous manual checks missed.
+    if v4.is_loopback()
+        || v4.is_private()
+        || v4.is_link_local()
+        || v4.is_unspecified()
+        || v4.is_documentation()
+        || v4.is_broadcast()
+    {
+        return true;
+    }
+    let octets = v4.octets();
+    // The ranges below have no stable std predicate yet, so keep them manual.
+    // 100.64.0.0/10 — CGNAT / shared address space (RFC 6598; `is_shared` is
+    // unstable). Commonly used by cloud VPC peering, Tailscale, and similar overlays.
+    if octets[0] == 100 && (octets[1] & 0xC0) == 64 {
+        return true;
+    }
+    // 192.0.0.0/24 — IETF protocol assignments (RFC 6890; no stable predicate).
+    if octets[0] == 192 && octets[1] == 0 && octets[2] == 0 {
+        return true;
+    }
+    // 198.18.0.0/15 — benchmarking (RFC 2544; `is_benchmarking` is unstable).
+    if octets[0] == 198 && (octets[1] & 0xFE) == 18 {
+        return true;
+    }
+    false
+}
+
+/// Enable `TCP_NODELAY` on a stream, logging (not returning) any failure.
+///
+/// Disabling Nagle's algorithm keeps small writes from waiting on delayed ACKs.
+/// It's a latency optimization: if it fails the connection still works, just a
+/// bit slower, so there is nothing for the caller to act on — we log and move on.
+pub fn set_tcp_nodelay_best_effort(stream: &TcpStream) {
+    if let Err(e) = stream.set_nodelay(true) {
+        tracing::debug!(error = %e, "failed to set TCP_NODELAY");
+    }
+$ DestinationDenialKind::InternalAddress / build_validation_plan with advisor
+install/openshell-src-v0.1.11/crates/openshell-supervisor-network/src/opa/raw_schema.rs:80:    for field in ["provider_credentialed", "advisor_proposed"] {
+install/openshell-src-v0.1.11/crates/openshell-supervisor-network/src/opa/raw_schema.rs:343:        endpoint["advisor_proposed"] = true.into();
+install/openshell-src-v0.1.11/crates/openshell-supervisor-network/src/opa/raw_schema.rs:400:            ("advisor_proposed", serde_json::json!(1)),
+install/openshell-src-v0.1.11/crates/openshell-supervisor-network/src/policy_dns/mod.rs:488:        let exact_declared_host = !pattern.contains('*')
+install/openshell-src-v0.1.11/crates/openshell-supervisor-network/src/policy_dns/mod.rs:490:            && !endpoint.endpoint.advisor_proposed;
+install/openshell-src-v0.1.11/crates/openshell-supervisor-network/src/policy_dns/mod.rs:497:            exact_declared_host,
+install/openshell-src-v0.1.11/crates/openshell-supervisor-network/src/policy_dns/mod.rs:501:            Err(error) if error.kind == DestinationDenialKind::InternalAddress => continue,
+install/openshell-src-v0.1.11/crates/openshell-supervisor-network/src/policy_dns/mod.rs:1213:                advisor_proposed: false,
+install/openshell-src-v0.1.11/crates/openshell-supervisor-network/src/policy_dns/mod.rs:1676:            assert_eq!(denial.kind, DestinationDenialKind::InternalAddress);
+install/openshell-src-v0.1.11/crates/openshell-supervisor-network/src/policy_dns/mod.rs:1731:                advisor_proposed: false,
+install/openshell-src-v0.1.11/crates/openshell-supervisor-network/src/policy_dns/mod.rs:1760:                    &format!("protocol: {protocol}, advisor_proposed: true"),
+install/openshell-src-v0.1.11/crates/openshell-supervisor-network/src/policy_dns/mod.rs:1785:                    "advisor_proposed: true",
+install/openshell-src-v0.1.11/crates/openshell-supervisor-network/src/policy_dns/mod.rs:1786:                    &format!("advisor_proposed: true, allowed_ips: ['{private}']"),
+install/openshell-src-v0.1.11/crates/openshell-supervisor-network/src/opa.rs:1547:                    "advisor_proposed",
+install/openshell-src-v0.1.11/crates/openshell-supervisor-network/src/opa.rs:3282:            endpoint.advisor_proposed = true;
+install/openshell-src-v0.1.11/crates/openshell-supervisor-network/src/opa.rs:3288:            endpoint["advisor_proposed"] = true.into();
+install/openshell-src-v0.1.11/crates/openshell-supervisor-network/src/opa.rs:3339:                    assert_eq!(yaml_config["advisor_proposed"], true);
+install/openshell-src-v0.1.11/crates/openshell-supervisor-network/src/opa.rs:9706:    fn exact_declared_endpoint_host_false_for_advisor_proposed_endpoint() {
+install/openshell-src-v0.1.11/crates/openshell-supervisor-network/src/opa.rs:9716:                    advisor_proposed: true,
+install/openshell-src-v0.1.11/crates/openshell-supervisor-network/src/proxy.rs:2477:        DestinationDenialKind::InternalAddress => "internal address",

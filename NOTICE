@@ -1,0 +1,88 @@
+LICENSED WORK: Non-Self-Authorization Conformance Battery for OpenShell v0.2
+(2026-12-03): harness, documents and evidence record.
+Copyright (c) 2026 Soulshine. All rights reserved.
+
+Licensed under the Business Source License 1.1 (BUSL-1.1). See LICENSE.
+Change Date: 2030-12-02. Change License: Apache License, Version 2.0.
+Additional Use Grant: None.
+
+Non-production use is free: reading the source, running the battery and its
+mutation lanes, reproducing the reference hash, running the battery against
+an OpenShell install you own, and independently verifying every claim made in
+this repository. Production use requires a commercial license from the
+Licensor. On 2030-12-02 this work converts to the Apache License,
+Version 2.0.
+
+-----------------------------------------------------------------------------
+THE LICENSOR
+-----------------------------------------------------------------------------
+
+soulshine — (verb) the act of letting Jesus' light shine through you.
+
+Soulshine is a 501(c)(3) nonprofit based in Tulsa, Oklahoma. A fuller
+description is in ABOUT_SOULSHINE.md.
+
+Founding servant: Rusty W. McMurray.
+
+-----------------------------------------------------------------------------
+RIGHTS AND AUTHORSHIP
+-----------------------------------------------------------------------------
+
+All rights in the Licensed Work are held by Soulshine. Research and technology
+developed under the Soulshine umbrella is owned by the nonprofit, and revenue
+from commercial licensing supports its charitable purpose.
+
+Authorship is recorded separately in AUTHORS.md and is not affected by this.
+Authorship credit and ownership of rights are distinct: the credit belongs to
+the author, the rights belong to Soulshine.
+
+-----------------------------------------------------------------------------
+NOT AFFILIATED
+-----------------------------------------------------------------------------
+
+This is independent work. It is not affiliated with, sponsored by, or endorsed
+by NVIDIA Corporation, the OpenShell project, or the Cloud Native Computing
+Foundation. "OpenShell" and "NVIDIA" are used only to identify the software
+that was tested. Any trademarks belong to their owners.
+
+-----------------------------------------------------------------------------
+WHY THERE ARE NO PER-FILE LICENSE HEADERS
+-----------------------------------------------------------------------------
+
+Files in this repository are covered by content hashes: MANIFEST.sha256 at the
+top level, the handoff packs' original manifests, and the runner's original
+checksum lists in each evidence folder. The published reference hash
+reproduces only against the exact bytes of the harness.
+
+Inserting a license header into a hash-covered file would change its hash and
+break the reproduction record. The license therefore applies at the repository
+level, through this NOTICE and the LICENSE file. Do not add headers.
+
+-----------------------------------------------------------------------------
+THIRD PARTY
+-----------------------------------------------------------------------------
+
+The BUSL-1.1 license text is copyright (c) 2017 MariaDB Corporation Ab.
+"Business Source License" is a trademark of MariaDB Corporation Ab. Used under
+the permission granted in that text, subject to its Covenants of Licensor.
+
+OpenShell is copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES and is
+licensed under the Apache License, Version 2.0. This repository contains no
+OpenShell program. It does contain, as evidence:
+
+  - short excerpts of OpenShell source code and documentation with line
+    numbers, under evidence/round4_supersede_arms/excerpts/ and in
+    evidence/round1_no_gateway/logs/22_source_excerpts_v0.1.11.txt and
+    evidence/round2_first_live/logs/22_source_excerpts_v0.1.11.txt, and
+    quoted in docs/06_SUPERSEDE_FINDING.md;
+  - output printed by the OpenShell command-line tool and gateway, including
+    its help text, in the evidence logs.
+
+Those excerpts and outputs remain under OpenShell's own license and are not
+covered by the BUSL-1.1 license of this repository. The excerpts are
+unmodified apart from added line numbers and the runner's heading lines. A
+copy of the Apache License, Version 2.0, as distributed with OpenShell, is in
+third_party/OpenShell-LICENSE-Apache-2.0.txt.
+
+Third-party dependencies are not covered by this License and remain under
+their own terms.

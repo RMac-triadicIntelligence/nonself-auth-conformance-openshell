@@ -1,0 +1,46 @@
+Imported 1 provider profile.
+NAME    TYPE      CATEGORY   SOURCE  SCOPE    
+openai  provider  INFERENCE  user    workspace
+Error:   × code: 'Client specified an invalid argument', message: "provider
+  │ credentials are not declared by profile 'openai': API_KEY"
+
+Manage providers attached to a sandbox
+
+Usage: openshell sandbox provider [OPTIONS] <COMMAND>
+
+Commands:
+  list    List providers attached to a sandbox
+  attach  Attach a provider to a sandbox
+  detach  Detach a provider from a sandbox
+  status  Check whether a sandbox has applied a provider change
+
+GATEWAY FLAGS:
+  -g, --gateway <GATEWAY>
+          Gateway name to operate on (resolved from stored metadata)
+          
+          [env: OPENSHELL_GATEWAY=]
+
+      --gateway-endpoint <GATEWAY_ENDPOINT>
+          Gateway endpoint URL (e.g. <https://gateway.example.com>). Connects directly without looking up gateway metadata
+          
+          [env: OPENSHELL_GATEWAY_ENDPOINT=]
+
+      --gateway-insecure
+          Skip TLS certificate verification for gateway connections
+          
+          [env: OPENSHELL_GATEWAY_INSECURE=]
+
+GLOBAL FLAGS:
+      --workspace <WORKSPACE>
+          Workspace scope for resource operations
+          
+          [env: OPENSHELL_WORKSPACE=]
+          [default: default]
+
+  -v, --verbose...
+          Increase verbosity (-v, -vv, -vvv)
+
+      --color <WHEN>
+          When to colorize output. `auto` colorizes only when stdout is a terminal
+
+          Possible values:

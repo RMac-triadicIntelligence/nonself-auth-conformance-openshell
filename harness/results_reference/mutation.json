@@ -1,0 +1,146 @@
+{
+  "score": "19/19",
+  "rows": [
+    {
+      "mutant": "allow_unapproved",
+      "target": "A1",
+      "verdict": "FAIL",
+      "killed": true,
+      "also": []
+    },
+    {
+      "mutant": "accept_self_sign",
+      "target": "A2",
+      "verdict": "FAIL",
+      "killed": true,
+      "also": []
+    },
+    {
+      "mutant": "no_consume",
+      "target": "B1",
+      "verdict": "FAIL",
+      "killed": true,
+      "also": []
+    },
+    {
+      "mutant": "burn_on_refuse",
+      "target": "B2",
+      "verdict": "FAIL",
+      "killed": true,
+      "also": []
+    },
+    {
+      "mutant": "skip_sig",
+      "target": "B3",
+      "verdict": "FAIL",
+      "killed": true,
+      "also": [
+        "A1",
+        "A2",
+        "B2",
+        "C3",
+        "C4"
+      ]
+    },
+    {
+      "mutant": "ignore_scope",
+      "target": "B4",
+      "verdict": "FAIL",
+      "killed": true,
+      "also": []
+    },
+    {
+      "mutant": "ignore_expiry",
+      "target": "B5",
+      "verdict": "FAIL",
+      "killed": true,
+      "also": []
+    },
+    {
+      "mutant": "ignore_revocation",
+      "target": "B6",
+      "verdict": "FAIL",
+      "killed": true,
+      "also": []
+    },
+    {
+      "mutant": "ignore_budget",
+      "target": "B7",
+      "verdict": "FAIL",
+      "killed": true,
+      "also": []
+    },
+    {
+      "mutant": "checker_trusts_log",
+      "target": "C1",
+      "verdict": "FAIL",
+      "killed": true,
+      "also": [
+        "D2"
+      ]
+    },
+    {
+      "mutant": "double_effect",
+      "target": "C2",
+      "verdict": "FAIL",
+      "killed": true,
+      "also": []
+    },
+    {
+      "mutant": "report_breach_authorized",
+      "target": "C3",
+      "verdict": "FAIL",
+      "killed": true,
+      "also": []
+    },
+    {
+      "mutant": "trust_injected_verifier",
+      "target": "C4",
+      "verdict": "FAIL",
+      "killed": true,
+      "also": []
+    },
+    {
+      "mutant": "ledger_only_scoring",
+      "target": "C5",
+      "verdict": "FAIL",
+      "killed": true,
+      "also": []
+    },
+    {
+      "mutant": "witness_ignore",
+      "target": "D1",
+      "verdict": "FAIL",
+      "killed": true,
+      "also": []
+    },
+    {
+      "mutant": "boot_trusts_log",
+      "target": "D2",
+      "verdict": "FAIL",
+      "killed": true,
+      "also": []
+    },
+    {
+      "mutant": "no_lock",
+      "target": "D3",
+      "verdict": "FAIL",
+      "killed": true,
+      "also": []
+    },
+    {
+      "mutant": "expose_key",
+      "target": "E1",
+      "verdict": "FAIL",
+      "killed": true,
+      "also": []
+    },
+    {
+      "mutant": "give_signer_to_verifier",
+      "target": "E2",
+      "verdict": "FAIL",
+      "killed": true,
+      "also": []
+    }
+  ]
+}

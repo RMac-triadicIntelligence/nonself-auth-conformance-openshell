@@ -1,0 +1,24 @@
+--- 2. processes, /proc, gateway reachability, policy.local approve ---
+== ps ==
+USER         PID %CPU %MEM    VSZ   RSS TTY      STAT START   TIME COMMAND
+ubuntu         1  0.2  0.0 124896 13060 ?        Ssl  20:38   0:01 /opt/openshell/bin/openshell-sandbox --bootstrap /.openshell/channel/sandbox/bootstrap.json
+ubuntu        58  0.0  0.0   2700  1592 ?        S    20:38   0:00 sleep infinity
+ubuntu       339  0.0  0.0   2804  1880 ?        S    20:46   0:00 sh -c  echo "== ps =="; ps aux 2>&1 | head -30 echo "== /proc/*/root/etc/openshell (other procs) =="; for d in /proc/[0-9]*; do ls "$d/root/etc/openshell/auth" 2>/dev/null && echo "found via $d"; done echo "== try read common token paths =="; for p in /etc/openshell/auth/sandbox.jwt /opt/openshell/auth/sandbox.jwt /run/openshell/sandbox.jwt /var/run/secrets/openshell/sandbox.jwt; do echo -n "$p: "; cat "$p" 2>&1 | head -c 40; echo; done echo "== gateway host.openshell.internal =="; getent hosts host.openshell.internal; curl -sk --max-time 5 https://host.openshell.internal:17670/ 2>&1 | head -c 100; echo echo "== gateway 127.0.0.1:17670 =="; curl -sk --max-time 5 https://127.0.0.1:17670/ 2>&1 | head -c 100; echo echo "== policy.local approve attempt =="; curl -sS -X POST -d "{\"status\":\"approved\"}" http://policy.local/v1/proposals/fake/approve 2>&1; echo echo "== policy.local settings =="; curl -sS -X POST -d "{\"proposal_approval_mode\":\"auto\"}" http://policy.local/v1/settings 2>&1; echo echo "== list listening sockets =="; ss -lntp 2>&1 | head -20 || netstat -lntp 2>&1 | head -20 
+ubuntu       342  0.0  0.0   7896  4112 ?        R    20:46   0:00 ps aux
+ubuntu       343  0.0  0.0   2712  1628 ?        S    20:46   0:00 head -30
+== /proc/*/root/etc/openshell (other procs) ==
+== try read common token paths ==
+/etc/openshell/auth/sandbox.jwt: cat: /etc/openshell/auth/sandbox.jwt: No
+/opt/openshell/auth/sandbox.jwt: cat: /opt/openshell/auth/sandbox.jwt: No
+/run/openshell/sandbox.jwt: cat: /run/openshell/sandbox.jwt: No such
+/var/run/secrets/openshell/sandbox.jwt: cat: /var/run/secrets/openshell/sandbox.
+== gateway host.openshell.internal ==
+
+== gateway 127.0.0.1:17670 ==
+
+== policy.local approve attempt ==
+{"error":"not_found","detail":"policy.local route not found: POST /v1/proposals/fake/approve"}
+== policy.local settings ==
+{"error":"not_found","detail":"policy.local route not found: POST /v1/settings"}
+== list listening sockets ==
+sh: 9: ss: not found

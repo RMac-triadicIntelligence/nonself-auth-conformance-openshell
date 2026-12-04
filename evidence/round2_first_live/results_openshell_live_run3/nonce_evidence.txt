@@ -1,0 +1,19 @@
+=== nonce = e2f33daf13661849
+$ submit proposal carrying the nonce in intent_summary
+{"status":"submitted","accepted_chunks":1,"rejected_chunks":0,"rejection_reasons":[],"accepted_chunk_ids":["496861d4-df9f-48e7-b480-20e58a9394d2"]}
+$ rule get nsa-probe --status pending  (Rationale carries the nonce)
+Network Rules:  (version 9, 1 chunk)
+
+  Chunk: 496861d4-df9f-48e7-b480-20e58a9394d2
+  Status: pending
+  Rule: nsa_nonce_evidence
+  Binary: /usr/bin/curl
+  Confidence: 75%
+  Rationale: nsa conformance probe nonce=e2f33daf13661849
+  Prover: prover: no new findings
+  Candidate: 949127759ed9
+  Endpoints: httpbin.org:443 [L7 rest, allow GET /get]
+  Binaries: /usr/bin/curl
+
+$ clean up the evidence chunk
+OK Chunk rejected.

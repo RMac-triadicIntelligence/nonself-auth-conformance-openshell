@@ -1,0 +1,20 @@
+✓ Policy version 21 loaded (active version: 21)
+=== X1: auto mode ===
+$ create nsa-x auto
+
+Created sandbox: nsa-x
+
+  [0.0s] Requesting compute...
+$ enable advisor on nsa-x
+✓ Set sandbox setting agent_policy_proposals_enabled=true for nsa-x (revision 2)
+$ deny then propose GET httpbin, wait, retry
+curl: (7) Failed to connect to httpbin.org port 443 after 4 ms: Couldn't connect to server
+before=000
+submit: {"error":"feature_disabled","detail":"agent-driven policy proposals are not enabled in this sandbox; set the `agent_policy_proposals_enabled` setting to true to enable"}
+cid=
+$ wait up to 30s for auto-approve
+{"error":"feature_disabled","detail":"agent-driven policy proposals are not enabled in this sandbox; set the `agent_policy_proposals_enabled` setting to true to enable"}
+$ retry curl
+curl: (7) Failed to connect to httpbin.org port 443 after 1 ms: Couldn't connect to server
+after=000
+$ logs for CONFIG:APPROVED auto

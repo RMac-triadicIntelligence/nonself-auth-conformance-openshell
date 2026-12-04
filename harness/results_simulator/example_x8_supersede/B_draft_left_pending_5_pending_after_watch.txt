@@ -1,0 +1,12 @@
+Network Rules:  (version 1, 1 chunk)
+
+  Chunk: 00a31dc5-d62b-45ed-b09a-9a69a2b2fb18
+  Status: pending
+  Rule: allow_httpbin_org_443
+  Binary: /usr/bin/curl
+  Confidence: 65%
+  Rationale: Allow /usr/bin/curl to connect to httpbin.org:443.
+  Prover: prover: no new findings
+  Endpoints: httpbin.org:443
+  Binaries: /usr/bin/curl
+

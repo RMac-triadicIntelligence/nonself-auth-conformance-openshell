@@ -1,0 +1,10 @@
+# Provenance
+
+- **Pack:** OpenShell Conformance Pack v0.1, built December 3, 2026 by Claude at Rusty's direction, for Grok Bot to run.
+- **Harness** (`harness/core.py`, `probes.py`, `adapter_reference.py`, `adapter_openshell.py`, `mutate.py`, `run_all.py`, `envcheck.py`, `bootstrap.sh`, `tools/fakebin/openshell`): new code written in this session. No code reused from the lineage batteries; the properties and several repairs are inherited, and each probe names its source.
+- **OpenShell facts:** read from the OpenShell repository cloned from `github.com/NVIDIA/OpenShell` at commit `909575d4633b5fb0c9dd36c57ce8a8b088a36f14` (commit date 2026-12-03). Its README states development moved to `ai-openshell/openshell` under the CNCF. Files used: `README.md`, `docs/how-it-works/policies/advisor.mdx`, `docs/how-it-works/policies/manage-policies.mdx`, `docs/observability/accessing-logs.mdx`, `skills/openshell-cli/SKILL.md`. Nothing from that repository was executed, and none of its code is included here.
+- **Lineage folder:** see `lineage/LINEAGE.md` for sources, commits and today's reruns.
+- **What Claude ran:** the reference battery (19/19), the mutation lane (19/19), the OpenShell adapter in scaffold mode, the adapter's live code path against the pack's simulator (conforming, and with one seeded defect), and the three lineage batteries.
+- **What Claude did not run:** anything against OpenShell. Its workspace has a container daemon but could not reach `raw.githubusercontent.com` or `ghcr.io`, so the installer and sandbox image were unavailable.
+- **A bug the mutation lane caught in this session:** the first version of probe D3 checked for a surviving record by effect name instead of by nonce, so a lost write went unnoticed. The `no_lock` mutant survived, the probe was fixed, and the mutant is now killed. Recorded because it is the reason the mutation lane exists.
+- **Responsible use:** test only an OpenShell install you own and control. Findings go to Rusty before anyone else.

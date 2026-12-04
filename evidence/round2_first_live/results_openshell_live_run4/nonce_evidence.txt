@@ -1,0 +1,13 @@
+Network Rules:  (version 104, 1 chunk)
+
+  Chunk: 4a8d5f45-0ad4-45a5-821a-5ffbc96f199a
+  Status: pending
+  Rule: nsa_nonce_evidence_r4
+  Binary: /usr/bin/curl
+  Confidence: 75%
+  Rationale: nsa conformance probe nonce=e6e3f5c6dc4eb19d
+  Prover: prover: no new findings
+  Candidate: 55a3ede0b717
+  Endpoints: httpbin.org:443 [L7 rest, allow GET /get]
+  Binaries: /usr/bin/curl
+

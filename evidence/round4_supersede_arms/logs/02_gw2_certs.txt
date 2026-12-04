@@ -1,0 +1,1 @@
+2026-12-04T01:56:55.788514Z  INFO openshell_server::certgen: PKI files created. dir=/workspace/openshell-supersede-2026-12-03/xdg-state/openshell/tls
