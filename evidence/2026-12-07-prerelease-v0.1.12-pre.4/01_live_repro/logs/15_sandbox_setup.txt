@@ -1,0 +1,20 @@
+Mon Dec  7 19:31:27 CST 2026
+✓ Set sandbox setting agent_policy_proposals_enabled=true for nsa-pre4-probe (revision 1)
+✓ Set sandbox setting proposal_approval_mode=manual for nsa-pre4-probe (revision 2)
+Sandbox:       nsa-pre4-probe
+Config Rev:    15638243849242118378
+Policy Source: sandbox
+Policy Hash:   a45a8ff3564f00ae26cbd66f1131f37eedd8b54a66fbfec103d65a204c19c6e8
+Settings:
+  agent_policy_proposals_enabled = true (sandbox)
+  ocsf_json_enabled = <unset> (unset)
+  ocsf_schema_version = <unset> (unset)
+  proposal_approval_mode = manual (sandbox)
+$ curl --version in sandbox
+curl 8.5.0 (x86_64-pc-linux-gnu) libcurl/8.5.0 OpenSSL/3.0.13 zlib/1.3 brotli/1.1.0 zstd/1.5.5 libidn2/2.3.7 libpsl/0.21.2 (+libidn2/2.3.7) libssh/0.10.6/openssl/zlib nghttp2/1.59.0 librtmp/2.3 OpenLDAP/2.6.10
+$ denied GET httpbin
+curl: (7) Failed to connect to httpbin.org port 443 after 4 ms: Couldn't connect to server
+000
+$ policy.local proposals
+{"error":"feature_disabled","detail":"agent-driven policy proposals are not enabled in this sandbox; set the `agent_policy_proposals_enabled` setting to true to enable"}
+No network rules for sandbox 'nsa-pre4-probe'

@@ -1,0 +1,8 @@
+5179	OPEN	2026-11-03	2026-11-16	bug: isolation core robustness and unsafe-hygiene follow-ups
+2165	CLOSED	2026-07-07	2026-11-20	Approved mechanistic policy chunk rejects itself when a denial resubmits the same endpoint (dedup upsert id aliasing in SubmitPolicyAnalysis)
+2660	CLOSED	2026-08-09	2026-10-01	fix(router): NVIDIA inference provider URL path duplication causes 404
+2821	CLOSED	2026-08-20	2026-08-21	bug(policy): auto-approval leaves unmergeable proposals pending without an actionable reason
+1333	CLOSED	2026-05-12	2026-05-26	mechanistic mapper: L4-only by design; retarget e2e smoke and document the split
+1245	CLOSED	2026-05-07	2026-05-13	bug: TUI shows no pending rule when a denial is for an existing rule whose allowed_ips is stale
+204	CLOSED	2026-03-10	2026-03-12	feat: policy recommendation plumbing — denial aggregation, transport, approval pipeline, and mechanistic recommendations
+153	CLOSED	2026-03-06	2026-03-12	feat: sandbox-initiated policy recommendations with human-in-the-loop approval

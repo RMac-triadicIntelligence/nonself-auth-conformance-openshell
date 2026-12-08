@@ -1,0 +1,9 @@
+Mon Dec  7 19:26:57 CST 2026
+Package: openshell
+Version: 0.1.12~pre.4-1
+a3958c28321323e815082f4273880ceff50a59b45d0359ad84f4c0b989c17397  /usr/bin/openshell
+f1ac5a8165c76c839cf9cf4e79a772f30172f367b546585fef1a7532edd7b4f8  /usr/bin/openshell-gateway
+96d8a4e7c52494393032f1cf1ad7b1c5b3353c7a6043d3a89667f452f11f36e0  /usr/bin/openshell-prover
+openshell 0.1.12-pre.4
+openshell-gateway 0.1.12-pre.4
+83d3bdc5ef140ccfa4cdbca02a0777b8754ebf560d44645b626022db975f97d8  install/install.v0.1.12-pre.4.sh

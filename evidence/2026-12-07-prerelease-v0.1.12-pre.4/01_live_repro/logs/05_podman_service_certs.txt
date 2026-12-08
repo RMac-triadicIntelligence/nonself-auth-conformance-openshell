@@ -1,0 +1,5 @@
+Mon Dec  7 19:29:11 CST 2026
+$ podman system service
+$ openshell-gateway generate-certs
+2026-12-08T01:29:13.709901Z  INFO openshell_server::certgen: PKI files created. dir=/workspace/openshell-prerelease-repro-2026-12-07/xdg-state/openshell/tls
+exit=0

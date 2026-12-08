@@ -1,0 +1,19 @@
+Mon Dec  7 19:28:24 CST 2026
+$ podman info
+time="2026-12-07T19:28:24-06:00" level=warning msg="\"/\" is not a shared mount, this could cause issues or missing mounts with rootless containers"
+  cgroupVersion: v2
+    version: 'conmon version 2.1.12, commit: unknown'
+    version: "13"
+  networkBackend: netavark
+  networkBackendInfo:
+      version: aardvark-dns 1.14.0
+    version: netavark 1.14.0
+    version: |-
+      crun version 1.21
+    version: ""
+  rootlessNetworkCmd: pasta
+    rootless: true
+    version: |-
+      slirp4netns version 1.2.1
+version:
+exit=0

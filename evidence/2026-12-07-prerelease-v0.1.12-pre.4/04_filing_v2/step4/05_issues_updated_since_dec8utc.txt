@@ -1,0 +1,8 @@
+6327	OPEN	2026-12-08T00:35:21Z	2026-12-08T00:35:41Z	ci: consolidate macOS Rust Branch Checks to reduce runner queueing
+6324	OPEN	2026-12-07T22:40:40Z	2026-12-08T00:03:15Z	bug: warm supervisor exits when a restarting gateway drops its registration stream
+6274	CLOSED	2026-12-06T17:53:01Z	2026-12-08T01:46:39Z	fix(gator): continue code review while CI dispatch is blocked
+6268	OPEN	2026-12-06T10:27:58Z	2026-12-08T00:40:03Z	Sandbox supervisor identity rejected ~6 min after create (unknown_identity), all sandboxes die synchronized
+6214	CLOSED	2026-12-03T23:44:51Z	2026-12-08T01:51:10Z	test(e2e): port gateway-restart and additional-CA tests from e2e/rust
+6180	CLOSED	2026-12-02T21:55:08Z	2026-12-08T02:26:42Z	feat: Reuse model request interpretation in OpenShell supervisor middleware
+6141	CLOSED	2026-12-01T20:40:47Z	2026-12-08T01:46:39Z	Let a trusted operator edit the allowed token URLs on a Workspace Secret
+5729	OPEN	2026-11-18T23:55:34Z	2026-12-08T00:12:35Z	test(e2e): port gateway-configuration tests that need no restart from e2e/rust to feature suites

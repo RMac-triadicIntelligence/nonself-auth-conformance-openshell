@@ -1,0 +1,31 @@
+6212	OPEN	2026-12-03	2026-12-03	policy advisor: approving an API proposal merges an inert rule (no binaries / any_binary)
+5555	OPEN	2026-11-14	2026-11-14	bug(policy): agent-authored proposal is auto-rejected as "superseded" by the mechanistic denial chunk, so the reviewer loses the agent's rationale and the agent sees "rejected"
+6036	OPEN	2026-11-27	2026-11-27	feat(network): let policy authors set the OCSF severity of L7 rule violations
+4406	OPEN	2026-10-11	2026-12-05	feat(supervisor): let request middleware mark a single request as pending a human decision
+4574	OPEN	2026-10-14	2026-12-07	feat(gateway): let an agent in a sandbox create child sandboxes (experimental first step)
+2109	OPEN	2026-07-01	2026-11-29	Enterprise permission modes with managed maximum policies
+5528	OPEN	2026-11-12	2026-11-12	feat(policy): triangulate process, destination, and recent session activity for egress
+6069	CLOSED	2026-11-29	2026-11-30	Kubernetes sandbox egress on 0.1.10 fails EIO on kernel < 6.4: every mediated connect() panics the network broker in rustix auxv init (regression from 0.1.9)
+5546	OPEN	2026-11-13	2026-12-01	bug(network): IPv4-mapped loopback connects (::ffff:127.0.0.1) are policy-evaluated and denied, while native 127.0.0.1 and ::1 bypass policy
+4679	CLOSED	2026-10-17	2026-11-29	Approving an MCP rule proposal drops its `tool` and `path`, so the approved rule allows every tool
+3698	CLOSED	2026-09-25	2026-11-20	bug: policy advisor guide files are not installed in the sandbox workload
+4240	CLOSED	2026-10-06	2026-10-08	Sandbox-side proposal audit (CONFIG:PROPOSED and /wait decisions) names only the first endpoint
+1062	CLOSED	2026-04-29	2026-11-20	OpenShell Agent-Driven Policy Management
+1942	CLOSED	2026-06-17	2026-10-13	fix(sandbox): eliminate startup stale-policy forward proxy race
+2518	CLOSED	2026-07-28	2026-11-20	[Bug] Supervisor does not acknowledge newer sandbox policy revisions with an unchanged policy hash
+2853	CLOSED	2026-08-20	2026-10-13	refactor(supervisor): treat sandbox workspace as immutable startup context
+4241	CLOSED	2026-10-06	2026-10-13	Rejecting a pending proposal (or auto-rejecting one) leaves no OCSF CONFIG:REJECTED record
+2921	CLOSED	2026-08-25	2026-09-01	Provider-covered endpoints cannot be extended through agent policy proposals
+2841	CLOSED	2026-08-20	2026-10-01	bug(policy): preflight the exact effective candidate before proposal review
+2821	CLOSED	2026-08-20	2026-08-21	bug(policy): auto-approval leaves unmergeable proposals pending without an actionable reason
+3310	CLOSED	2026-09-14	2026-09-22	tls: terminate policy field emits repeated deprecation warnings on every sandbox start instead of erroring or auto-migrating
+1092	CLOSED	2026-04-30	2026-05-13	feat(policy): expose sandbox-local policy.local API
+1706	CLOSED	2026-06-03	2026-10-01	feat: emulate GCE metadata server for Google SDK access in sandboxes
+1098	CLOSED	2026-04-30	2026-09-17	feat(tui): render policy proposal inbox metadata
+1614	CLOSED	2026-05-28	2026-07-02	docs: agent-driven approval loop and auto-approval mode user guide
+1094	CLOSED	2026-04-30	2026-05-13	feat(policy): return draft chunk ids from policy proposal submit
+1095	CLOSED	2026-04-30	2026-05-13	docs(agent): ship static sandbox policy advisor skill
+2508	CLOSED	2026-07-27	2026-10-13	feat(observability): OpenTelemetry span emission from the sandbox supervisor
+1354	CLOSED	2026-05-13	2026-05-22	security: per-sandbox secret binding for sandbox→gateway RPCs
+1434	CLOSED	2026-05-18	2026-07-02	feat(policy): add review substrate and reviewer-agent approval path
+133	CLOSED	2026-03-05	2026-03-06	Simplify inference routing: introduce inference.local and remove implicit catch-all

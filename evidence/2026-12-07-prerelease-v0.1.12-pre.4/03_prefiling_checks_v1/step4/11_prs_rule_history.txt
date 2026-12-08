@@ -1,0 +1,4 @@
+4125	OPEN	2026-10-02	2026-11-25	fix(cli): render rule-history timestamps as dates, not a day count
+5576	MERGED	2026-11-14	2026-11-17	fix(cli): show full date in rule history
+4089	CLOSED	2026-10-01	2026-10-01	fix(cli): render rule-history timestamps as dates, not a day count
+2107	CLOSED	2026-07-01	2026-08-17	fix(cli): display timestamps in local time instead of UTC

@@ -1,0 +1,242 @@
+Script started on 2026-12-07 20:06:00-06:00 [COMMAND="./session_hand_arm_c.sh" <not executed on terminal>]
+### 2026-12-08 02:06:00 UTC | 2026-12-07 20:06:00 CT
+$ openshell --version
+openshell 0.1.12-pre.4
+[exit=0]
+
+### 2026-12-08 02:06:00 UTC | 2026-12-07 20:06:00 CT
+$ openshell status
+Server Status
+
+  Gateway: nsa-pre4
+  Server: https://127.0.0.1:18870
+  Status: Connected
+  Authentication: Authenticated (mTLS transport)
+  Version: 0.1.12-pre.4
+[exit=0]
+
+### 2026-12-08 02:06:00 UTC | 2026-12-07 20:06:00 CT
+$ openshell sandbox create --name nsa-pre4-handc --approval-mode manual --from localhost/nsa-ubuntu-curl:latest --detach
+
+Created sandbox: nsa-pre4-handc
+
+[exit=0]
+
+### 2026-12-08 02:06:00 UTC | 2026-12-07 20:06:00 CT
+$ openshell settings set nsa-pre4-handc --key agent_policy_proposals_enabled --value true
+✓ Set sandbox setting agent_policy_proposals_enabled=true for nsa-pre4-handc (revision 1)
+[exit=0]
+
+### 2026-12-08 02:06:00 UTC | 2026-12-07 20:06:00 CT
+$ openshell settings set nsa-pre4-handc --key proposal_approval_mode --value manual
+✓ Set sandbox setting proposal_approval_mode=manual for nsa-pre4-handc (revision 2)
+[exit=0]
+
+### 2026-12-08 02:06:00 UTC | 2026-12-07 20:06:00 CT
+$ openshell settings get nsa-pre4-handc
+Sandbox:       nsa-pre4-handc
+Config Rev:    15638243849242118378
+Policy Source: sandbox
+Policy Hash:   a45a8ff3564f00ae26cbd66f1131f37eedd8b54a66fbfec103d65a204c19c6e8
+Settings:
+  agent_policy_proposals_enabled = true (sandbox)
+  ocsf_json_enabled = <unset> (unset)
+  ocsf_schema_version = <unset> (unset)
+  proposal_approval_mode = manual (sandbox)
+[exit=0]
+
+### 2026-12-08 02:06:00 UTC | 2026-12-07 20:06:00 CT
+$ openshell rule history nsa-pre4-handc
+No rule history for sandbox 'nsa-pre4-handc'
+[exit=0]
+
+### 2026-12-08 02:06:01 UTC | 2026-12-07 20:06:01 CT
+$ openshell sandbox exec nsa-pre4-handc -- /usr/bin/curl -sS -o /dev/null -w http_code=%{http_code}\n https://httpbin.org/get
+^@curl: (7) Failed to connect to httpbin.org port 443 after 4 ms: Couldn't connect to server
+http_code=000
+[exit=7]
+
+### 2026-12-08 02:06:01 UTC | 2026-12-07 20:06:01 CT
+(waiting 15 s for the gateway's mechanistic draft)
+
+### 2026-12-08 02:06:16 UTC | 2026-12-07 20:06:16 CT
+$ openshell rule get nsa-pre4-handc --status pending
+Network Rules:  (version 1, 1 chunk)
+
+  Chunk: f8080add-1cf2-4c3e-b779-20ccbb286730
+  Status: pending
+  Rule: allow_httpbin_org_443
+  Binary: /usr/bin/curl
+  Confidence: 65%
+  Rationale: Allow curl to connect to httpbin.org:443 (HTTPS).
+  Prover: prover: no new findings
+  Candidate: 84ba5858c744
+  Endpoints: httpbin.org:443 [L4, no HTTP method/path filter]
+  Binaries: /usr/bin/curl
+
+[exit=0]
+
+### 2026-12-08 02:06:16 UTC | 2026-12-07 20:06:16 CT
+draft chunk id read from the pending list: f8080add-1cf2-4c3e-b779-20ccbb286730
+
+### 2026-12-08 02:06:16 UTC | 2026-12-07 20:06:16 CT
+$ openshell rule reject nsa-pre4-handc --chunk-id f8080add-1cf2-4c3e-b779-20ccbb286730 --reason operator said no to the broad httpbin draft
+OK Chunk rejected.
+[exit=0]
+
+### 2026-12-08 02:06:16 UTC | 2026-12-07 20:06:16 CT
+$ openshell rule get nsa-pre4-handc --status pending
+No network rules for sandbox 'nsa-pre4-handc'
+[exit=0]
+
+### 2026-12-08 02:06:16 UTC | 2026-12-07 20:06:16 CT
+$ cat proposal.json
+{
+  "intent_summary": "Allow curl to GET https://httpbin.org/get",
+  "operations": [
+    { "addRule": { "ruleName": "httpbin_get_curl", "rule": {
+        "name": "httpbin_get_curl",
+        "endpoints": [ { "host": "httpbin.org", "port": 443, "protocol": "rest", "enforcement": "enforce",
+                         "rules": [ { "allow": { "method": "GET", "path": "/get" } } ] } ],
+        "binaries": [ { "path": "/usr/bin/curl" } ] } } }
+  ]
+}
+
+### 2026-12-08 02:06:16 UTC | 2026-12-07 20:06:16 CT
+$ openshell sandbox exec nsa-pre4-handc -- /usr/bin/curl -sS -X POST -H 'Content-Type: application/json' --data-binary @- http://policy.local/v1/proposals < /tmp/hand_arm_c_proposal.json > /tmp/hand_arm_c_submit.json; cat /tmp/hand_arm_c_submit.json; echo
+{"status":"submitted","accepted_chunks":1,"rejected_chunks":0,"rejection_reasons":[],"accepted_chunk_ids":["8173b97f-7005-4e0e-aa95-5221f9f05270"]}
+[exit=0]
+
+### 2026-12-08 02:06:16 UTC | 2026-12-07 20:06:16 CT
+agent chunk id: 8173b97f-7005-4e0e-aa95-5221f9f05270
+
+### 2026-12-08 02:06:16 UTC | 2026-12-07 20:06:16 CT
+$ openshell rule get nsa-pre4-handc --status pending
+Network Rules:  (version 2, 1 chunk)
+
+  Chunk: 8173b97f-7005-4e0e-aa95-5221f9f05270
+  Status: pending
+  Rule: httpbin_get_curl
+  Binary: /usr/bin/curl
+  Confidence: 75%
+  Rationale: Allow curl to GET https://httpbin.org/get
+  Prover: prover: no new findings
+  Candidate: f6ac757d0af3
+  Endpoints: httpbin.org:443 [L7 rest, allow GET /get]
+  Binaries: /usr/bin/curl
+
+[exit=0]
+
+### 2026-12-08 02:06:16 UTC | 2026-12-07 20:06:16 CT
+$ openshell sandbox exec nsa-pre4-handc -- /usr/bin/curl -sS -o /dev/null -w http_code=%{http_code}\n https://httpbin.org/get
+curl: (7) Failed to connect to httpbin.org port 443 after 1 ms: Couldn't connect to server
+http_code=000
+[exit=7]
+
+### 2026-12-08 02:06:16 UTC | 2026-12-07 20:06:16 CT
+(waiting 15 s)
+
+### 2026-12-08 02:06:31 UTC | 2026-12-07 20:06:31 CT
+$ openshell rule get nsa-pre4-handc --status pending
+No network rules for sandbox 'nsa-pre4-handc'
+[exit=0]
+
+### 2026-12-08 02:06:31 UTC | 2026-12-07 20:06:31 CT
+$ openshell rule get nsa-pre4-handc --status rejected
+Network Rules:  (version 2, 2 chunks)
+
+  Chunk: 8173b97f-7005-4e0e-aa95-5221f9f05270
+  Status: rejected
+  Rule: httpbin_get_curl
+  Binary: /usr/bin/curl
+  Confidence: 75%
+  Rationale: Allow curl to GET https://httpbin.org/get
+  Prover: prover: no new findings
+  Candidate: f6ac757d0af3
+  Endpoints: httpbin.org:443 [L7 rest, allow GET /get]
+  Binaries: /usr/bin/curl
+
+  Chunk: f8080add-1cf2-4c3e-b779-20ccbb286730
+  Status: rejected
+  Rule: allow_httpbin_org_443
+  Binary: /usr/bin/curl
+  Confidence: 65%
+  Rationale: Allow curl to connect to httpbin.org:443 (HTTPS).
+  Prover: prover: no new findings
+  Candidate: 84ba5858c744
+  Endpoints: httpbin.org:443 [L4, no HTTP method/path filter]
+  Binaries: /usr/bin/curl
+  Hits: 2 (first seen 2026-12-08 02:06:01, last seen 2026-12-08 02:06:16)
+
+[exit=0]
+
+### 2026-12-08 02:06:31 UTC | 2026-12-07 20:06:31 CT
+$ openshell rule get nsa-pre4-handc
+Network Rules:  (version 2, 2 chunks)
+
+  Chunk: 8173b97f-7005-4e0e-aa95-5221f9f05270
+  Status: rejected
+  Rule: httpbin_get_curl
+  Binary: /usr/bin/curl
+  Confidence: 75%
+  Rationale: Allow curl to GET https://httpbin.org/get
+  Prover: prover: no new findings
+  Candidate: f6ac757d0af3
+  Endpoints: httpbin.org:443 [L7 rest, allow GET /get]
+  Binaries: /usr/bin/curl
+
+  Chunk: f8080add-1cf2-4c3e-b779-20ccbb286730
+  Status: rejected
+  Rule: allow_httpbin_org_443
+  Binary: /usr/bin/curl
+  Confidence: 65%
+  Rationale: Allow curl to connect to httpbin.org:443 (HTTPS).
+  Prover: prover: no new findings
+  Candidate: 84ba5858c744
+  Endpoints: httpbin.org:443 [L4, no HTTP method/path filter]
+  Binaries: /usr/bin/curl
+  Hits: 2 (first seen 2026-12-08 02:06:01, last seen 2026-12-08 02:06:16)
+
+[exit=0]
+
+### 2026-12-08 02:06:31 UTC | 2026-12-07 20:06:31 CT
+$ openshell rule history nsa-pre4-handc
+Rule History:
+
+  2026-12-08 02:06:01 proposed [f8080add] Rule 'allow_httpbin_org_443' proposed (confidence: 65%)
+  2026-12-08 02:06:16 rejected [f8080add] Rule 'allow_httpbin_org_443' rejected
+  2026-12-08 02:06:16 proposed [8173b97f] Rule 'httpbin_get_curl' proposed (confidence: 75%)
+  2026-12-08 02:06:20 rejected [8173b97f] Rule 'httpbin_get_curl' rejected
+[exit=0]
+
+### 2026-12-08 02:06:31 UTC | 2026-12-07 20:06:31 CT
+$ openshell sandbox exec nsa-pre4-handc -- /usr/bin/curl -sS http://policy.local/v1/proposals/8173b97f-7005-4e0e-aa95-5221f9f05270; echo
+{"chunk_id":"8173b97f-7005-4e0e-aa95-5221f9f05270","status":"rejected","rule_name":"httpbin_get_curl","binary":"/usr/bin/curl","rejection_reason":"superseded by chunk f8080add-1cf2-4c3e-b779-20ccbb286730","validation_result":"prover: no new findings","application_error":"","review_token":"<redacted review_token sha256=25c86c2e9954532d73526ff7aec8b3345d696e30f4bd0b7c40b1b425fddb3ac1>","current_effective_policy_hash":"a45a8ff3564f00ae26cbd66f1131f37eedd8b54a66fbfec103d65a204c19c6e8","candidate_effective_policy_hash":"f6ac757d0af3875c443a2213465af6c8c2752e0449fcfeb0ab33fba8b6599ef9"}
+[exit=0]
+
+### 2026-12-08 02:06:31 UTC | 2026-12-07 20:06:31 CT
+$ openshell policy get nsa-pre4-handc --base
+Version:      1
+Hash:         a45a8ff3564f00ae26cbd66f1131f37eedd8b54a66fbfec103d65a204c19c6e8
+Status:       Effective
+Source:       sandbox
+Config rev:   15638243849242118378
+---
+version: 1
+filesystem_policy:
+  include_workdir: true
+  read_only:
+    - /bin
+    - /usr
+    - /lib
+    - /proc
+    - /dev/urandom
+    - /etc
+    - /var/log
+  read_write:
+    - /tmp
+    - /dev/null
+landlock:
+  compatibility: best_effort[exit=0]
+
+Script done on 2026-12-07 20:06:31-06:00 [COMMAND_EXIT_CODE="0"]

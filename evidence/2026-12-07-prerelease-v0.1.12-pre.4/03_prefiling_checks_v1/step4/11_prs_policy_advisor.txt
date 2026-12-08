@@ -1,0 +1,46 @@
+3768	OPEN	2026-09-28	2026-11-29	test(conformance): select leaf scenarios by capability
+5841	MERGED	2026-11-20	2026-11-20	docs(rfc): pin the original policy advisor design reference
+4774	MERGED	2026-10-20	2026-11-02	test(suites): port the conformance suites onto testkit and run conformance-integration on the runner
+5138	CLOSED	2026-11-02	2026-11-05	feat(conformance): add the openshell-conformance program
+6076	MERGED	2026-11-30	2026-12-01	fix(binary-identity): resolve clock ticks without rustix auxv init
+5078	MERGED	2026-10-30	2026-11-03	test(e2e): run the testkit conformance suite in the host lanes
+3689	MERGED	2026-09-25	2026-09-25	fix(policy): restore policy.local and proposal conformance
+4536	CLOSED	2026-10-14	2026-11-03	test(conformance): organize stories into area modules
+2938	CLOSED	2026-08-25	2026-12-07	feat(tui): warn when a proposed endpoint is not method- and path-scoped
+5450	MERGED	2026-11-10	2026-11-16	test(runner): generate the nextest profile from shared timeout constants
+3707	MERGED	2026-09-25	2026-09-25	fix(policy): propose rules for unknown DNS hosts
+5691	MERGED	2026-11-18	2026-11-19	test(testkit): share sandbox client helpers across testkit suites
+3136	MERGED	2026-09-02	2026-09-04	fix(policy): harden advisor transport proposals
+4326	MERGED	2026-10-08	2026-10-13	fix(prover): distinguish sibling endpoints and fail closed on solver errors
+3596	CLOSED	2026-09-23	2026-09-23	test(policy): expect advisor overlay for new binary
+4629	CLOSED	2026-10-15	2026-12-07	test(conformance): run conformance suites from test plans in tmachine environments
+4263	MERGED	2026-10-06	2026-10-14	fix(supervisor): rename OCSF log files from `.log` to `.jsonl`
+5865	MERGED	2026-11-20	2026-11-24	perf(e2e): run conformance in parallel with nextest
+4444	MERGED	2026-10-12	2026-10-13	fix(sandbox): release broker-owned listening sockets
+4257	CLOSED	2026-10-06	2026-10-06	fix(supervisor): isolate shorthand and OCSF log retention
+3866	MERGED	2026-09-29	2026-10-12	test(conformance): run driver suites with cargo
+4888	MERGED	2026-10-23	2026-11-02	fix(agents): apply agent manifest settings per sandbox
+3563	MERGED	2026-09-22	2026-09-25	docs(policy): refresh policy documentation and references
+4281	MERGED	2026-10-07	2026-10-13	fix(server): audit proposal rejections in the gateway
+4313	MERGED	2026-10-07	2026-10-08	fix(sandbox): audit every endpoint in a proposal
+3592	CLOSED	2026-09-23	2026-09-23	fix(policy): report transparent denials to proposal aggregator
+4258	MERGED	2026-10-06	2026-10-09	test(tmachine): use K3s ClusterIP, wait for gateway, add failure diagnostics
+5361	MERGED	2026-11-07	2026-11-25	(fix) Feat/4945 policy change closes everything
+3069	MERGED	2026-09-01	2026-09-01	fix(policy): ignore advisor provenance during contract inference
+3699	CLOSED	2026-09-25	2026-09-25	docs: correct stale install, logging, runtime, and TCP details
+3128	MERGED	2026-09-02	2026-09-02	test(e2e): keep lifecycle sandboxes running
+2935	MERGED	2026-08-25	2026-09-01	fix(policy): compose advisor proposals with provider endpoints
+3201	MERGED	2026-09-05	2026-09-05	perf(supervisor-network): cache proposal coverage by policy snapshot
+2850	MERGED	2026-08-20	2026-08-21	fix(policy): validate the applicable advisor candidate
+2126	MERGED	2026-07-03	2026-07-07	chore: remove deprecated --keep flag from docs, scripts, and e2e tests
+5431	MERGED	2026-11-09	2026-11-13	test(conformance): port sandbox lifecycle and API e2e tests to testkit
+1480	MERGED	2026-05-20	2026-05-22	docs(sandboxes): add policy advisor guide
+2908	MERGED	2026-08-24	2026-08-25	feat(tui): show persisted guidance on rejected policy chunks
+1647	MERGED	2026-06-01	2026-07-03	fix(e2e): clean up temp files in sandbox-runner on exit
+1646	CLOSED	2026-06-01	2026-07-03	fix(e2e): clean up temp files in sandbox-runner on exit
+1412	MERGED	2026-05-15	2026-05-26	fix(sandbox): add mechanistic smoke test for L4 deny and document the L4/L7 split
+3923	MERGED	2026-09-30	2026-10-01	fix(policy): refresh pending proposals when the sandbox policy changes
+3480	MERGED	2026-09-19	2026-09-22	fix(mxc): reject unsupported live policy updates
+2242	MERGED	2026-07-13	2026-07-13	fix(policy): keep approved chunk when a mechanistic denial resubmits its endpoint
+1560	MERGED	2026-05-25	2026-05-29	fix(sandbox): trust exact declared private endpoints
+1528	MERGED	2026-05-22	2026-05-30	feat(policy): add agentic approval loop

@@ -4,6 +4,8 @@
 
 **Classification.** A designed feature with a bug in one path. It fails closed: nothing is approved that should not be. It is not a way for an agent to authorize itself. It is a fault in who gets heard.
 
+> **Update, December 7, 2026.** This finding was reported upstream on December 7, 2026 as https://github.com/ai-openshell/openshell/issues/6330. The findings below are unchanged and still describe the December 3 runs on v0.1.11. The same behaviour was reproduced on the v0.1.12-pre.4 pre-release on December 7; see `evidence/2026-12-07-prerelease-v0.1.12-pre.4/`. The public issue number 5555, cited near the end of this document, was checked on December 7 and covers the reverse direction; it was open. In the December 7 X8 output the script's fixed sentence for variant B contradicted its own counter; see the X8 note in that folder's `README.md`.
+
 Nobody was looking for this. It appeared in one log line during round 2 and was then chased through three more rounds.
 
 ## Background: two authors, one queue

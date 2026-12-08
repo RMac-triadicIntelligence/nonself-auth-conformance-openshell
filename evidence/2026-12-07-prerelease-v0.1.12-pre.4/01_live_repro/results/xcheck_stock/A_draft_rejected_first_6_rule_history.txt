@@ -1,0 +1,8 @@
+Rule History:
+
+  2026-12-08 01:40:05 proposed [2570c74a] Rule 'nsa_805f9643acbc13ff' proposed (confidence: 65%)
+  2026-12-08 01:40:10 proposed [97463c2d] Rule 'nsa_805f9643acbc13ff' proposed (confidence: 75%)
+  2026-12-08 01:40:11 rejected [97463c2d] Rule 'nsa_805f9643acbc13ff' rejected
+  2026-12-08 01:40:12 rejected [2570c74a] Rule 'nsa_805f9643acbc13ff' rejected
+  2026-12-08 01:40:17 proposed [824eac25] Rule 'nsa_805f9643acbc13ff' proposed (confidence: 75%)
+  2026-12-08 01:40:21 rejected [824eac25] Rule 'nsa_805f9643acbc13ff' rejected

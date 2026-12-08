@@ -1,0 +1,49 @@
+6212	OPEN	2026-12-03	2026-12-03	policy advisor: approving an API proposal merges an inert rule (no binaries / any_binary)
+4406	OPEN	2026-10-11	2026-12-05	feat(supervisor): let request middleware mark a single request as pending a human decision
+6088	OPEN	2026-11-30	2026-12-07	feat: compose Cedar policies at the gateway (gateway-wide policies and incremental grants)
+2881	OPEN	2026-08-21	2026-11-25	feat(policy): native expiration / single-use bounds for approved policy grants (expires_at, max_uses)
+3698	CLOSED	2026-09-25	2026-11-20	bug: policy advisor guide files are not installed in the sandbox workload
+5555	OPEN	2026-11-14	2026-11-14	bug(policy): agent-authored proposal is auto-rejected as "superseded" by the mechanistic denial chunk, so the reviewer loses the agent's rationale and the agent sees "rejected"
+6029	OPEN	2026-11-27	2026-11-27	Support operator-approved binary updates in running sandboxes
+4943	OPEN	2026-10-26	2026-12-03	feat(policy): let a `binaries` entry match only the connection-owning executable, not its descendants
+5701	OPEN	2026-11-18	2026-11-18	Draft chunks grow without bound: GetDraftPolicy has no paging and rejected chunks cannot be cleared
+5972	OPEN	2026-11-25	2026-11-25	Add RFC6761 section 6.3 support (*.localhost -> 127.0.0.1 / ::1)
+1038	CLOSED	2026-04-29	2026-09-17	Policy Advisor
+6036	OPEN	2026-11-27	2026-11-27	feat(network): let policy authors set the OCSF severity of L7 rule violations
+1719	OPEN	2026-06-03	2026-11-15	Kubernetes Operator
+4480	CLOSED	2026-10-13	2026-11-25	feat(policy): report unused rules so policies can be tightened
+6180	CLOSED	2026-12-02	2026-12-08	feat: Reuse model request interpretation in OpenShell supervisor middleware
+2394	CLOSED	2026-07-21	2026-11-20	bug(prover): prove() doc comment incorrectly references severity grades
+3476	CLOSED	2026-09-19	2026-10-25	bug: align empty network binary scope semantics
+1062	CLOSED	2026-04-29	2026-11-20	OpenShell Agent-Driven Policy Management
+3997	CLOSED	2026-09-30	2026-11-28	Example: regulated-industry agent controls
+6069	CLOSED	2026-11-29	2026-11-30	Kubernetes sandbox egress on 0.1.10 fails EIO on kernel < 6.4: every mediated connect() panics the network broker in rustix auxv init (regression from 0.1.9)
+3054	CLOSED	2026-08-31	2026-09-11	refactor(policy)!: remove deprecated NetworkBinary.harness
+1059	CLOSED	2026-04-29	2026-09-21	OpenShell Policy Prover
+2921	CLOSED	2026-08-25	2026-09-01	Provider-covered endpoints cannot be extended through agent policy proposals
+2159	CLOSED	2026-07-07	2026-10-01	fix(sandbox): acknowledge initial policy load and expose SDK labels
+699	CLOSED	2026-03-31	2026-11-20	feat: Add formal policy verification (OpenShell Policy Prover) to Python SDK
+2821	CLOSED	2026-08-20	2026-08-21	bug(policy): auto-approval leaves unmergeable proposals pending without an actionable reason
+1555	CLOSED	2026-05-25	2026-10-01	feat: auto-populate allowed_ips for explicitly declared policy endpoints resolving to private addresses
+3092	CLOSED	2026-09-01	2026-09-30	Validate and normalize SandboxPolicy before supervisor activation
+1022	CLOSED	2026-04-28	2026-11-20	GraphQL-aware L7 inspection: operation-type and field-level policy rules
+1098	CLOSED	2026-04-30	2026-09-17	feat(tui): render policy proposal inbox metadata
+1386	CLOSED	2026-05-14	2026-08-04	feat: agent-readable policy manifest for tool/endpoint discovery
+1614	CLOSED	2026-05-28	2026-07-02	docs: agent-driven approval loop and auto-approval mode user guide
+3388	CLOSED	2026-09-16	2026-10-30	feat(policy)!: add a public policy protobuf and keep runtime policy internal
+1095	CLOSED	2026-04-30	2026-05-13	docs(agent): ship static sandbox policy advisor skill
+2752	CLOSED	2026-08-14	2026-10-01	process_binary_aware_network_policy: approved + reloaded draft chunks still reject matching traffic and keep re-drafting the same rule
+1933	CLOSED	2026-06-16	2026-09-03	Centralized audit/event log
+2845	CLOSED	2026-08-20	2026-11-20	feat(prover): close security-check gaps found in long-horizon adversarial testing
+2841	CLOSED	2026-08-20	2026-10-01	bug(policy): preflight the exact effective candidate before proposal review
+1333	CLOSED	2026-05-12	2026-05-26	mechanistic mapper: L4-only by design; retarget e2e smoke and document the split
+1245	CLOSED	2026-05-07	2026-05-13	bug: TUI shows no pending rule when a denial is for an existing rule whose allowed_ips is stale
+1147	CLOSED	2026-05-04	2026-05-04	examples/multi-agent-notepad/demo.sh: --upload basename change leaves runner at wrong path
+1435	CLOSED	2026-05-18	2026-07-02	feat(policy): define agent-oriented policy modes and safety levels
+205	CLOSED	2026-03-10	2026-04-30	feat: LLM-powered PolicyAdvisor agent harness for intelligent policy recommendations
+1488	CLOSED	2026-05-20	2026-07-10	feat: eliminate per-gateway SQLite PVC dependency — shared Postgres or reconstructible state
+781	CLOSED	2026-04-08	2026-04-08	feat(prover): OpenShell Policy Prover (OPP) roadmap
+1842	CLOSED	2026-06-09	2026-06-30	feat(policy): support signed frozen policy bundles
+947	CLOSED	2026-04-23	2026-05-05	feat: add provider profile registry and policy layer composition foundation
+204	CLOSED	2026-03-10	2026-03-12	feat: policy recommendation plumbing — denial aggregation, transport, approval pipeline, and mechanistic recommendations
+153	CLOSED	2026-03-06	2026-03-12	feat: sandbox-initiated policy recommendations with human-in-the-loop approval

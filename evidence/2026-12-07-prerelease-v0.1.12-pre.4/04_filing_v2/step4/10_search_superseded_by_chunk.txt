@@ -1,0 +1,2 @@
+5555	open	2026-11-14T02:13	bug(policy): agent-authored proposal is auto-rejected as "superseded" by the mechanistic denial chunk, so the reviewer loses the agent's rationale and the agent sees "rejected"
+4241	closed	2026-10-13T00:13	Rejecting a pending proposal (or auto-rejecting one) leaves no OCSF CONFIG:REJECTED record

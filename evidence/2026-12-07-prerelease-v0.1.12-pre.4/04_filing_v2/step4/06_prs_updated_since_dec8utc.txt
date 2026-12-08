@@ -1,0 +1,23 @@
+6329	OPEN	2026-12-08T02:42:36Z	2026-12-08T02:42:50Z	fix(discovery): preserve replacement fences and publish lifecycle rollbacks
+6328	OPEN	2026-12-08T00:35:39Z	2026-12-08T00:40:11Z	ci: consolidate macOS Rust branch checks
+6326	OPEN	2026-12-07T23:59:27Z	2026-12-08T00:18:29Z	feat(server): reclaim sandbox resources orphaned by interrupted deletions
+6321	OPEN	2026-12-07T22:03:02Z	2026-12-08T00:08:12Z	feat(cli): accept IPv6 in policy update
+6310	MERGED	2026-12-07T20:57:14Z	2026-12-08T01:51:10Z	ci: save Rust and mise caches only on main
+6305	OPEN	2026-12-07T18:46:00Z	2026-12-08T02:55:23Z	feat(observability): expose shared supervisor metrics
+6277	MERGED	2026-12-06T23:34:44Z	2026-12-08T01:46:40Z	feat(secrets): let mTLS operators edit a secret's allowed token endpoints
+6275	MERGED	2026-12-06T17:53:17Z	2026-12-08T01:57:40Z	fix(gator): review new commits while CI dispatch is blocked
+6252	OPEN	2026-12-04T23:07:49Z	2026-12-08T01:09:12Z	test(e2e): add the destructive test family and move gateway-changing tests into it
+6251	OPEN	2026-12-04T22:58:50Z	2026-12-08T00:59:20Z	test(middleware): accept unknown-outcome failures in the hand-over test
+6219	MERGED	2026-12-04T01:19:46Z	2026-12-08T01:51:10Z	test(e2e): port gateway restart and additional CA tests to testkit suites
+6215	OPEN	2026-12-03T23:57:39Z	2026-12-08T00:21:01Z	test(e2e): port Kubernetes driver tests from e2e/rust to drivers/kubernetes
+6204	OPEN	2026-12-03T21:17:31Z	2026-12-08T00:08:09Z	fix(sandbox): allow ioprio_set on the caller's own group
+6197	MERGED	2026-12-03T19:05:37Z	2026-12-08T01:46:40Z	chore(python): remove the Python SDK from core
+6184	OPEN	2026-12-02T22:47:48Z	2026-12-08T01:25:56Z	feat(examples): add an Envoy service discovery proxy
+6183	OPEN	2026-12-02T22:32:40Z	2026-12-08T02:33:10Z	perf(discovery): improve scalability and remove reconciliation bottlenecks
+6176	OPEN	2026-12-02T21:20:01Z	2026-12-08T01:08:34Z	feat(middleware): trace remote HTTP middleware RPCs
+6149	OPEN	2026-12-02T05:39:12Z	2026-12-08T00:45:31Z	docs(rfc): propose Kubernetes resources for sandboxes, templates, and providers (RFC 0030)
+5792	OPEN	2026-11-20T04:43:18Z	2026-12-08T00:33:55Z	test(e2e): port gateway-configuration tests that need no restart to feature suites
+5715	OPEN	2026-11-18T19:27:55Z	2026-12-08T02:22:22Z	feat(driver-kubernetes): KubeVirt runtime mode for VM-backed sandboxes
+5651	OPEN	2026-11-17T17:21:22Z	2026-12-08T01:45:10Z	test(conformance): check that a cached policy DNS address takes new connections
+5466	OPEN	2026-11-10T21:22:59Z	2026-12-08T00:08:06Z	feat(supervisor): accept OTLP/HTTP JSON in the agent trace relay
+4745	OPEN	2026-10-20T11:02:44Z	2026-12-08T00:08:03Z	feat(audit): audit credential disclosure reads

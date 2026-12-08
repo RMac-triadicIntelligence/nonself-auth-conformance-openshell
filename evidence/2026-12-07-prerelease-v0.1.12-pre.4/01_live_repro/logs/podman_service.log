@@ -1,0 +1,1 @@
+time="2026-12-07T19:30:50-06:00" level=error msg="Failed to cleanly shutdown API service: context deadline exceeded"

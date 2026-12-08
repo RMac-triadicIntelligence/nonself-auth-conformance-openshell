@@ -1,0 +1,13 @@
+5555	OPEN	2026-11-14	2026-11-14	bug(policy): agent-authored proposal is auto-rejected as "superseded" by the mechanistic denial chunk, so the reviewer loses the agent's rationale and the agent sees "rejected"
+1062	CLOSED	2026-04-29	2026-11-20	OpenShell Agent-Driven Policy Management
+2921	CLOSED	2026-08-25	2026-09-01	Provider-covered endpoints cannot be extended through agent policy proposals
+2497	CLOSED	2026-07-27	2026-11-20	Prevent AddRule from implicitly widening binary-to-endpoint authorization
+814	CLOSED	2026-04-11	2026-10-01	bug: link-local / loopback entries in allowed_ips are silently accepted but never enforced
+1097	CLOSED	2026-04-30	2026-05-30	feat(gateway): persist and validate agent policy proposal operations
+1731	CLOSED	2026-06-03	2026-10-20	feat(config): introduce push config delivery over the supervisor session
+2821	CLOSED	2026-08-20	2026-08-21	bug(policy): auto-approval leaves unmergeable proposals pending without an actionable reason
+1096	CLOSED	2026-04-30	2026-05-13	feat(policy): add proposal provenance, operations, and guidance fields to proto
+1099	CLOSED	2026-04-30	2026-06-11	feat(policy): suggest L7 scoping for known REST hosts
+1457	CLOSED	2026-05-19	2026-05-19	feat(prover): harden gateway validation for effective policy and HA execution
+1333	CLOSED	2026-05-12	2026-05-26	mechanistic mapper: L4-only by design; retarget e2e smoke and document the split
+1434	CLOSED	2026-05-18	2026-07-02	feat(policy): add review substrate and reviewer-agent approval path

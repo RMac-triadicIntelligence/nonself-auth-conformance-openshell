@@ -1,0 +1,29 @@
+Mon Dec  7 19:29:59 CST 2026
+$ openshell gateway add https://127.0.0.1:18870 --local --name nsa-pre4
+✓ Gateway 'nsa-pre4' added and set as active
+  Endpoint: https://127.0.0.1:18870
+  Type: local
+✓ TLS certificates present
+exit=0
+Server Status
+
+  Gateway: nsa-pre4
+  Server: https://127.0.0.1:18870
+  Status: Connected
+  Authentication: Authenticated (mTLS transport)
+  Version: 0.1.12-pre.4
+$ (default config, untouched?)
+openshell
+total 16
+drwxr-xr-x 4 box box 4096 Dec  6 18:55 .
+drwxr-xr-x 3 box box 4096 Dec  6 18:55 ..
+drwxr-xr-x 3 box box 4096 Dec  6 18:55 nsa-clean
+drwxr-xr-x 3 box box 4096 Dec  6 18:56 openshell
+openshell/active_gateway
+openshell/gateways/nsa-pre4/mtls/tls.crt
+openshell/gateways/nsa-pre4/mtls/ca.crt
+openshell/gateways/nsa-pre4/mtls/tls.key
+openshell/gateways/nsa-pre4/metadata.json
+openshell/gateways/openshell/mtls/tls.crt
+openshell/gateways/openshell/mtls/ca.crt
+openshell/gateways/openshell/mtls/tls.key

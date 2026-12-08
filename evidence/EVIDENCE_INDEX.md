@@ -21,6 +21,7 @@ sha256sum -c SHA256SUMS.original --ignore-missing --quiet && echo ROUND_OK
 | `round3_v0_2_rerun/` | v0.2, unedited | Run A, run B and check X8 on the same install. | `REPORT.md`, `results_run_A/`, `results_run_B/`, `results_x8/` |
 | `round4_supersede_arms/` | v0.2, unedited, plus the runner's arms script | Source reading of the supersede at v0.1.11 and four arms on fresh sandboxes on a second gateway. | `REPORT.md`, `results/arm_A` to `arm_D`, `excerpts/` |
 | `claude_checks/` | v0.1 adapter against the v0.2 simulator | Shows the v0.1 adapter printing PASS for A2 and B1 with both defects seeded, in two broken environments. Simulator only. | `*_RESULTS.md` |
+| `2026-12-07-prerelease-v0.1.12-pre.4/` | v0.2 harness unedited (round 4's bytes) | Added December 7, 2026. The supersede finding rerun on OpenShell's v0.1.12-pre.4 pre-release (arms A to D, X8, approve-by-id), a hand run of arm C with no harness code, the pre-filing checks, the filing run for upstream issue #6330, and the filed issue body. Review tokens redacted to hashes; see its `REDACTIONS.md`. | `README.md`, `01_live_repro/REPORT.md`, `02_hand_run_arm_c/REPORT.md`, `04_filing_v2/REPORT.md` |
 
 ## Omitted from the archives
 

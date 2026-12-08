@@ -1,0 +1,2 @@
+  2026-12-08 01:39:01 proposed [9d2cfb02] Rule 'nsa_756de57458818dd4' proposed (confidence: 75%)
+  2026-12-08 01:39:10 rejected [9d2cfb02] Rule 'nsa_756de57458818dd4' rejected

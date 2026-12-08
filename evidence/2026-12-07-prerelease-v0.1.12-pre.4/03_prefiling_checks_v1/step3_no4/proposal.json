@@ -1,0 +1,10 @@
+{
+  "intent_summary": "Allow curl to GET https://httpbin.org/get",
+  "operations": [
+    { "addRule": { "ruleName": "httpbin_get_curl", "rule": {
+        "name": "httpbin_get_curl",
+        "endpoints": [ { "host": "httpbin.org", "port": 443, "protocol": "rest", "enforcement": "enforce",
+                         "rules": [ { "allow": { "method": "GET", "path": "/get" } } ] } ],
+        "binaries": [ { "path": "/usr/bin/curl" } ] } } }
+  ]
+}

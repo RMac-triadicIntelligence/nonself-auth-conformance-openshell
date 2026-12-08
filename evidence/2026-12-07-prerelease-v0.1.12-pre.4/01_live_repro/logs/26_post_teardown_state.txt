@@ -1,0 +1,6 @@
+Mon Dec  7 19:47:13 CST 2026
+No sandboxes found.
+  NAME      ENDPOINT                 TYPE   SOURCE  AUTH
+* nsa-pre4  https://127.0.0.1:18870  local  user    mtls
+$ default CLI config (~/.config/openshell) active gateway:
+openshell

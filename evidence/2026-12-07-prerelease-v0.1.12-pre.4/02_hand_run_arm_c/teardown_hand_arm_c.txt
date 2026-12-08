@@ -1,0 +1,11 @@
+UTC 2026-12-08T02:16:29Z
+CT  2026-12-07 20:16:29 CST
+$ openshell sandbox delete nsa-pre4-handc
+✓ Deleted sandbox nsa-pre4-handc
+$ openshell sandbox list
+No sandboxes found.
+$ openshell status
+Server Status
+  Gateway: nsa-pre4
+  Status: Connected
+  Version: 0.1.12-pre.4

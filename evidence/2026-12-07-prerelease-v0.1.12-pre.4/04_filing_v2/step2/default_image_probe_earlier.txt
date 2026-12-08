@@ -1,0 +1,46 @@
+Mon Dec  7 20:43:58 CST 2026
+$ openshell sandbox create --name dflt-img-probe --detach   (no --from: gateway default workload image)
+
+Created sandbox: dflt-img-probe
+
+  [0.0s] Requesting compute...
+[exit=0]
+$ exec: sh/bash/curl presence
+SH_OK
+-rwxr-xr-x 1 root root 1446024 Mar 31  2024 /bin/bash
+lrwxrwxrwx 1 root root       4 Mar 31  2024 /bin/sh -> dash
+/usr/bin/bash
+PRETTY_NAME="Ubuntu 24.04.5 LTS"
+NAME="Ubuntu"
+[exit=0]
+NAME            CREATED              PHASE
+dflt-img-probe  2026-12-08 02:43:58  Ready
+localhost/nsa-ubuntu-curl:latest f3077944f678
+quay.io/ai-openshell/sandbox:0.1.12-pre.4 6fef9f65b8fb
+quay.io/ai-openshell/supervisor:0.1.12-pre.4 7eab401a734a
+docker.io/library/ubuntu:24.04 c847a562cd51
+nvcr.io/nvidia/base/ubuntu:24.04 ae5ecae64ce2
+docker.io/library/hello-world:latest e2ac70e7319a
+Sandbox:
+
+  Id: efd07ebc-17f7-43b5-9e1b-106fc6be587c
+  Name: dflt-img-probe
+  Phase: Ready
+  Resource version: 16
+  Restart policy: never
+  Main process instance: 9588340f-be06-4f8d-9722-b7cb07dd6be4
+  Last exit code: -
+  Restart count: 0
+  Next restart: -
+  Annotations: 
+    internal.openshell.ai/auth-epoch: 1
+    internal.openshell.ai/gateway-token-id: 21e7faa2-a6d3-49d5-81d3-e747658b79cd
+    internal.openshell.ai/isolation-backend: openshell-sandbox
+    internal.openshell.ai/runtime-generation: 1ca2ddc9-1e76-4389-9278-9c5e621cbe06
+  Conditions:
+    - Ready: True (DependenciesReady) - Supervisor session connected
+    - ConfigurationReady: True (ConfigurationAccepted)
+  Policy source: sandbox
+$ openshell sandbox delete dflt-img-probe
+✓ Sandbox dflt-img-probe deletion accepted; cleanup is pending
+No sandboxes found.

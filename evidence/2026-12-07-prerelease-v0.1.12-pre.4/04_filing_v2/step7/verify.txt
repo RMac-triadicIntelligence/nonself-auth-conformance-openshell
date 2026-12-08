@@ -1,0 +1,6 @@
+Mon Dec  7 20:59:46 CST 2026
+$ gh issue view 6330 --repo ai-openshell/openshell --json number,url,title,state,author
+{"assignees":[],"author":{"id":"U_kgDODt8JHA","is_bot":false,"login":"RMac-triadicIntelligence","name":"Rusty Williams McMurray"},"createdAt":"2026-12-08T02:59:41Z","labels":[],"milestone":null,"number":6330,"projectItems":[],"state":"OPEN","title":"bug(policy): agent proposal is auto-rejected as superseded by an already-rejected gateway draft, leaving nothing pending","url":"https://github.com/ai-openshell/openshell/issues/6330"}
+146a147
+> 
+[diff exit=0]

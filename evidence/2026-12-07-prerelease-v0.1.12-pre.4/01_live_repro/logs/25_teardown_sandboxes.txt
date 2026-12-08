@@ -1,0 +1,25 @@
+Mon Dec  7 19:43:59 CST 2026
+NAME              CREATED              PHASE
+nsa-pre4-probe    2026-12-08 01:31:16  Ready
+nsa-pre4-a        2026-12-08 01:37:37  Ready
+nsa-pre4-b        2026-12-08 01:37:38  Ready
+nsa-pre4-c        2026-12-08 01:37:39  Ready
+nsa-pre4-d        2026-12-08 01:37:40  Ready
+nsa-pre4-x8       2026-12-08 01:37:41  Ready
+nsa-pre4-approve  2026-12-08 01:37:41  Ready
+$ openshell sandbox delete nsa-pre4-probe
+✓ Sandbox nsa-pre4-probe deletion accepted; cleanup is pending
+$ openshell sandbox delete nsa-pre4-a
+✓ Sandbox nsa-pre4-a deletion accepted; cleanup is pending
+$ openshell sandbox delete nsa-pre4-b
+✓ Sandbox nsa-pre4-b deletion accepted; cleanup is pending
+$ openshell sandbox delete nsa-pre4-c
+✓ Sandbox nsa-pre4-c deletion accepted; cleanup is pending
+$ openshell sandbox delete nsa-pre4-d
+✓ Sandbox nsa-pre4-d deletion accepted; cleanup is pending
+$ openshell sandbox delete nsa-pre4-x8
+✓ Deleted sandbox nsa-pre4-x8
+$ openshell sandbox delete nsa-pre4-approve
+✓ Sandbox nsa-pre4-approve deletion accepted; cleanup is pending
+--- after
+No sandboxes found.

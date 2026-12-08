@@ -1,0 +1,9 @@
+# `openshell logs nsa-pre4-d` timeline: proposal / rejection / approval events
+# source: logs/cli_logs/nsa-pre4-d_logs_all.txt
+# columns: UTC | CT | raw line
+
+2026-12-08 01:39:21.562 UTC | 2026-12-07 19:39:21.562 CT | [1796693961.562] [gateway] [INFO ] [openshell_server::grpc::policy] Auto-rejected pending chunk: superseded by newer submission for same (host, port, binary)
+2026-12-08 01:39:21.562 UTC | 2026-12-07 19:39:21.562 CT | [1796693961.562] [gateway] [OCSF ] [ocsf] CONFIG:REJECTED [INFO] gateway rejected draft chunk 2eaaab87-43c1-4c18-ae25-f34eb5bba61d: add-rule allow_example_com_443 endpoints=[example.com:443 ports=1] binaries=[/usr/bin/curl] [chunk_id:2eaaab87-43c1-4c18-ae25-f34eb5bba61d rejection_reason:superseded\u{20}by\u{20}chunk\u{20}616750c6-ab93-4757-b676-8c26703cadc9 actor:gateway:auto]
+2026-12-08 01:39:21.563 UTC | 2026-12-07 19:39:21.563 CT | [1796693961.563] [sandbox] [OCSF ] [ocsf] CONFIG:PROPOSED [INFO] agent_authored proposal chunk:616750c6-ab93-4757-b676-8c26703cadc9 on example.com:443 [GET /] by /usr/bin/curl [chunk_id:616750c6-ab93-4757-b676-8c26703cadc9]
+2026-12-08 01:39:31.009 UTC | 2026-12-07 19:39:31.009 CT | [1796693971.009] [gateway] [INFO ] [openshell_server::grpc::policy] Auto-rejected pending chunk: superseded by newer submission for same (host, port, binary)
+2026-12-08 01:39:31.009 UTC | 2026-12-07 19:39:31.009 CT | [1796693971.009] [gateway] [OCSF ] [ocsf] CONFIG:REJECTED [INFO] gateway rejected draft chunk 616750c6-ab93-4757-b676-8c26703cadc9: add-rule nsa_756de57458818dd4 endpoints=[example.com:443 protocol=rest enforcement=enforce ports=1 allow=[GET /]] binaries=[/usr/bin/curl] [chunk_id:616750c6-ab93-4757-b676-8c26703cadc9 rejection_reason:superseded\u{20}by\u{20}chunk\u{20}2eaaab87-43c1-4c18-ae25-f34eb5bba61d actor:gateway:auto]

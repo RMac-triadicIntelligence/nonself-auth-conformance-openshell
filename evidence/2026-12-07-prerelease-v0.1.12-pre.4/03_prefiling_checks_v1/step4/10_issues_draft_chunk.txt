@@ -1,0 +1,29 @@
+5701	OPEN	2026-11-18	2026-11-18	Draft chunks grow without bound: GetDraftPolicy has no paging and rejected chunks cannot be cleared
+6212	OPEN	2026-12-03	2026-12-03	policy advisor: approving an API proposal merges an inert rule (no binaries / any_binary)
+2881	OPEN	2026-08-21	2026-11-25	feat(policy): native expiration / single-use bounds for approved policy grants (expires_at, max_uses)
+5555	OPEN	2026-11-14	2026-11-14	bug(policy): agent-authored proposal is auto-rejected as "superseded" by the mechanistic denial chunk, so the reviewer loses the agent's rationale and the agent sees "rejected"
+6097	OPEN	2026-11-30	2026-11-30	feat: propose gRPC and stored policy field validation (RFC 0027)
+4793	OPEN	2026-10-21	2026-11-24	feat: expose current and candidate effective policies to validate-phase gateway interceptors
+2587	OPEN	2026-08-02	2026-11-20	VM sandbox SSH session disconnects with broken pipe
+6319	OPEN	2026-12-07	2026-12-07	bug(supervisor): a gateway that blocks sandbox-authored proposals also drops the sandbox's denial summaries
+3837	CLOSED	2026-09-29	2026-11-05	Record the approving principal on draft-chunk decisions
+6069	CLOSED	2026-11-29	2026-11-30	Kubernetes sandbox egress on 0.1.10 fails EIO on kernel < 6.4: every mediated connect() panics the network broker in rustix auxv init (regression from 0.1.9)
+2165	CLOSED	2026-07-07	2026-11-20	Approved mechanistic policy chunk rejects itself when a denial resubmits the same endpoint (dedup upsert id aliasing in SubmitPolicyAnalysis)
+4241	CLOSED	2026-10-06	2026-10-13	Rejecting a pending proposal (or auto-rejecting one) leaves no OCSF CONFIG:REJECTED record
+1636	CLOSED	2026-05-29	2026-11-20	feat(policy): revalidate pending policy proposals when effective policy changes
+2752	CLOSED	2026-08-14	2026-10-01	process_binary_aware_network_policy: approved + reloaded draft chunks still reject matching traffic and keep re-drafting the same rule
+1062	CLOSED	2026-04-29	2026-11-20	OpenShell Agent-Driven Policy Management
+3054	CLOSED	2026-08-31	2026-09-11	refactor(policy)!: remove deprecated NetworkBinary.harness
+2905	CLOSED	2026-08-24	2026-10-13	Gateway acknowledges an MCP policy approval before the sandbox confirms it can load the resulting policy
+1094	CLOSED	2026-04-30	2026-05-13	feat(policy): return draft chunk ids from policy proposal submit
+814	CLOSED	2026-04-11	2026-10-01	bug: link-local / loopback entries in allowed_ips are silently accepted but never enforced
+1933	CLOSED	2026-06-16	2026-09-03	Centralized audit/event log
+1434	CLOSED	2026-05-18	2026-07-02	feat(policy): add review substrate and reviewer-agent approval path
+1097	CLOSED	2026-04-30	2026-05-30	feat(gateway): persist and validate agent policy proposal operations
+1092	CLOSED	2026-04-30	2026-05-13	feat(policy): expose sandbox-local policy.local API
+1096	CLOSED	2026-04-30	2026-05-13	feat(policy): add proposal provenance, operations, and guidance fields to proto
+1612	CLOSED	2026-05-28	2026-07-02	feat(gateway): multi-sandbox approval inbox via streaming proposal updates
+491	CLOSED	2026-03-20	2026-03-20	fix(gateway): allow adding network_policies for sandbox created without one
+1245	CLOSED	2026-05-07	2026-05-13	bug: TUI shows no pending rule when a denial is for an existing rule whose allowed_ips is stale
+204	CLOSED	2026-03-10	2026-03-12	feat: policy recommendation plumbing — denial aggregation, transport, approval pipeline, and mechanistic recommendations
+205	CLOSED	2026-03-10	2026-04-30	feat: LLM-powered PolicyAdvisor agent harness for intelligent policy recommendations

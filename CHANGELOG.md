@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-12-07: supersede finding reported upstream; pre-release evidence added
+
+- `README.md`: "Status of disclosure" updated. As of December 3 nothing had been reported; on December 7 the supersede finding was reported upstream as https://github.com/ai-openshell/openshell/issues/6330.
+- `docs/06_SUPERSEDE_FINDING.md`: a dated update note added after the classification paragraph, pointing at the issue. No finding was rewritten.
+- `harness/xcheck_supersede.py`: the sentence printed under each X8 variant is now built from the counter `other_pending_chunks_for_host`. Before, a variant with one pending chunk that already carried a method or path limit printed "No broader draft was left pending ... sees no request ... at all", contradicting the counter. The observations the script records are unchanged. The copy that ran on December 7 is kept in the new evidence folder, and `evidence/round4_supersede_arms/harness/xcheck_supersede.py` was not edited.
+- New folder `evidence/2026-12-07-prerelease-v0.1.12-pre.4/`: the live repro on v0.1.12-pre.4 (arms A to D, X8, approve-by-id), a hand run of arm C, the pre-filing checks, the v2 filing run, and the filed issue body. Review tokens were redacted to their hashes and a few private lines were removed from report headers; see its `REDACTIONS.md`. It has its own `README.md` and `SHA256SUMS`.
+- `evidence/EVIDENCE_INDEX.md`: a pointer to the new folder.
+- `MANIFEST.sha256`: entries updated for the five changed files and added for the new files. All other entries are byte-identical to the previous manifest.
+- The December 7 X8 outputs carry the old sentence for variant B; the counter value is the authority. Noted in the new folder's README.
+- Not changed: earlier `evidence/round*` folders, `handoff/`, `third_party/`, `docs/01` to `docs/05`, `docs/07` to `docs/11`, `LICENSE`, `NOTICE`, `AUTHORS.md`, `SECRET_SCAN.md`, `.gitignore`.
+
 ## 2026-12-07: threat model added
 
 - Added `docs/11_THREAT_MODEL.md`: the adversary the results assume, three outside sources on why, and what the battery does not cover.

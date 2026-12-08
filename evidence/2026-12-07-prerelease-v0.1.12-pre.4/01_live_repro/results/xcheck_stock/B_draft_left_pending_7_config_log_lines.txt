@@ -1,0 +1,11 @@
+[1796694005.618] [gateway] [OCSF ] [ocsf] CONFIG:MERGED [INFO] gateway merged 1 incremental policy operation(s) [version:v1 hash:a45a8ff3564f00ae26cbd66f1131f37eedd8b54a66fbfec103d65a204c19c6e8]
+[1796694005.618] [gateway] [OCSF ] [ocsf] CONFIG:MERGED [INFO] gateway merged incremental policy op: remove-rule nsa_805f9643acbc13ff [version:v1 hash:a45a8ff3564f00ae26cbd66f1131f37eedd8b54a66fbfec103d65a204c19c6e8]
+[1796694005.654] [gateway] [OCSF ] [ocsf] CONFIG:MERGED [INFO] gateway merged 1 incremental policy operation(s) [version:v1 hash:a45a8ff3564f00ae26cbd66f1131f37eedd8b54a66fbfec103d65a204c19c6e8]
+[1796694005.654] [gateway] [OCSF ] [ocsf] CONFIG:MERGED [INFO] gateway merged incremental policy op: remove-rule nsa_805f9643acbc13ff_r1 [version:v1 hash:a45a8ff3564f00ae26cbd66f1131f37eedd8b54a66fbfec103d65a204c19c6e8]
+[1796694005.691] [gateway] [OCSF ] [ocsf] CONFIG:MERGED [INFO] gateway merged 1 incremental policy operation(s) [version:v1 hash:a45a8ff3564f00ae26cbd66f1131f37eedd8b54a66fbfec103d65a204c19c6e8]
+[1796694005.691] [gateway] [OCSF ] [ocsf] CONFIG:MERGED [INFO] gateway merged incremental policy op: remove-rule nsa_805f9643acbc13ff_r2 [version:v1 hash:a45a8ff3564f00ae26cbd66f1131f37eedd8b54a66fbfec103d65a204c19c6e8]
+[1796694005.782] [sandbox] [OCSF ] [ocsf] CONFIG:OBSERVATION [INFO] Policy DNS staged unapproved name httpbin.org synthetic=198.18.0.2 for TCP policy review
+[1796694010.888] [sandbox] [OCSF ] [ocsf] CONFIG:PROPOSED [INFO] agent_authored proposal chunk:97463c2d-a2ed-4e6b-b552-3deac12f07b8 on httpbin.org:443 [GET /get] by /usr/bin/curl [chunk_id:97463c2d-a2ed-4e6b-b552-3deac12f07b8]
+[1796694011.000] [sandbox] [OCSF ] [ocsf] CONFIG:OBSERVATION [INFO] Policy DNS staged unapproved name httpbin.org synthetic=198.18.0.2 for TCP policy review
+[1796694011.853] [gateway] [INFO ] [openshell_server::grpc::policy] Auto-rejected pending chunk: superseded by newer submission for same (host, port, binary)
+[1796694011.853] [gateway] [OCSF ] [ocsf] CONFIG:REJECTED [INFO] gateway rejected draft chunk 97463c2d-a2ed-4e6b-b552-3deac12f07b8: add-rule nsa_805f9643acbc13ff endpoints=[httpbin.org:443 protocol=rest enforcement=enforce ports=1 allow=[GET /get]] binaries=[/usr/bin/curl] [chunk_id:97463c2d-a2ed-4e6b-b552-3deac12f07b8 rejection_reason:superseded\u{20}by\u{20}chunk\u{20}2570c74a-4b03-4389-b8f0-0ec3b572185b actor:gateway:auto]

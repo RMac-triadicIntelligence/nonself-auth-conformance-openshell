@@ -1,0 +1,7 @@
+Mon Dec  7 20:42:09 CST 2026
+$ openshell sandbox delete repro-supersede
+✓ Sandbox repro-supersede deletion accepted; cleanup is pending
+[exit=0]
+$ openshell sandbox list
+NAME             CREATED              PHASE
+repro-supersede  2026-12-08 02:41:25  Deleting

@@ -1,0 +1,8 @@
+5555	open	2026-11-14T02:13	bug(policy): agent-authored proposal is auto-rejected as "superseded" by the mechanistic denial chunk, so the reviewer loses the agent's rationale and the agent sees "rejected"
+6311	open	2026-12-07T22:18	fix(sandbox): allow identity-preserving setresuid and setresgid calls
+3839	open	2026-11-29T08:21	test(conformance): add canonical main and environment capabilities
+6059	open	2026-12-04T11:37	feat(gateway): resolve the live workload for a sandbox generation
+5927	closed	2026-11-25T19:56	bug: importing any provider profile supersedes other sandboxes' provider --wait
+4505	open	2026-11-23T08:25	sandbox start fails after initial command exits: 'supervisor authentication bundle does not match runtime session'
+5977	merged	2026-11-25T19:56	fix(server): keep unrelated profiles from superseding provider waits
+6070	open	2026-12-02T05:44	feat(compute): shared supervision for external compute drivers

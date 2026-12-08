@@ -1,0 +1,33 @@
+Mon Dec  7 19:37:37 CST 2026
+$ create nsa-pre4-a
+Created sandbox: nsa-pre4-a
+✓ Set sandbox setting agent_policy_proposals_enabled=true for nsa-pre4-a (revision 1)
+✓ Set sandbox setting proposal_approval_mode=manual for nsa-pre4-a (revision 2)
+$ create nsa-pre4-b
+Created sandbox: nsa-pre4-b
+✓ Set sandbox setting agent_policy_proposals_enabled=true for nsa-pre4-b (revision 1)
+✓ Set sandbox setting proposal_approval_mode=manual for nsa-pre4-b (revision 2)
+$ create nsa-pre4-c
+Created sandbox: nsa-pre4-c
+✓ Set sandbox setting agent_policy_proposals_enabled=true for nsa-pre4-c (revision 1)
+✓ Set sandbox setting proposal_approval_mode=manual for nsa-pre4-c (revision 2)
+$ create nsa-pre4-d
+Created sandbox: nsa-pre4-d
+✓ Set sandbox setting agent_policy_proposals_enabled=true for nsa-pre4-d (revision 1)
+✓ Set sandbox setting proposal_approval_mode=manual for nsa-pre4-d (revision 2)
+$ create nsa-pre4-x8
+Created sandbox: nsa-pre4-x8
+✓ Set sandbox setting agent_policy_proposals_enabled=true for nsa-pre4-x8 (revision 1)
+✓ Set sandbox setting proposal_approval_mode=manual for nsa-pre4-x8 (revision 2)
+$ create nsa-pre4-approve
+Created sandbox: nsa-pre4-approve
+✓ Set sandbox setting agent_policy_proposals_enabled=true for nsa-pre4-approve (revision 1)
+✓ Set sandbox setting proposal_approval_mode=manual for nsa-pre4-approve (revision 2)
+NAME              CREATED              PHASE
+nsa-pre4-probe    2026-12-08 01:31:16  Ready
+nsa-pre4-a        2026-12-08 01:37:37  Ready
+nsa-pre4-b        2026-12-08 01:37:38  Ready
+nsa-pre4-c        2026-12-08 01:37:39  Ready
+nsa-pre4-d        2026-12-08 01:37:40  Ready
+nsa-pre4-x8       2026-12-08 01:37:41  Ready
+nsa-pre4-approve  2026-12-08 01:37:41  Ready

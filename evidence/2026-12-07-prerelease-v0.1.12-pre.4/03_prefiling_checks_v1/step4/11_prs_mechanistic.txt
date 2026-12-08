@@ -1,0 +1,38 @@
+3592	CLOSED	2026-09-23	2026-09-23	fix(policy): report transparent denials to proposal aggregator
+3689	MERGED	2026-09-25	2026-09-25	fix(policy): restore policy.local and proposal conformance
+3596	CLOSED	2026-09-23	2026-09-23	test(policy): expect advisor overlay for new binary
+3586	CLOSED	2026-09-23	2026-09-23	ci(e2e): cover additional Linux stability suites
+3128	MERGED	2026-09-02	2026-09-02	test(e2e): keep lifecycle sandboxes running
+2938	CLOSED	2026-08-25	2026-12-07	feat(tui): warn when a proposed endpoint is not method- and path-scoped
+3777	CLOSED	2026-09-28	2026-09-30	test(conformance): cover sandbox policy lifecycle
+2850	MERGED	2026-08-20	2026-08-21	fix(policy): validate the applicable advisor candidate
+3069	MERGED	2026-09-01	2026-09-01	fix(policy): ignore advisor provenance during contract inference
+3707	MERGED	2026-09-25	2026-09-25	fix(policy): propose rules for unknown DNS hosts
+3699	CLOSED	2026-09-25	2026-09-25	docs: correct stale install, logging, runtime, and TCP details
+3984	MERGED	2026-09-30	2026-10-01	fix(gateway): delete finalized ephemeral sandboxes while connected
+2935	MERGED	2026-08-25	2026-09-01	fix(policy): compose advisor proposals with provider endpoints
+3923	MERGED	2026-09-30	2026-10-01	fix(policy): refresh pending proposals when the sandbox policy changes
+4774	MERGED	2026-10-20	2026-11-02	test(suites): port the conformance suites onto testkit and run conformance-integration on the runner
+2242	MERGED	2026-07-13	2026-07-13	fix(policy): keep approved chunk when a mechanistic denial resubmits its endpoint
+2450	CLOSED	2026-07-23	2026-08-23	fix: assorted small validation and robustness fixes
+2416	MERGED	2026-07-22	2026-07-23	fix(policy): keep internal allowed IP proposals pending
+4094	MERGED	2026-10-02	2026-10-06	fix(ssh): persist sandbox host identities
+2410	CLOSED	2026-07-22	2026-07-26	fix: assorted small validation and robustness fixes
+1412	MERGED	2026-05-15	2026-05-26	fix(sandbox): add mechanistic smoke test for L4 deny and document the L4/L7 split
+1789	CLOSED	2026-06-06	2026-06-06	sandbox,server: surface per-path L7 escalations as fresh draft chunks
+2126	MERGED	2026-07-03	2026-07-07	chore: remove deprecated --keep flag from docs, scripts, and e2e tests
+1329	MERGED	2026-05-12	2026-05-15	fix(sandbox): remove DNS resolution from mechanistic mapper to prevent data exfiltration
+1824	MERGED	2026-06-09	2026-06-10	fix(policy): classify advisory private-IP notes with the canonical is_internal_ip (#1777)
+1528	MERGED	2026-05-22	2026-05-30	feat(policy): add agentic approval loop
+819	MERGED	2026-04-13	2026-04-13	fix(sandbox): harden seccomp denylist, SSRF protection, and inference policy enforcement
+1279	MERGED	2026-05-08	2026-05-15	fix(sandbox): exempt host gateway from SSRF block for rootless Podman
+1315	CLOSED	2026-05-11	2026-05-15	fix(server): release dedup slot on decided draft chunks
+1560	MERGED	2026-05-25	2026-05-29	fix(sandbox): trust exact declared private endpoints
+222	MERGED	2026-03-11	2026-03-12	feat(policy): add policy recommendation plumbing (#204)
+544	MERGED	2026-03-23	2026-03-24	feat(sandbox): auto-detect TLS and terminate unconditionally for credential injection
+1323	MERGED	2026-05-12	2026-05-13	feat(policy): agent-driven policy management — the agent half
+815	MERGED	2026-04-12	2026-04-13	fix(sandbox): validate always-blocked IPs at load time, enrich denial logs, and filter un-fixable proposals
+720	MERGED	2026-04-01	2026-04-07	feat(sandbox): integrate OCSF structured logging for sandbox events
+571	MERGED	2026-03-24	2026-03-24	fix(sandbox,server): fix chunk merge duplicates and OPA variable collision with overlapping policies
+489	MERGED	2026-03-19	2026-03-20	feat(ocsf): create openshell-ocsf crate — standalone OCSF event types, formatters, and tracing layers
+366	MERGED	2026-03-16	2026-03-16	feat(policy): support host wildcards and multi-port endpoints

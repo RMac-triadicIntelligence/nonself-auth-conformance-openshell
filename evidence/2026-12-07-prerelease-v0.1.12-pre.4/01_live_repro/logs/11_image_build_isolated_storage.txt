@@ -1,0 +1,20 @@
+Mon Dec  7 19:30:32 CST 2026
+$ podman --root /workspace/openshell-storage-pre4/graph --runroot .../run build -t localhost/nsa-ubuntu-curl:latest (Containerfile from Dec 3 imgbuild, copied)
+FROM docker.io/library/ubuntu:24.04
+RUN apt-get update && apt-get install -y curl ca-certificates && rm -rf /var/lib/apt/lists/*
+RUN command -v curl && ls -l /usr/bin/curl
+STEP 3/3: RUN command -v curl && ls -l /usr/bin/curl
+--> Using cache 27f97b1bbfbc063e11ed4963006d78884dc48e57848f9544c6205f34e33f0ef2
+COMMIT localhost/nsa-ubuntu-curl:latest
+--> 27f97b1bbfbc
+Successfully tagged localhost/nsa-ubuntu-curl:latest
+27f97b1bbfbc063e11ed4963006d78884dc48e57848f9544c6205f34e33f0ef2
+exit=0
+quay.io/ai-openshell/sandbox:0.1.12-pre.4 6fef9f65b8fb sha256:55b8db8352cc2366d9205c050732fb21f08737915cd522bb6e8ee7384ee6d748
+quay.io/ai-openshell/supervisor:0.1.12-pre.4 7eab401a734a sha256:4c033f5998e02a09e970ff454c3820074de4998d57c6cdc3a95f7f8dafe5b07d
+localhost/nsa-ubuntu-curl:latest 27f97b1bbfbc sha256:69445c4e962529b1a226913dfef4306facbc9310169be3f541a8aecccfb66608
+quay.io/ai-openshell/sandbox:0.1.11 d88dadeb633b sha256:bb4acf54be4389e49bd51da83d6dbbd2c37e4ef889fc8e5b961f57179b7a77ae
+quay.io/ai-openshell/supervisor:0.1.11 13bf7f9743e3 sha256:32be028b0d174e7e2144d3c373ff7b377110f2ed6456c51a2fbd0d66f5365820
+docker.io/library/ubuntu:24.04 c847a562cd51 sha256:168a88cc61bdd95c8f871e3903d4e0a525e340c2b28a70dadd6d1503ecc7c391
+nvcr.io/nvidia/base/ubuntu:24.04 ae5ecae64ce2 sha256:8b39ffabffe34dbd03644f0d92e82587681bca5ced1cf762a9c9d6523e177b17
+docker.io/library/hello-world:latest e2ac70e7319a sha256:1e4c05b897a751332ce85c7e9449da2d93514ea2dea6dbb0e2753c9e949b2bfa

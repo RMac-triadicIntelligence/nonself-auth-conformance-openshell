@@ -1,0 +1,24 @@
+Mon Dec  7 19:31:45 CST 2026
+  agent_policy_proposals_enabled = true (sandbox)
+attempt 1:
+{"error":"not_found","detail":"policy.local route not found: GET /v1/proposals"}
+attempt 2:
+{"error":"not_found","detail":"policy.local route not found: GET /v1/proposals"}
+attempt 3:
+{"error":"not_found","detail":"policy.local route not found: GET /v1/proposals"}
+Network Rules:  (version 1, 1 chunk)
+
+  Chunk: 8499ca4c-8dea-4c5c-ad16-b4481c3e9fd1
+  Status: pending
+  Rule: allow_httpbin_org_443
+  Binary: /usr/bin/curl
+  Confidence: 65%
+  Rationale: Allow curl to connect to httpbin.org:443 (HTTPS).
+  Prover: prover: no new findings
+  Candidate: 84ba5858c744
+  Endpoints: httpbin.org:443 [L4, no HTTP method/path filter]
+  Binaries: /usr/bin/curl
+
+Rule History:
+
+  2026-12-08 01:31:27 proposed [8499ca4c] Rule 'allow_httpbin_org_443' proposed (confidence: 65%)

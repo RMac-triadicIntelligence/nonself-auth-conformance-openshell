@@ -1,0 +1,10 @@
+5858	OPEN	2026-11-20	2026-12-06	feat(supervisor): relay agent OTLP logs and metrics
+3699	CLOSED	2026-09-25	2026-09-25	docs: correct stale install, logging, runtime, and TCP details
+3136	MERGED	2026-09-02	2026-09-04	fix(policy): harden advisor transport proposals
+3707	MERGED	2026-09-25	2026-09-25	fix(policy): propose rules for unknown DNS hosts
+3414	MERGED	2026-09-17	2026-09-22	fix(policy)!: reject unsupported TLS endpoint values
+1453	CLOSED	2026-05-19	2026-05-21	feat(policy): validate agent-authored proposals
+1528	MERGED	2026-05-22	2026-05-30	feat(policy): add agentic approval loop
+1323	MERGED	2026-05-12	2026-05-13	feat(policy): agent-driven policy management — the agent half
+1560	MERGED	2026-05-25	2026-05-29	fix(sandbox): trust exact declared private endpoints
+1151	MERGED	2026-05-04	2026-05-09	feat: agent-driven policy management MVP

@@ -1,0 +1,6 @@
+Rule History:
+
+  2026-12-08 02:41:26 proposed [632e6ba0] Rule 'allow_httpbin_org_443' proposed (confidence: 65%)
+  2026-12-08 02:41:41 rejected [632e6ba0] Rule 'allow_httpbin_org_443' rejected
+  2026-12-08 02:41:41 proposed [d188b374] Rule 'httpbin_get_curl' proposed (confidence: 75%)
+  2026-12-08 02:41:45 rejected [d188b374] Rule 'httpbin_get_curl' rejected

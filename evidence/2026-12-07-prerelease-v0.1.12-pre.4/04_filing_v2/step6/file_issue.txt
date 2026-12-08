@@ -1,0 +1,4 @@
+Mon Dec  7 20:59:40 CST 2026
+$ gh issue create --repo ai-openshell/openshell --title "bug(policy): agent proposal is auto-rejected as superseded by an already-rejected gateway draft, leaving nothing pending" --body-file v2/issue_body.md
+https://github.com/ai-openshell/openshell/issues/6330
+[exit=0]

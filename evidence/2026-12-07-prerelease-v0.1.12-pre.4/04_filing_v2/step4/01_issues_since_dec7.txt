@@ -1,0 +1,30 @@
+6327	OPEN	2026-12-08T00:35:21Z	ci: consolidate macOS Rust Branch Checks to reduce runner queueing
+6324	OPEN	2026-12-07T22:40:40Z	bug: warm supervisor exits when a restarting gateway drops its registration stream
+6322	OPEN	2026-12-07T22:21:41Z	feat(k8s): add warm-pool metrics for cold-claim reasons, retirements, readiness, and leadership
+6319	OPEN	2026-12-07T21:54:07Z	bug(supervisor): a gateway that blocks sandbox-authored proposals also drops the sandbox's denial summaries
+6318	OPEN	2026-12-07T21:53:58Z	bug(ocsf): the shorthand log line drops every field of a non-OCSF event, including its error
+6317	OPEN	2026-12-07T21:49:22Z	bug: recover supervisor configuration after an initial gateway connection failure
+6316	OPEN	2026-12-07T21:49:20Z	bug: retain desired shared assignments across supervisor host reconnects
+6314	OPEN	2026-12-07T21:32:04Z	test(workloads): add privileged workload suite for Chromium, bubblewrap, and abseil-cpp
+6313	OPEN	2026-12-07T21:28:19Z	ci: make CI caches survive between runs and cover release builds
+6312	OPEN	2026-12-07T21:22:05Z	bug: Podman sandbox with a non-root run_as_user fails to provision because the supervisor cannot create or chmod /run/openshell
+6309	OPEN	2026-12-07T20:20:45Z	child sandboxes: let the gateway finish a parent's delete once its children are gone
+6308	OPEN	2026-12-07T20:15:45Z	bug: an interrupted sandbox delete leaves the sandbox Deleting with compute still running
+6307	OPEN	2026-12-07T20:15:43Z	fix: keep gateway replicas from running lifecycle operations on the same sandbox
+6306	OPEN	2026-12-07T19:04:26Z	bug: sandbox sync stops instead of retrying when a gateway Pod rolls under a direct SSH relay
+6303	OPEN	2026-12-07T18:05:03Z	test(middleware): verify that a call refused during a service hand-over reaches the replacement service
+6301	OPEN	2026-12-07T17:35:44Z	ci: fork reviews can leave Maintainer Approval waiting indefinitely
+6298	OPEN	2026-12-07T17:21:47Z	refactor(k8s): drop warm_pool.enabled/revision and reconcile warm pools on the lease holder
+6297	OPEN	2026-12-07T17:15:24Z	feat(sandbox): clean up containers orphaned by an interrupted sandbox deletion
+6296	OPEN	2026-12-07T17:13:50Z	feat(cli): support IPv6 allowed-ip values and IPv6 endpoint hosts in policy update
+6294	OPEN	2026-12-07T16:35:01Z	Accept equivalent IPv6 spellings in HTTP authority checks
+6293	OPEN	2026-12-07T16:14:08Z	refactor(otel): consolidate span helpers and span-capture test support in openshell-otel
+6292	OPEN	2026-12-07T16:08:16Z	test: two timing-dependent unit tests flake on the aarch64-darwin runner
+6291	OPEN	2026-12-07T13:01:02Z	bug(drivers): empty XDG_RUNTIME_DIR adds relative Podman and Docker socket candidates
+6290	OPEN	2026-12-07T11:40:16Z	RuntimeClass admission denial does not name the missing label
+6286	OPEN	2026-12-07T06:00:07Z	feat(supervisor-network): allow an explicitly configured trusted DNS resolver
+6285	OPEN	2026-12-07T06:00:06Z	feat(server): connect to a remote compute driver over a Windows named pipe
+6282	OPEN	2026-12-07T04:15:13Z	Kubernetes driver: make the per-sandbox /sandbox workspace PVC optional
+6280	OPEN	2026-12-07T02:58:37Z	bug(sandbox): signal-restarted relay connect returns EISCONN, failing Node outbound requests
+6279	OPEN	2026-12-07T01:14:49Z	feat: gateway-wide Cedar policies and network denials for Cedar sandboxes
+6278	OPEN	2026-12-07T01:14:47Z	feat: symbolic Cedar policy analysis in the gateway with cvc5

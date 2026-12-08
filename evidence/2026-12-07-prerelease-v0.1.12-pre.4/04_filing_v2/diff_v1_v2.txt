@@ -1,0 +1,32 @@
+11c11
+< In manual approval mode, a gateway (mechanistic) draft that is no longer pending can still supersede an agent-authored proposal for the same `(host, port, binary)`. The agent's proposal is auto-rejected with `superseded by chunk <id>`, where `<id>` is a draft the operator already rejected, and `openshell rule get <sandbox> --status pending` then shows nothing for that endpoint.
+---
+> In manual approval mode, a gateway (mechanistic) draft that is no longer pending can still supersede an agent-authored proposal for the same `(host, port, binary)`. In our runs it happened when another denied connection to that endpoint followed the agent's proposal. The agent's proposal is auto-rejected with `superseded by chunk <id>`, where `<id>` is a draft the operator already rejected, and `openshell rule get <sandbox> --status pending` then shows nothing for that endpoint.
+13c13
+< We saw the same outcome when the draft had itself been superseded by the agent's proposal a few seconds earlier: the draft, already rejected, supersedes the proposal that replaced it, and both end rejected.
+---
+> We saw the same outcome when the draft had itself been superseded by the agent's proposal about nine seconds earlier: the draft, already rejected, supersedes the proposal that replaced it, and both end rejected.
+36c36
+< Only the `openshell` CLI, plus `curl` inside the sandbox. The default sandbox image has no shell, so these steps use a minimal image with a shell and curl. Any such image should do. Ours was:
+---
+> Only the `openshell` CLI, plus `curl` inside the sandbox. The default sandbox image has a shell but no `curl`, so these steps use a minimal image that adds it. Any image with `curl` should do. Ours was:
+65c65
+< openshell rule reject repro-supersede --chunk-id <DRAFT_ID> --reason "operator said no to the broad draft"
+---
+> openshell rule reject repro-supersede --chunk-id <DRAFT_ID> --reason "operator said no to the broad httpbin draft"
+93c93
+< 4. The agent retries its request once while it waits. It is denied again.
+---
+> 4. The agent retries its request once while it waits. It is denied again. This second denial is the trigger.
+117c117
+< We did not test the sequence without step 4.
+---
+> Without step 4 the bug did not occur. In one run the agent's proposal was still pending a minute later, with no auto-reject in the logs.
+133c133
+< 02:06:20.832 Auto-rejected pending chunk: superseded by newer submission for same (host, port, binary) superseded_chunk=8173b97f-... by_chunk=f8080add-... host=httpbin.org port=443 binary=/usr/bin/curl
+---
+> 02:06:20.832 Auto-rejected pending chunk: superseded by newer submission for same (host, port, binary)
+142c142
+< - Its caller passes the id returned by `put_draft_chunk`. For mechanistic submissions that is a dedup upsert, which returns the existing row's id whatever its status.
+---
+> - Its caller passes the id returned by `put_draft_chunk`. For mechanistic submissions that is a dedup upsert, which returns the existing row's id whatever its status. In these runs the rejected draft's hit count rose to 2 when the agent retried.

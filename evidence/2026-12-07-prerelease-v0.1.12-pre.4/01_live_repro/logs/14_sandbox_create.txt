@@ -1,0 +1,11 @@
+Mon Dec  7 19:31:16 CST 2026
+$ openshell sandbox create --name nsa-pre4-probe --approval-mode manual --from localhost/nsa-ubuntu-curl:latest --detach
+
+Created sandbox: nsa-pre4-probe
+
+  [0.0s] Requesting compute...
+exit=0
+NAME            CREATED              PHASE
+nsa-pre4-probe  2026-12-08 01:31:16  Ready
+openshell-default--nsa-pre4-probe-4be84c52-c227-4dc3-9fac-74a4da4cc2f2 localhost/nsa-ubuntu-curl:latest Up Less than a second (reset)
+openshell-supervisor-4be84c52-c227-4dc3-9fac-74a4da4cc2f2 quay.io/ai-openshell/supervisor:0.1.12-pre.4 Up Less than a second (reset)

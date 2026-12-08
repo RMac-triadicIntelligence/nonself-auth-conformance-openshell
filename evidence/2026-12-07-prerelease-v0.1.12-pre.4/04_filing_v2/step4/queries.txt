@@ -1,0 +1,4 @@
+### gh issue list --repo ai-openshell/openshell --state all --search created:>=2026-12-07 --limit 200 --json number,title,state,createdAt --jq .[]|[.number,.state,.createdAt,.title]|@tsv
+### gh pr list --repo ai-openshell/openshell --state all --search created:>=2026-12-07 --limit 200 --json number,title,state,createdAt --jq .[]|[.number,.state,.createdAt,.title]|@tsv
+### gh issue view 5555 --repo ai-openshell/openshell --json number,state,title,updatedAt,labels --jq [.number,.state,.updatedAt,[.labels[].name]|tostring,.title]|@tsv
+### gh issue list --state all --search "updated:>=2026-12-08" ; gh pr list same

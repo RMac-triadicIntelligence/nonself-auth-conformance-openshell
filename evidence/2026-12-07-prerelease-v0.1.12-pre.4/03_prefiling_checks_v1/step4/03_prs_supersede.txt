@@ -1,0 +1,84 @@
+6311	OPEN	2026-12-07	2026-12-07	fix(sandbox): allow identity-preserving setresuid and setresgid calls
+3839	OPEN	2026-09-29	2026-11-29	test(conformance): add canonical main and environment capabilities
+6059	OPEN	2026-11-28	2026-12-04	feat(gateway): resolve the live workload for a sandbox generation
+5977	MERGED	2026-11-25	2026-11-25	fix(server): keep unrelated profiles from superseding provider waits
+6109	CLOSED	2026-12-01	2026-12-02	fix(kubernetes): compare-and-swap lifecycle writes on the bootstrap claim
+4204	OPEN	2026-10-05	2026-12-03	feat(gpu): derive Docker sandbox requirements from CDI specs
+5127	OPEN	2026-11-02	2026-12-02	fix(vm): report local image export progress and avoid staging copy
+3489	CLOSED	2026-09-20	2026-09-20	Superseded: scope Windows egress by socket owner
+5891	MERGED	2026-11-23	2026-11-23	fix(ci): verify promoted image SBOMs with Docker
+5793	MERGED	2026-11-20	2026-11-24	feat(supervisor): IPv6 policy DNS egress and NAT64-aware SSRF checks
+5126	OPEN	2026-11-02	2026-12-02	fix(gateway): keep VM driver alive during Ctrl+C shutdown
+4899	OPEN	2026-10-24	2026-12-06	feat(skills): add triage-submitter-profile and triage-recommend-actions, rename triage-issue
+3296	OPEN	2026-09-12	2026-12-03	feat(mxc): add UI policy controls and provider credential management
+4330	CLOSED	2026-10-08	2026-12-01	feat(mxc): add an egress-only AppContainer proxy peer
+6219	MERGED	2026-12-04	2026-12-08	test(e2e): port gateway restart and additional CA tests to testkit suites
+5893	MERGED	2026-11-23	2026-11-23	ci(snap): build the snap in the snapcraft container instead of LXD
+5133	OPEN	2026-11-02	2026-12-04	fix(server): retain sandboxes across compute driver changes
+3795	CLOSED	2026-09-28	2026-11-23	test(tmachine): build and test local Snap packages
+4627	OPEN	2026-10-15	2026-12-03	feat(snap): ship the VM driver in the snap and use it by default
+4281	MERGED	2026-10-07	2026-10-13	fix(server): audit proposal rejections in the gateway
+2338	OPEN	2026-07-17	2026-09-02	fix(supervisor): opt-in reconcile of drifted sandbox state ownership (#2336)
+5657	MERGED	2026-11-17	2026-12-01	test(e2e): port provider tests from e2e/rust to testkit
+3637	MERGED	2026-09-23	2026-09-28	test(e2e): run podman suite with tmachine
+5930	CLOSED	2026-11-24	2026-11-24	test(testkit): extract provider profile and configuration helpers
+5867	CLOSED	2026-11-20	2026-11-23	ci: run linux branch checks on cached gke runners
+5260	MERGED	2026-11-04	2026-11-11	feat(review): automatically label new PRs for accepted work
+4959	MERGED	2026-10-27	2026-10-27	feat(auth): authenticate gateway-mediated application requests
+5128	CLOSED	2026-11-02	2026-11-02	fix(vm): select sandbox account from the active image layout
+4446	CLOSED	2026-10-12	2026-10-12	fix(ci): use mapped NodePort for kind gateway sessions
+3982	MERGED	2026-09-30	2026-10-07	feat(podman): honor OCI image working directories
+3501	MERGED	2026-09-20	2026-09-28	fix(server): retry provider attachment CAS conflicts
+3933	MERGED	2026-09-30	2026-09-30	feat(podman): honor OCI image working directories
+2776	CLOSED	2026-08-17	2026-10-05	feat(sandbox): derive policy from CDI context
+2775	CLOSED	2026-08-17	2026-10-05	feat(core): add CDI policy resolver
+5894	CLOSED	2026-11-23	2026-11-24	feat(drivers): launch the VM and Podman drivers with a Configure call
+5265	MERGED	2026-11-04	2026-11-19	fix(server): keep the reconcile sweep from failing a sandbox mid-start
+5361	MERGED	2026-11-07	2026-11-25	(fix) Feat/4945 policy change closes everything
+2265	CLOSED	2026-07-14	2026-10-05	feat(docker): supply CDI context for GPU sandboxes
+3391	MERGED	2026-09-16	2026-09-17	feat(providers): report applied sandbox provider changes
+3081	CLOSED	2026-09-01	2026-09-01	docs(triage): add triage duty tooling
+3789	CLOSED	2026-09-28	2026-11-30	feat(driver-mxc): align default admission with MXC capabilities
+4147	MERGED	2026-10-02	2026-10-13	feat(server): scope mutation locks and bound lock waits
+3915	MERGED	2026-09-29	2026-09-30	perf(otel): stop exporting spans from steady-state polling
+3498	MERGED	2026-09-20	2026-09-22	fix(server): keep Error-phase sandbox records through the prune sweep
+3261	CLOSED	2026-09-10	2026-09-10	fix(policy): normalize protocol names before OPA validation
+3725	CLOSED	2026-09-25	2026-09-25	fix(snap): require mTLS for the snap gateway
+3801	CLOSED	2026-09-28	2026-10-12	feat(podman): honor OCI image working directories
+4110	CLOSED	2026-10-02	2026-10-02	fix(policy): advance sandbox resource version on every policy revision
+4108	CLOSED	2026-10-02	2026-10-02	fix(policy): advance sandbox resource version on every policy revision
+4150	MERGED	2026-10-03	2026-10-06	fix(sandbox): accept local connections natively on loopback-confined sockets
+2715	CLOSED	2026-08-12	2026-09-14	feat(podman): honor OCI image working directories
+3194	CLOSED	2026-09-04	2026-09-09	feat(inference)!: replace managed routes with providers
+3690	MERGED	2026-09-25	2026-09-25	test(podman): close rootful userns, resource-limit, and daemon-failure CI gaps
+2942	MERGED	2026-08-26	2026-09-16	feat(isolation): implement the RFC 0012 sandbox architecture
+4775	CLOSED	2026-10-20	2026-10-22	feat(runner): add the test runner, plans and tmachine Session API
+4162	CLOSED	2026-10-03	2026-10-15	ci(podman): report e2e-podman archive selected-vs-eligible coverage
+5436	MERGED	2026-11-10	2026-11-17	feat(supervisor): spread shared supervisors evenly across gateway replicas
+2695	MERGED	2026-08-11	2026-08-21	docs(rfc): define stable release policy
+4343	CLOSED	2026-10-08	2026-10-09	feat(middleware): add HTTP middleware protocol 2 with protocol 1 compatibility
+3358	CLOSED	2026-09-15	2026-09-20	feat(mxc): add UI policy, credentials, relay lifecycle, and proxy auth
+2925	MERGED	2026-08-25	2026-09-01	test(e2e): run conformance in gateway lanes
+2977	MERGED	2026-08-27	2026-08-27	ci: build release binaries with Nix
+5617	MERGED	2026-11-16	2026-11-18	feat(docker): preserve workspace storage during stopped image updates
+3967	MERGED	2026-09-30	2026-10-29	docs(sandbox): align workload image requirements with current runtime
+3503	CLOSED	2026-09-21	2026-10-16	refactor(cli)!: remove community image resolution
+2801	MERGED	2026-08-19	2026-08-19	feat(providers): store refresh credentials in credential drivers
+3908	CLOSED	2026-09-29	2026-09-30	docs(first-agent): explain proposal refresh and rule approve-all
+3845	CLOSED	2026-09-29	2026-10-01	feat(otel): filter gateway traces to API requests
+3909	CLOSED	2026-09-29	2026-09-30	docs(install): document the gateway endpoint for WSL 2 with Docker Desktop
+4276	MERGED	2026-10-07	2026-10-28	feat(supervisor): relay agent OTLP traces to the collector
+5558	MERGED	2026-11-14	2026-11-15	fix(windows): backport dependency security fixes
+2450	CLOSED	2026-07-23	2026-08-23	fix: assorted small validation and robustness fixes
+6074	OPEN	2026-11-29	2026-12-07	feat(k8s): run one shared supervisor per node
+3588	CLOSED	2026-09-23	2026-10-01	fix(server): avoid duplicate relay opens on reconnect
+3608	CLOSED	2026-09-23	2026-09-23	codex/fix sqlite workspace write contention
+3604	CLOSED	2026-09-23	2026-09-23	codex/fix docker volume removal race
+3598	CLOSED	2026-09-23	2026-09-23	fix(proxy): ignore exited socket owners and isolate middleware tests
+3898	MERGED	2026-09-29	2026-10-16	feat(sandbox): publish and activate sandbox backend protocol
+3885	CLOSED	2026-09-29	2026-09-29	feat(providers): add Oracle Cloud Infrastructure Generative AI provider profile
+6275	MERGED	2026-12-06	2026-12-08	fix(gator): review new commits while CI dispatch is blocked
+3285	CLOSED	2026-09-11	2026-09-15	feat(supervisor): set up sandbox netns via rtnetlink instead of ip/nsenter
+3478	CLOSED	2026-09-19	2026-09-20	ci: refresh mise lock metadata
+2447	MERGED	2026-07-23	2026-07-27	fix(cli): write exec stderr events to stderr in interactive mode
+3178	CLOSED	2026-09-04	2026-10-01	test(conformance): test candidate RPMs directly

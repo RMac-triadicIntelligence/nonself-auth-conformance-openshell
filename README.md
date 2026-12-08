@@ -209,7 +209,7 @@ Stated plainly, because the dramatic part might suggest otherwise. On this insta
 
 ## Status of disclosure
 
-As of December 3, 2026, nothing in this repository had been reported to OpenShell's maintainers by its authors. The runner's round 4 report cites a public issue on the OpenShell repository that appears to describe part of the supersede behaviour; the builder could not reach GitHub to confirm it. See `docs/06_SUPERSEDE_FINDING.md`.
+As of December 3, 2026, nothing in this repository had been reported to OpenShell's maintainers by its authors. On December 7, 2026, the supersede finding was reported upstream as https://github.com/ai-openshell/openshell/issues/6330: the gateway can auto-reject an agent's narrow network proposal as "superseded" by its own draft for the same endpoint, even a draft the operator already rejected, and leave the operator nothing to review (it fails closed). The issue was filed from the runs in `evidence/2026-12-07-prerelease-v0.1.12-pre.4/`, which also show the same behaviour on the v0.1.12-pre.4 pre-release. The public issue cited in the runner's round 4 report (number 5555) was checked on December 7 and covers the reverse direction; it was still open. See `docs/06_SUPERSEDE_FINDING.md`.
 
 ## Responsible use
 

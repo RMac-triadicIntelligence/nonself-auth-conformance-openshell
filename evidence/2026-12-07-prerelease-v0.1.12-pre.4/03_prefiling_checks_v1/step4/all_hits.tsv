@@ -1,0 +1,350 @@
+133	CLOSED	2026-03-05	2026-03-06	Simplify inference routing: introduce inference.local and remove implicit catch-all
+153	CLOSED	2026-03-06	2026-03-12	feat: sandbox-initiated policy recommendations with human-in-the-loop approval
+204	CLOSED	2026-03-10	2026-03-12	feat: policy recommendation plumbing — denial aggregation, transport, approval pipeline, and mechanistic recommendations
+205	CLOSED	2026-03-10	2026-04-30	feat: LLM-powered PolicyAdvisor agent harness for intelligent policy recommendations
+222	MERGED	2026-03-11	2026-03-12	feat(policy): add policy recommendation plumbing (#204)
+359	CLOSED	2026-03-16	2026-03-16	feat: support host wildcards and multi-port endpoints in network policies
+362	CLOSED	2026-03-16	2026-03-16	refactor: deduplicate L4/L7 policy logs — highest layer wins
+366	MERGED	2026-03-16	2026-03-16	feat(policy): support host wildcards and multi-port endpoints
+392	CLOSED	2026-03-17	2026-03-20	feat(ocsf): create openshell-ocsf crate — standalone OCSF event types, formatters, and tracing layers
+393	CLOSED	2026-03-17	2026-03-23	feat(sandbox): integrate openshell-ocsf crate with dual-file output, OCSF toggle config, and log site migration
+489	MERGED	2026-03-19	2026-03-20	feat(ocsf): create openshell-ocsf crate — standalone OCSF event types, formatters, and tracing layers
+491	CLOSED	2026-03-20	2026-03-20	fix(gateway): allow adding network_policies for sandbox created without one
+544	MERGED	2026-03-23	2026-03-24	feat(sandbox): auto-detect TLS and terminate unconditionally for credential injection
+571	MERGED	2026-03-24	2026-03-24	fix(sandbox,server): fix chunk merge duplicates and OPA variable collision with overlapping policies
+618	CLOSED	2026-03-25	2026-04-16	feat(inference): multi-route proxy with alias-based model routing
+699	CLOSED	2026-03-31	2026-11-20	feat: Add formal policy verification (OpenShell Policy Prover) to Python SDK
+720	MERGED	2026-04-01	2026-04-07	feat(sandbox): integrate OCSF structured logging for sandbox events
+777	MERGED	2026-04-07	2026-04-08	refactor(server): split grpc.rs into submodules
+781	CLOSED	2026-04-08	2026-04-08	feat(prover): OpenShell Policy Prover (OPP) roadmap
+814	CLOSED	2026-04-11	2026-10-01	bug: link-local / loopback entries in allowed_ips are silently accepted but never enforced
+815	MERGED	2026-04-12	2026-04-13	fix(sandbox): validate always-blocked IPs at load time, enrich denial logs, and filter un-fixable proposals
+819	MERGED	2026-04-13	2026-04-13	fix(sandbox): harden seccomp denylist, SSRF protection, and inference policy enforcement
+825	CLOSED	2026-04-14	2026-04-20	feat: incremental policy updates via openshell policy update
+896	CLOSED	2026-04-20	2026-09-26	Enhanced Provider Management
+947	CLOSED	2026-04-23	2026-05-05	feat: add provider profile registry and policy layer composition foundation
+972	MERGED	2026-04-24	2026-04-28	refactor(server): unify policy persistence in objects table
+1022	CLOSED	2026-04-28	2026-11-20	GraphQL-aware L7 inspection: operation-type and field-level policy rules
+1038	CLOSED	2026-04-29	2026-09-17	Policy Advisor
+1059	CLOSED	2026-04-29	2026-09-21	OpenShell Policy Prover
+1062	CLOSED	2026-04-29	2026-11-20	OpenShell Agent-Driven Policy Management
+1092	CLOSED	2026-04-30	2026-05-13	feat(policy): expose sandbox-local policy.local API
+1094	CLOSED	2026-04-30	2026-05-13	feat(policy): return draft chunk ids from policy proposal submit
+1095	CLOSED	2026-04-30	2026-05-13	docs(agent): ship static sandbox policy advisor skill
+1096	CLOSED	2026-04-30	2026-05-13	feat(policy): add proposal provenance, operations, and guidance fields to proto
+1097	CLOSED	2026-04-30	2026-05-30	feat(gateway): persist and validate agent policy proposal operations
+1098	CLOSED	2026-04-30	2026-09-17	feat(tui): render policy proposal inbox metadata
+1099	CLOSED	2026-04-30	2026-06-11	feat(policy): suggest L7 scoping for known REST hosts
+1147	CLOSED	2026-05-04	2026-05-04	examples/multi-agent-notepad/demo.sh: --upload basename change leaves runner at wrong path
+1151	MERGED	2026-05-04	2026-05-09	feat: agent-driven policy management MVP
+1245	CLOSED	2026-05-07	2026-05-13	bug: TUI shows no pending rule when a denial is for an existing rule whose allowed_ips is stale
+1279	MERGED	2026-05-08	2026-05-15	fix(sandbox): exempt host gateway from SSRF block for rootless Podman
+1292	MERGED	2026-05-09	2026-05-18	feat(db) resource version cas
+1302	CLOSED	2026-05-11	2026-05-13	fix(sandbox): make peer-binary resolution netns-robust
+1315	CLOSED	2026-05-11	2026-05-15	fix(server): release dedup slot on decided draft chunks
+1323	MERGED	2026-05-12	2026-05-13	feat(policy): agent-driven policy management — the agent half
+1329	MERGED	2026-05-12	2026-05-15	fix(sandbox): remove DNS resolution from mechanistic mapper to prevent data exfiltration
+1333	CLOSED	2026-05-12	2026-05-26	mechanistic mapper: L4-only by design; retarget e2e smoke and document the split
+1354	CLOSED	2026-05-13	2026-05-22	security: per-sandbox secret binding for sandbox→gateway RPCs
+1386	CLOSED	2026-05-14	2026-08-04	feat: agent-readable policy manifest for tool/endpoint discovery
+1399	MERGED	2026-05-15	2026-05-19	refactor: deduplicate shared test helpers
+1412	MERGED	2026-05-15	2026-05-26	fix(sandbox): add mechanistic smoke test for L4 deny and document the L4/L7 split
+1431	CLOSED	2026-05-18	2026-06-16	feat(policy): extend provider attachment proposals
+1434	CLOSED	2026-05-18	2026-07-02	feat(policy): add review substrate and reviewer-agent approval path
+1435	CLOSED	2026-05-18	2026-07-02	feat(policy): define agent-oriented policy modes and safety levels
+1453	CLOSED	2026-05-19	2026-05-21	feat(policy): validate agent-authored proposals
+1457	CLOSED	2026-05-19	2026-05-19	feat(prover): harden gateway validation for effective policy and HA execution
+1480	MERGED	2026-05-20	2026-05-22	docs(sandboxes): add policy advisor guide
+1488	CLOSED	2026-05-20	2026-07-10	feat: eliminate per-gateway SQLite PVC dependency — shared Postgres or reconstructible state
+1520	CLOSED	2026-05-22	2026-10-13	feat(cli): investigate sandbox specs and openshell apply -f
+1528	MERGED	2026-05-22	2026-05-30	feat(policy): add agentic approval loop
+1555	CLOSED	2026-05-25	2026-10-01	feat: auto-populate allowed_ips for explicitly declared policy endpoints resolving to private addresses
+1560	MERGED	2026-05-25	2026-05-29	fix(sandbox): trust exact declared private endpoints
+1612	CLOSED	2026-05-28	2026-07-02	feat(gateway): multi-sandbox approval inbox via streaming proposal updates
+1614	CLOSED	2026-05-28	2026-07-02	docs: agent-driven approval loop and auto-approval mode user guide
+1636	CLOSED	2026-05-29	2026-11-20	feat(policy): revalidate pending policy proposals when effective policy changes
+1646	CLOSED	2026-06-01	2026-07-03	fix(e2e): clean up temp files in sandbox-runner on exit
+1647	MERGED	2026-06-01	2026-07-03	fix(e2e): clean up temp files in sandbox-runner on exit
+1706	CLOSED	2026-06-03	2026-10-01	feat: emulate GCE metadata server for Google SDK access in sandboxes
+1713	CLOSED	2026-06-03	2026-11-20	feat: pluggable policy sourcing via a Policy Provider subsystem
+1719	OPEN	2026-06-03	2026-11-15	Kubernetes Operator
+1731	CLOSED	2026-06-03	2026-10-20	feat(config): introduce push config delivery over the supervisor session
+1738	MERGED	2026-06-04	2026-07-21	rfc-0009: supervisor middleware
+1749	CLOSED	2026-06-04	2026-11-20	Improve OpenShell Support for HPC-style Shared Compute Environments
+1777	CLOSED	2026-06-05	2026-10-01	bug: flaky private/reserved IP detection in policy advisory security notes
+1784	MERGED	2026-06-05	2026-06-10	feat(providers): support SPIFFE-backed token grants
+1789	CLOSED	2026-06-06	2026-06-06	sandbox,server: surface per-path L7 escalations as fresh draft chunks
+1810	CLOSED	2026-06-08	2026-10-01	cleanup(supervisor-*): Cleanup supervisor crates & prepare for split-pod topology
+1824	MERGED	2026-06-09	2026-06-10	fix(policy): classify advisory private-IP notes with the canonical is_internal_ip (#1777)
+1825	CLOSED	2026-06-09	2026-10-01	Openshell Inference set multiple models
+1839	CLOSED	2026-06-09	2026-08-29	feat: audit2allow-style permissive mode for sandbox policy learning
+1842	CLOSED	2026-06-09	2026-06-30	feat(policy): support signed frozen policy bundles
+1856	CLOSED	2026-06-10	2026-08-11	feat(sandbox): add --permissive flag for audit2allow-style policy discovery
+1902	MERGED	2026-06-14	2026-06-16	feat(providers): add DeepInfra as a built-in inference provider
+1925	CLOSED	2026-06-16	2026-11-20	feat: oauth support for Claude Pro/Max subscription plans
+1929	MERGED	2026-06-16	2026-06-17	test(e2e): retry forward proxy stale policy flake
+1933	CLOSED	2026-06-16	2026-09-03	Centralized audit/event log
+1942	CLOSED	2026-06-17	2026-10-13	fix(sandbox): eliminate startup stale-policy forward proxy race
+1954	CLOSED	2026-06-17	2026-09-21	feat(supervisor): enforce supervisor session token expiry with proactive reconnect
+1955	CLOSED	2026-06-17	2026-10-20	refactor(supervisor): remove legacy supervisor control RPCs after session migration
+1991	MERGED	2026-06-24	2026-06-26	fix(policy): reserve provider rule namespace
+1994	CLOSED	2026-06-24	2026-10-01	feat: gateway inter-pod session forwarding for HA multi-replica deployments
+2027	MERGED	2026-06-26	2026-07-21	feat(supervisor-middleware): add network egress middleware
+2039	CLOSED	2026-06-29	2026-10-01	inference set --model passthrough — preserve client-supplied model in managed inference
+2107	CLOSED	2026-07-01	2026-08-17	fix(cli): display timestamps in local time instead of UTC
+2109	OPEN	2026-07-01	2026-11-29	Enterprise permission modes with managed maximum policies
+2126	MERGED	2026-07-03	2026-07-07	chore: remove deprecated --keep flag from docs, scripts, and e2e tests
+2155	MERGED	2026-07-06	2026-08-05	RFC 0005: Sandbox proxy egress adapter model
+2159	CLOSED	2026-07-07	2026-10-01	fix(sandbox): acknowledge initial policy load and expose SDK labels
+2165	CLOSED	2026-07-07	2026-11-20	Approved mechanistic policy chunk rejects itself when a denial resubmits the same endpoint (dedup upsert id aliasing in SubmitPolicyAnalysis)
+2204	OPEN	2026-07-09	2026-11-15	Use a unified mechanism for build, test, packaging, and release
+2242	MERGED	2026-07-13	2026-07-13	fix(policy): keep approved chunk when a mechanistic denial resubmits its endpoint
+2243	MERGED	2026-07-13	2026-07-21	feat(workspace): add workspace resource model with scoping, membershi…
+2265	CLOSED	2026-07-14	2026-10-05	feat(docker): supply CDI context for GPU sandboxes
+2286	CLOSED	2026-07-15	2026-10-01	feat: expose supervisor middleware registrations through Helm values
+2338	OPEN	2026-07-17	2026-09-02	fix(supervisor): opt-in reconcile of drifted sandbox state ownership (#2336)
+2340	MERGED	2026-07-17	2026-07-22	fix(server): prevent unrelated sandbox deletes from blocking deletion events
+2394	CLOSED	2026-07-21	2026-11-20	bug(prover): prove() doc comment incorrectly references severity grades
+2410	CLOSED	2026-07-22	2026-07-26	fix: assorted small validation and robustness fixes
+2416	MERGED	2026-07-22	2026-07-23	fix(policy): keep internal allowed IP proposals pending
+2421	MERGED	2026-07-22	2026-07-24	refactor(supervisor): pass agent proposal state explicitly
+2431	OPEN	2026-07-22	2026-11-15	feat(supervisor): add streaming HTTP request middleware evaluation
+2445	MERGED	2026-07-23	2026-07-30	Wire authorization into workspace model
+2447	MERGED	2026-07-23	2026-07-27	fix(cli): write exec stderr events to stderr in interactive mode
+2450	CLOSED	2026-07-23	2026-08-23	fix: assorted small validation and robustness fixes
+2460	CLOSED	2026-07-24	2026-09-21	feat(kubernetes): create SandboxClaims for matching warm pools
+2464	CLOSED	2026-07-24	2026-10-13	fix(supervisor-network): L7 endpoint validation edge cases
+2469	CLOSED	2026-07-24	2026-11-20	feat(helm): support agentgateway ingress
+2487	CLOSED	2026-07-27	2026-10-13	feat(gateway): persist expiring supervisor-presence leases for HA readiness
+2497	CLOSED	2026-07-27	2026-11-20	Prevent AddRule from implicitly widening binary-to-endpoint authorization
+2499	MERGED	2026-07-27	2026-08-10	fix(policy): prevent implicit authorization inheritance
+2508	CLOSED	2026-07-27	2026-10-13	feat(observability): OpenTelemetry span emission from the sandbox supervisor
+2518	CLOSED	2026-07-28	2026-11-20	[Bug] Supervisor does not acknowledge newer sandbox policy revisions with an unchanged policy hash
+2531	CLOSED	2026-07-28	2026-07-28	fix(supervisor-network): redact FORWARD query strings in OCSF and denials
+2557	MERGED	2026-07-30	2026-08-10	fix(sandbox): acknowledge unchanged policy revisions
+2578	CLOSED	2026-07-31	2026-09-28	feat(sandbox): reserve namespaces for supervisor control state
+2587	OPEN	2026-08-02	2026-11-20	VM sandbox SSH session disconnects with broken pipe
+2589	CLOSED	2026-08-02	2026-10-21	feat: support in-place supervisor upgrade via re-exec
+2641	OPEN	2026-08-06	2026-11-15	feat(observability): agent-level trace collection via supervisor OTLP relay
+2642	CLOSED	2026-08-06	2026-10-19	feat(observability): shared telemetry relay infrastructure for supervisor and agent traces
+2660	CLOSED	2026-08-09	2026-10-01	fix(router): NVIDIA inference provider URL path duplication causes 404
+2695	MERGED	2026-08-11	2026-08-21	docs(rfc): define stable release policy
+2715	CLOSED	2026-08-12	2026-09-14	feat(podman): honor OCI image working directories
+2737	CLOSED	2026-08-13	2026-08-18	2707 configurable uid gid range/ebusto
+2742	CLOSED	2026-08-14	2026-10-01	feat(providers): add gateway-owned xAI Grok subscription OAuth provider
+2752	CLOSED	2026-08-14	2026-10-01	process_binary_aware_network_policy: approved + reloaded draft chunks still reject matching traffic and keep re-drafting the same rule
+2775	CLOSED	2026-08-17	2026-10-05	feat(core): add CDI policy resolver
+2776	CLOSED	2026-08-17	2026-10-05	feat(sandbox): derive policy from CDI context
+2787	OPEN	2026-08-18	2026-11-15	feat(k8s): support ephemeral emptyDir-backed sandbox workspaces as an alternative to the default PVC
+2797	CLOSED	2026-08-18	2026-08-19	feat: store provider refresh credentials in credential drivers
+2801	MERGED	2026-08-19	2026-08-19	feat(providers): store refresh credentials in credential drivers
+2821	CLOSED	2026-08-20	2026-08-21	bug(policy): auto-approval leaves unmergeable proposals pending without an actionable reason
+2841	CLOSED	2026-08-20	2026-10-01	bug(policy): preflight the exact effective candidate before proposal review
+2845	CLOSED	2026-08-20	2026-11-20	feat(prover): close security-check gaps found in long-horizon adversarial testing
+2850	MERGED	2026-08-20	2026-08-21	fix(policy): validate the applicable advisor candidate
+2853	CLOSED	2026-08-20	2026-10-13	refactor(supervisor): treat sandbox workspace as immutable startup context
+2881	OPEN	2026-08-21	2026-11-25	feat(policy): native expiration / single-use bounds for approved policy grants (expires_at, max_uses)
+2905	CLOSED	2026-08-24	2026-10-13	Gateway acknowledges an MCP policy approval before the sandbox confirms it can load the resulting policy
+2908	MERGED	2026-08-24	2026-08-25	feat(tui): show persisted guidance on rejected policy chunks
+2921	CLOSED	2026-08-25	2026-09-01	Provider-covered endpoints cannot be extended through agent policy proposals
+2925	MERGED	2026-08-25	2026-09-01	test(e2e): run conformance in gateway lanes
+2935	MERGED	2026-08-25	2026-09-01	fix(policy): compose advisor proposals with provider endpoints
+2938	CLOSED	2026-08-25	2026-12-07	feat(tui): warn when a proposed endpoint is not method- and path-scoped
+2942	MERGED	2026-08-26	2026-09-16	feat(isolation): implement the RFC 0012 sandbox architecture
+2972	CLOSED	2026-08-27	2026-09-18	feat(ci): compose release qualification from targets, flows, and suites
+2977	MERGED	2026-08-27	2026-08-27	ci: build release binaries with Nix
+2992	CLOSED	2026-08-27	2026-08-27	fix(cli): print each provisioning step once in plain output
+3054	CLOSED	2026-08-31	2026-09-11	refactor(policy)!: remove deprecated NetworkBinary.harness
+3056	OPEN	2026-08-31	2026-11-15	feat(api)!: define lifecycle semantics for bidirectional streams
+3069	MERGED	2026-09-01	2026-09-01	fix(policy): ignore advisor provenance during contract inference
+3081	CLOSED	2026-09-01	2026-09-01	docs(triage): add triage duty tooling
+3092	CLOSED	2026-09-01	2026-09-30	Validate and normalize SandboxPolicy before supervisor activation
+3128	MERGED	2026-09-02	2026-09-02	test(e2e): keep lifecycle sandboxes running
+3136	MERGED	2026-09-02	2026-09-04	fix(policy): harden advisor transport proposals
+3178	CLOSED	2026-09-04	2026-10-01	test(conformance): test candidate RPMs directly
+3194	CLOSED	2026-09-04	2026-09-09	feat(inference)!: replace managed routes with providers
+3201	MERGED	2026-09-05	2026-09-05	perf(supervisor-network): cache proposal coverage by policy snapshot
+3261	CLOSED	2026-09-10	2026-09-10	fix(policy): normalize protocol names before OPA validation
+3280	CLOSED	2026-09-11	2026-10-21	feat(supervisor): netlink/syscall network setup so the privileged supervisor needs no workload-image tools
+3281	CLOSED	2026-09-11	2026-10-01	feat(supervisor): replace ip/nsenter netns+veth+route setup with rtnetlink + setns
+3282	CLOSED	2026-09-11	2026-10-01	feat(supervisor): program bypass firewall rules via nf_tables netlink instead of nft
+3285	CLOSED	2026-09-11	2026-09-15	feat(supervisor): set up sandbox netns via rtnetlink instead of ip/nsenter
+3296	OPEN	2026-09-12	2026-12-03	feat(mxc): add UI policy controls and provider credential management
+3310	CLOSED	2026-09-14	2026-09-22	tls: terminate policy field emits repeated deprecation warnings on every sandbox start instead of erroring or auto-migrating
+3331	CLOSED	2026-09-14	2026-12-02	feat(providers): add gateway-owned interactive OAuth login framework
+3358	CLOSED	2026-09-15	2026-09-20	feat(mxc): add UI policy, credentials, relay lifecycle, and proxy auth
+3388	CLOSED	2026-09-16	2026-10-30	feat(policy)!: add a public policy protobuf and keep runtime policy internal
+3391	MERGED	2026-09-16	2026-09-17	feat(providers): report applied sandbox provider changes
+3414	MERGED	2026-09-17	2026-09-22	fix(policy)!: reject unsupported TLS endpoint values
+3476	CLOSED	2026-09-19	2026-10-25	bug: align empty network binary scope semantics
+3478	CLOSED	2026-09-19	2026-09-20	ci: refresh mise lock metadata
+3480	MERGED	2026-09-19	2026-09-22	fix(mxc): reject unsupported live policy updates
+3489	CLOSED	2026-09-20	2026-09-20	Superseded: scope Windows egress by socket owner
+3498	MERGED	2026-09-20	2026-09-22	fix(server): keep Error-phase sandbox records through the prune sweep
+3501	MERGED	2026-09-20	2026-09-28	fix(server): retry provider attachment CAS conflicts
+3503	CLOSED	2026-09-21	2026-10-16	refactor(cli)!: remove community image resolution
+3546	CLOSED	2026-09-22	2026-11-20	bug(vm): gateway restart can retain stale supervisor ownership and fail sandbox recovery
+3559	OPEN	2026-09-22	2026-11-15	feat: gate stable promotion on security qualification instead of pre-release publication
+3563	MERGED	2026-09-22	2026-09-25	docs(policy): refresh policy documentation and references
+3586	CLOSED	2026-09-23	2026-09-23	ci(e2e): cover additional Linux stability suites
+3588	CLOSED	2026-09-23	2026-10-01	fix(server): avoid duplicate relay opens on reconnect
+3592	CLOSED	2026-09-23	2026-09-23	fix(policy): report transparent denials to proposal aggregator
+3596	CLOSED	2026-09-23	2026-09-23	test(policy): expect advisor overlay for new binary
+3598	CLOSED	2026-09-23	2026-09-23	fix(proxy): ignore exited socket owners and isolate middleware tests
+3604	CLOSED	2026-09-23	2026-09-23	codex/fix docker volume removal race
+3608	CLOSED	2026-09-23	2026-09-23	codex/fix sqlite workspace write contention
+3637	MERGED	2026-09-23	2026-09-28	test(e2e): run podman suite with tmachine
+3645	CLOSED	2026-09-23	2026-09-23	bug(podman): workload gets no /etc/resolv.conf under network:none, unlike Docker's nameserver 127.0.0.53
+3689	MERGED	2026-09-25	2026-09-25	fix(policy): restore policy.local and proposal conformance
+3690	MERGED	2026-09-25	2026-09-25	test(podman): close rootful userns, resource-limit, and daemon-failure CI gaps
+3698	CLOSED	2026-09-25	2026-11-20	bug: policy advisor guide files are not installed in the sandbox workload
+3699	CLOSED	2026-09-25	2026-09-25	docs: correct stale install, logging, runtime, and TCP details
+3707	MERGED	2026-09-25	2026-09-25	fix(policy): propose rules for unknown DNS hosts
+3712	OPEN	2026-09-25	2026-11-15	test(podman): run existing Podman behavioral e2e coverage in CI
+3725	CLOSED	2026-09-25	2026-09-25	fix(snap): require mTLS for the snap gateway
+3729	CLOSED	2026-09-26	2026-11-14	feat(providers): add Slack provider profile with gateway-managed rotating user tokens
+3741	MERGED	2026-09-26	2026-09-28	docs: refresh architecture and extensibility pages
+3768	OPEN	2026-09-28	2026-11-29	test(conformance): select leaf scenarios by capability
+3777	CLOSED	2026-09-28	2026-09-30	test(conformance): cover sandbox policy lifecycle
+3789	CLOSED	2026-09-28	2026-11-30	feat(driver-mxc): align default admission with MXC capabilities
+3795	CLOSED	2026-09-28	2026-11-23	test(tmachine): build and test local Snap packages
+3801	CLOSED	2026-09-28	2026-10-12	feat(podman): honor OCI image working directories
+3837	CLOSED	2026-09-29	2026-11-05	Record the approving principal on draft-chunk decisions
+3839	OPEN	2026-09-29	2026-11-29	test(conformance): add canonical main and environment capabilities
+3845	CLOSED	2026-09-29	2026-10-01	feat(otel): filter gateway traces to API requests
+3866	MERGED	2026-09-29	2026-10-12	test(conformance): run driver suites with cargo
+3877	MERGED	2026-09-29	2026-11-04	feat(metrics): add opt-in TLS and mTLS support
+3879	CLOSED	2026-09-29	2026-10-01	Oracle Cloud Infrastructure support: OCI GenAI provider profile, OCI request signing, principal refresh
+3885	CLOSED	2026-09-29	2026-09-29	feat(providers): add Oracle Cloud Infrastructure Generative AI provider profile
+3898	MERGED	2026-09-29	2026-10-16	feat(sandbox): publish and activate sandbox backend protocol
+3908	CLOSED	2026-09-29	2026-09-30	docs(first-agent): explain proposal refresh and rule approve-all
+3909	CLOSED	2026-09-29	2026-09-30	docs(install): document the gateway endpoint for WSL 2 with Docker Desktop
+3915	MERGED	2026-09-29	2026-09-30	perf(otel): stop exporting spans from steady-state polling
+3923	MERGED	2026-09-30	2026-10-01	fix(policy): refresh pending proposals when the sandbox policy changes
+3933	MERGED	2026-09-30	2026-09-30	feat(podman): honor OCI image working directories
+3965	CLOSED	2026-09-30	2026-10-21	bug(docs): workload image requirements are out of date after #2942, #3386, #3214
+3967	MERGED	2026-09-30	2026-10-29	docs(sandbox): align workload image requirements with current runtime
+3982	MERGED	2026-09-30	2026-10-07	feat(podman): honor OCI image working directories
+3984	MERGED	2026-09-30	2026-10-01	fix(gateway): delete finalized ephemeral sandboxes while connected
+3997	CLOSED	2026-09-30	2026-11-28	Example: regulated-industry agent controls
+4089	CLOSED	2026-10-01	2026-10-01	fix(cli): render rule-history timestamps as dates, not a day count
+4094	MERGED	2026-10-02	2026-10-06	fix(ssh): persist sandbox host identities
+4108	CLOSED	2026-10-02	2026-10-02	fix(policy): advance sandbox resource version on every policy revision
+4110	CLOSED	2026-10-02	2026-10-02	fix(policy): advance sandbox resource version on every policy revision
+4125	OPEN	2026-10-02	2026-11-25	fix(cli): render rule-history timestamps as dates, not a day count
+4147	MERGED	2026-10-02	2026-10-13	feat(server): scope mutation locks and bound lock waits
+4150	MERGED	2026-10-03	2026-10-06	fix(sandbox): accept local connections natively on loopback-confined sockets
+4162	CLOSED	2026-10-03	2026-10-15	ci(podman): report e2e-podman archive selected-vs-eligible coverage
+4170	OPEN	2026-10-03	2026-12-03	fix(compute): explain the root-identity rejection instead of an opaque UID/GID error
+4201	OPEN	2026-10-05	2026-11-18	feat(supervisor): signed, chained action records for middleware-evaluated requests, with a middleware evidence reference
+4204	OPEN	2026-10-05	2026-12-03	feat(gpu): derive Docker sandbox requirements from CDI specs
+4240	CLOSED	2026-10-06	2026-10-08	Sandbox-side proposal audit (CONFIG:PROPOSED and /wait decisions) names only the first endpoint
+4241	CLOSED	2026-10-06	2026-10-13	Rejecting a pending proposal (or auto-rejecting one) leaves no OCSF CONFIG:REJECTED record
+4257	CLOSED	2026-10-06	2026-10-06	fix(supervisor): isolate shorthand and OCSF log retention
+4258	MERGED	2026-10-06	2026-10-09	test(tmachine): use K3s ClusterIP, wait for gateway, add failure diagnostics
+4263	MERGED	2026-10-06	2026-10-14	fix(supervisor): rename OCSF log files from `.log` to `.jsonl`
+4275	CLOSED	2026-10-07	2026-10-28	feat(supervisor): supervisor-direct OTLP trace relay, first iteration
+4276	MERGED	2026-10-07	2026-10-28	feat(supervisor): relay agent OTLP traces to the collector
+4281	MERGED	2026-10-07	2026-10-13	fix(server): audit proposal rejections in the gateway
+4295	OPEN	2026-10-07	2026-11-14	bug(cli): --no-keep discards the sandbox audit logs; OCSF lines also flush 1-2 s after exit
+4299	OPEN	2026-10-07	2026-11-27	bug(k8s): policy set --global breaks sandbox start on the Kubernetes driver (supervisor policy push refused: policy is managed globally)
+4313	MERGED	2026-10-07	2026-10-08	fix(sandbox): audit every endpoint in a proposal
+4320	MERGED	2026-10-07	2026-10-16	feat(config): deliver gateway configuration over the supervisor session
+4326	MERGED	2026-10-08	2026-10-13	fix(prover): distinguish sibling endpoints and fail closed on solver errors
+4330	CLOSED	2026-10-08	2026-12-01	feat(mxc): add an egress-only AppContainer proxy peer
+4343	CLOSED	2026-10-08	2026-10-09	feat(middleware): add HTTP middleware protocol 2 with protocol 1 compatibility
+4406	OPEN	2026-10-11	2026-12-05	feat(supervisor): let request middleware mark a single request as pending a human decision
+4444	MERGED	2026-10-12	2026-10-13	fix(sandbox): release broker-owned listening sockets
+4446	CLOSED	2026-10-12	2026-10-12	fix(ci): use mapped NodePort for kind gateway sessions
+4480	CLOSED	2026-10-13	2026-11-25	feat(policy): report unused rules so policies can be tightened
+4498	OPEN	2026-10-13	2026-11-15	feat(config)!: make push config delivery the default and remove supervisor polling
+4505	OPEN	2026-10-13	2026-11-23	sandbox start fails after initial command exits: 'supervisor authentication bundle does not match runtime session'
+4508	CLOSED	2026-10-13	2026-11-20	bug(sdk/go): oidc_token.json format is incompatible with the CLI (expires_at/issuer/client_id)
+4536	CLOSED	2026-10-14	2026-11-03	test(conformance): organize stories into area modules
+4574	OPEN	2026-10-14	2026-12-07	feat(gateway): let an agent in a sandbox create child sandboxes (experimental first step)
+4627	OPEN	2026-10-15	2026-12-03	feat(snap): ship the VM driver in the snap and use it by default
+4629	CLOSED	2026-10-15	2026-12-07	test(conformance): run conformance suites from test plans in tmachine environments
+4656	MERGED	2026-10-16	2026-10-20	feat(sandbox): initiate supervisor connections across compute drivers
+4670	CLOSED	2026-10-16	2026-11-20	feat(services): publish authoritative supervisor ingress URLs and status
+4679	CLOSED	2026-10-17	2026-11-29	Approving an MCP rule proposal drops its `tool` and `path`, so the approved rule allows every tool
+4739	OPEN	2026-10-20	2026-11-15	Show the backend reason when it rejects a sandbox policy during Attach
+4774	MERGED	2026-10-20	2026-11-02	test(suites): port the conformance suites onto testkit and run conformance-integration on the runner
+4775	CLOSED	2026-10-20	2026-10-22	feat(runner): add the test runner, plans and tmachine Session API
+4793	OPEN	2026-10-21	2026-11-24	feat: expose current and candidate effective policies to validate-phase gateway interceptors
+4888	MERGED	2026-10-23	2026-11-02	fix(agents): apply agent manifest settings per sandbox
+4899	OPEN	2026-10-24	2026-12-06	feat(skills): add triage-submitter-profile and triage-recommend-actions, rename triage-issue
+4943	OPEN	2026-10-26	2026-12-03	feat(policy): let a `binaries` entry match only the connection-owning executable, not its descendants
+4959	MERGED	2026-10-27	2026-10-27	feat(auth): authenticate gateway-mediated application requests
+5078	MERGED	2026-10-30	2026-11-03	test(e2e): run the testkit conformance suite in the host lanes
+5101	MERGED	2026-11-01	2026-11-05	fix(network): normalize IPv4-mapped transparent TCP destinations
+5126	OPEN	2026-11-02	2026-12-02	fix(gateway): keep VM driver alive during Ctrl+C shutdown
+5127	OPEN	2026-11-02	2026-12-02	fix(vm): report local image export progress and avoid staging copy
+5128	CLOSED	2026-11-02	2026-11-02	fix(vm): select sandbox account from the active image layout
+5133	OPEN	2026-11-02	2026-12-04	fix(server): retain sandboxes across compute driver changes
+5138	CLOSED	2026-11-02	2026-11-05	feat(conformance): add the openshell-conformance program
+5179	OPEN	2026-11-03	2026-11-16	bug: isolation core robustness and unsafe-hygiene follow-ups
+5192	MERGED	2026-11-03	2026-11-06	fix(isolation): enforce workload identity invariants on deserialize
+5200	OPEN	2026-11-03	2026-12-04	feat: move the desktop compute drivers to the ai-openshell/desktop repository
+5213	MERGED	2026-11-03	2026-11-06	perf(identity): bound per-connect procfs work in binary identity resolution
+5259	CLOSED	2026-11-04	2026-11-09	feat(review): label new PRs using shared accepted-work checks
+5260	MERGED	2026-11-04	2026-11-11	feat(review): automatically label new PRs for accepted work
+5265	MERGED	2026-11-04	2026-11-19	fix(server): keep the reconcile sweep from failing a sandbox mid-start
+5271	OPEN	2026-11-04	2026-11-15	docs: Factor contributor and agent terminology out of docs and skills into a canonical glossary
+5276	OPEN	2026-11-04	2026-11-17	chore: create an invocable agent for workflow and topic labeling
+5287	OPEN	2026-11-04	2026-11-19	chore(python): migrate the Python SDK to ai-openshell/sdk-python
+5361	MERGED	2026-11-07	2026-11-25	(fix) Feat/4945 policy change closes everything
+5406	OPEN	2026-11-09	2026-12-06	feat(review): deliver managed labeling runtime and one-item runner
+5431	MERGED	2026-11-09	2026-11-13	test(conformance): port sandbox lifecycle and API e2e tests to testkit
+5436	MERGED	2026-11-10	2026-11-17	feat(supervisor): spread shared supervisors evenly across gateway replicas
+5450	MERGED	2026-11-10	2026-11-16	test(runner): generate the nextest profile from shared timeout constants
+5480	OPEN	2026-11-11	2026-12-01	chore(sdk/ts): migrate the TypeScript SDK to ai-openshell/sdk-typescript
+5528	OPEN	2026-11-12	2026-11-12	feat(policy): triangulate process, destination, and recent session activity for egress
+5546	OPEN	2026-11-13	2026-12-01	bug(network): IPv4-mapped loopback connects (::ffff:127.0.0.1) are policy-evaluated and denied, while native 127.0.0.1 and ::1 bypass policy
+5555	OPEN	2026-11-14	2026-11-14	bug(policy): agent-authored proposal is auto-rejected as "superseded" by the mechanistic denial chunk, so the reviewer loses the agent's rationale and the agent sees "rejected"
+5556	CLOSED	2026-11-14	2026-11-16	bug(cli): `openshell rule history` shows timestamps as "20770d 15:54"
+5558	MERGED	2026-11-14	2026-11-15	fix(windows): backport dependency security fixes
+5561	OPEN	2026-11-14	2026-11-30	feat(providers): add Slack provider profile with gateway-managed rotating user tokens
+5576	MERGED	2026-11-14	2026-11-17	fix(cli): show full date in rule history
+5612	MERGED	2026-11-16	2026-11-19	feat(audit): name provider, credential, config, and draft policy resources
+5617	MERGED	2026-11-16	2026-11-18	feat(docker): preserve workspace storage during stopped image updates
+5641	OPEN	2026-11-17	2026-12-07	feat: add experimental child sandboxes for sub-agents (RFC 0021)
+5657	MERGED	2026-11-17	2026-12-01	test(e2e): port provider tests from e2e/rust to testkit
+5691	MERGED	2026-11-18	2026-11-19	test(testkit): share sandbox client helpers across testkit suites
+5701	OPEN	2026-11-18	2026-11-18	Draft chunks grow without bound: GetDraftPolicy has no paging and rejected chunks cannot be cleared
+5793	MERGED	2026-11-20	2026-11-24	feat(supervisor): IPv6 policy DNS egress and NAT64-aware SSRF checks
+5841	MERGED	2026-11-20	2026-11-20	docs(rfc): pin the original policy advisor design reference
+5858	OPEN	2026-11-20	2026-12-06	feat(supervisor): relay agent OTLP logs and metrics
+5865	MERGED	2026-11-20	2026-11-24	perf(e2e): run conformance in parallel with nextest
+5867	CLOSED	2026-11-20	2026-11-23	ci: run linux branch checks on cached gke runners
+5891	MERGED	2026-11-23	2026-11-23	fix(ci): verify promoted image SBOMs with Docker
+5893	MERGED	2026-11-23	2026-11-23	ci(snap): build the snap in the snapcraft container instead of LXD
+5894	CLOSED	2026-11-23	2026-11-24	feat(drivers): launch the VM and Podman drivers with a Configure call
+5926	OPEN	2026-11-24	2026-11-30	Bug(podman): a sandbox create is rolled back while its container is still starting
+5927	CLOSED	2026-11-24	2026-11-25	bug: importing any provider profile supersedes other sandboxes' provider --wait
+5930	CLOSED	2026-11-24	2026-11-24	test(testkit): extract provider profile and configuration helpers
+5972	OPEN	2026-11-25	2026-11-25	Add RFC6761 section 6.3 support (*.localhost -> 127.0.0.1 / ::1)
+5977	MERGED	2026-11-25	2026-11-25	fix(server): keep unrelated profiles from superseding provider waits
+6029	OPEN	2026-11-27	2026-11-27	Support operator-approved binary updates in running sandboxes
+6036	OPEN	2026-11-27	2026-11-27	feat(network): let policy authors set the OCSF severity of L7 rule violations
+6049	OPEN	2026-11-28	2026-12-04	Per-sandbox SPIFFE identity for provider token grants
+6059	OPEN	2026-11-28	2026-12-04	feat(gateway): resolve the live workload for a sandbox generation
+6069	CLOSED	2026-11-29	2026-11-30	Kubernetes sandbox egress on 0.1.10 fails EIO on kernel < 6.4: every mediated connect() panics the network broker in rustix auxv init (regression from 0.1.9)
+6070	OPEN	2026-11-29	2026-12-02	feat(compute): shared supervision for external compute drivers
+6074	OPEN	2026-11-29	2026-12-07	feat(k8s): run one shared supervisor per node
+6076	MERGED	2026-11-30	2026-12-01	fix(binary-identity): resolve clock ticks without rustix auxv init
+6088	OPEN	2026-11-30	2026-12-07	feat: compose Cedar policies at the gateway (gateway-wide policies and incremental grants)
+6097	OPEN	2026-11-30	2026-11-30	feat: propose gRPC and stored policy field validation (RFC 0027)
+6098	OPEN	2026-11-30	2026-12-01	docs(rfc): propose gRPC and stored policy field validation (RFC 0027)
+6109	CLOSED	2026-12-01	2026-12-02	fix(kubernetes): compare-and-swap lifecycle writes on the bootstrap claim
+6110	CLOSED	2026-12-01	2026-12-07	feat: fence sandbox lifecycle actions with a gateway-issued epoch
+6114	OPEN	2026-12-01	2026-12-01	feat(server): reject unknown protobuf fields at ingress and in stored policies
+6162	OPEN	2026-12-02	2026-12-04	'sandbox connect' causes sandbox to hang in 'Starting' state
+6167	OPEN	2026-12-02	2026-12-07	chore: port or split the open pull requests that touch the frozen driver paths
+6180	CLOSED	2026-12-02	2026-12-08	feat: Reuse model request interpretation in OpenShell supervisor middleware
+6181	OPEN	2026-12-02	2026-12-07	bug: application route renewal fails as shared Kubernetes fleets grow
+6212	OPEN	2026-12-03	2026-12-03	policy advisor: approving an API proposal merges an inert rule (no binaries / any_binary)
+6219	MERGED	2026-12-04	2026-12-08	test(e2e): port gateway restart and additional CA tests to testkit suites
+6275	MERGED	2026-12-06	2026-12-08	fix(gator): review new commits while CI dispatch is blocked
+6307	OPEN	2026-12-07	2026-12-07	fix: keep gateway replicas from running lifecycle operations on the same sandbox
+6311	OPEN	2026-12-07	2026-12-07	fix(sandbox): allow identity-preserving setresuid and setresgid calls
+6319	OPEN	2026-12-07	2026-12-07	bug(supervisor): a gateway that blocks sandbox-authored proposals also drops the sandbox's denial summaries

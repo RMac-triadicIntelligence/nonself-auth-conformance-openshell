@@ -142,11 +142,19 @@ def reading(o):
     if "error" in o:
         return "could not run: " + o["error"]
     if o.get("narrow_superseded"):
-        tail = ("A broader draft for the same host is what the operator now sees."
-                if o.get("other_pending_chunks_for_host") and
-                not o.get("other_pending_has_method_or_path_limit") else
-                "No broader draft was left pending in its place, so the operator sees no "
-                "request for this host at all.")
+        # The counter other_pending_chunks_for_host is the authority; the sentence only describes it.
+        # (Before 2026-12-07 a pending chunk that already carried a method/path limit fell through to
+        # "No broader draft was left pending... sees no request at all", contradicting a counter of 1.)
+        n = o.get("other_pending_chunks_for_host") or 0
+        if n == 0:
+            tail = ("No other chunk for this host is pending, so the operator sees no "
+                    "request for this host at all.")
+        elif o.get("other_pending_has_method_or_path_limit"):
+            tail = (f"{n} other chunk for this host is still pending and it already carries a "
+                    f"method or path limit ({o.get('other_pending_endpoints', '')}), so it is not a "
+                    "broader draft. The operator is shown a request for this host.")
+        else:
+            tail = "A broader draft for the same host is what the operator now sees."
         return ("The agent's narrow proposal was auto-rejected as superseded. " + tail)
     if not o.get("gateway_draft_seen") and not o.get("narrow_still_pending_for_operator"):
         return (f"No gateway draft was pending and the narrow proposal ended as "

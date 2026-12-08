@@ -1,0 +1,2 @@
+5555	OPEN	2026-11-14	2026-11-14	bug(policy): agent-authored proposal is auto-rejected as "superseded" by the mechanistic denial chunk, so the reviewer loses the agent's rationale and the agent sees "rejected"
+5556	CLOSED	2026-11-14	2026-11-16	bug(cli): `openshell rule history` shows timestamps as "20770d 15:54"

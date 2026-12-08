@@ -1,0 +1,35 @@
+5641	OPEN	2026-11-17	2026-12-07	feat: add experimental child sandboxes for sub-agents (RFC 0021)
+6076	MERGED	2026-11-30	2026-12-01	fix(binary-identity): resolve clock ticks without rustix auxv init
+3689	MERGED	2026-09-25	2026-09-25	fix(policy): restore policy.local and proposal conformance
+5101	MERGED	2026-11-01	2026-11-05	fix(network): normalize IPv4-mapped transparent TCP destinations
+3741	MERGED	2026-09-26	2026-09-28	docs: refresh architecture and extensibility pages
+4656	MERGED	2026-10-16	2026-10-20	feat(sandbox): initiate supervisor connections across compute drivers
+4774	MERGED	2026-10-20	2026-11-02	test(suites): port the conformance suites onto testkit and run conformance-integration on the runner
+4263	MERGED	2026-10-06	2026-10-14	fix(supervisor): rename OCSF log files from `.log` to `.jsonl`
+4257	CLOSED	2026-10-06	2026-10-06	fix(supervisor): isolate shorthand and OCSF log retention
+3563	MERGED	2026-09-22	2026-09-25	docs(policy): refresh policy documentation and references
+2935	MERGED	2026-08-25	2026-09-01	fix(policy): compose advisor proposals with provider endpoints
+3777	CLOSED	2026-09-28	2026-09-30	test(conformance): cover sandbox policy lifecycle
+2938	CLOSED	2026-08-25	2026-12-07	feat(tui): warn when a proposed endpoint is not method- and path-scoped
+2464	CLOSED	2026-07-24	2026-10-13	fix(supervisor-network): L7 endpoint validation edge cases
+2850	MERGED	2026-08-20	2026-08-21	fix(policy): validate the applicable advisor candidate
+3984	MERGED	2026-09-30	2026-10-01	fix(gateway): delete finalized ephemeral sandboxes while connected
+2421	MERGED	2026-07-22	2026-07-24	refactor(supervisor): pass agent proposal state explicitly
+4629	CLOSED	2026-10-15	2026-12-07	test(conformance): run conformance suites from test plans in tmachine environments
+2557	MERGED	2026-07-30	2026-08-10	fix(sandbox): acknowledge unchanged policy revisions
+4094	MERGED	2026-10-02	2026-10-06	fix(ssh): persist sandbox host identities
+2531	CLOSED	2026-07-28	2026-07-28	fix(supervisor-network): redact FORWARD query strings in OCSF and denials
+1856	CLOSED	2026-06-10	2026-08-11	feat(sandbox): add --permissive flag for audit2allow-style policy discovery
+2499	MERGED	2026-07-27	2026-08-10	fix(policy): prevent implicit authorization inheritance
+1431	CLOSED	2026-05-18	2026-06-16	feat(policy): extend provider attachment proposals
+3923	MERGED	2026-09-30	2026-10-01	fix(policy): refresh pending proposals when the sandbox policy changes
+1929	MERGED	2026-06-16	2026-06-17	test(e2e): retry forward proxy stale policy flake
+1480	MERGED	2026-05-20	2026-05-22	docs(sandboxes): add policy advisor guide
+2243	MERGED	2026-07-13	2026-07-21	feat(workspace): add workspace resource model with scoping, membershi…
+1151	MERGED	2026-05-04	2026-05-09	feat: agent-driven policy management MVP
+1560	MERGED	2026-05-25	2026-05-29	fix(sandbox): trust exact declared private endpoints
+1323	MERGED	2026-05-12	2026-05-13	feat(policy): agent-driven policy management — the agent half
+2027	MERGED	2026-06-26	2026-07-21	feat(supervisor-middleware): add network egress middleware
+2155	MERGED	2026-07-06	2026-08-05	RFC 0005: Sandbox proxy egress adapter model
+1528	MERGED	2026-05-22	2026-05-30	feat(policy): add agentic approval loop
+1738	MERGED	2026-06-04	2026-07-21	rfc-0009: supervisor middleware

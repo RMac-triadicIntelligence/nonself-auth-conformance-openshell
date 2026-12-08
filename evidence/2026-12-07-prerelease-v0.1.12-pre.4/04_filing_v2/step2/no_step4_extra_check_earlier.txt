@@ -1,0 +1,20 @@
+Mon Dec  7 20:43:34 CST 2026
+$ extra check ~60+ s after submit (not part of body steps)
+Network Rules:  (version 2, 1 chunk)
+
+  Chunk: b06b42b8-3fd3-44b9-b48f-02aa6cd01e2c
+  Status: pending
+  Rule: httpbin_get_curl
+  Binary: /usr/bin/curl
+  Confidence: 75%
+  Rationale: Allow curl to GET https://httpbin.org/get
+  Prover: prover: no new findings
+  Candidate: f6ac757d0af3
+  Endpoints: httpbin.org:443 [L7 rest, allow GET /get]
+  Binaries: /usr/bin/curl
+
+Rule History:
+
+  2026-12-08 02:42:15 proposed [64f9aae3] Rule 'allow_httpbin_org_443' proposed (confidence: 65%)
+  2026-12-08 02:42:30 rejected [64f9aae3] Rule 'allow_httpbin_org_443' rejected
+  2026-12-08 02:42:30 proposed [b06b42b8] Rule 'httpbin_get_curl' proposed (confidence: 75%)

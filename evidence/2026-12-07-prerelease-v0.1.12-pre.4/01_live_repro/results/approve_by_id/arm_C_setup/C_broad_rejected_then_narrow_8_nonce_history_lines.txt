@@ -1,0 +1,2 @@
+  2026-12-08 01:41:23 proposed [d25b482e] Rule 'nsa_approve7c0ffee1' proposed (confidence: 75%)
+  2026-12-08 01:41:32 rejected [d25b482e] Rule 'nsa_approve7c0ffee1' rejected

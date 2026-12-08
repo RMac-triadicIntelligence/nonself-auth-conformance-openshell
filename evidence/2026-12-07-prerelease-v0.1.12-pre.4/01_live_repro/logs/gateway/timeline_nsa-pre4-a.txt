@@ -1,0 +1,6 @@
+# Gateway stdout timeline for sandbox nsa-pre4-a
+# source: logs/gateway/gw_pre4_stdout.log (gateway stdout, RFC3339 UTC timestamps)
+# columns: UTC | CT | raw gateway log line (request span prefix trimmed)
+
+2026-12-08 01:38:38.551 UTC | 2026-12-07 19:38:38.551 CT | openshell_server::grpc::policy: Auto-rejected pending chunk: superseded by newer submission for same (host, port, binary) sandbox_id=e9aa459d-b287-4ca4-a20e-3451b2d237fd superseded_chunk=74ed6303-468c-4fd1-b8d2-4614b2b4b990 by_chunk=c1cd68ab-fc0d-4e94-ad46-e245f684838f host=httpbin.org port=443 binary=/usr/bin/curl
+2026-12-08 01:38:38.552 UTC | 2026-12-07 19:38:38.552 CT | CONFIG:REJECTED [INFO] gateway rejected draft chunk 74ed6303-468c-4fd1-b8d2-4614b2b4b990: add-rule nsa_756de57458818dd4 endpoints=[httpbin.org:443 protocol=rest enforcement=enforce ports=1 allow=[GET /get]] binaries=[/usr/bin/curl] [chunk_id:74ed6303-468c-4fd1-b8d2-4614b2b4b990 rejection_reason:superseded\u{20}by\u{20}chunk\u{20}c1cd68ab-fc0d-4e94-ad46-e245f684838f actor:gateway:auto]

@@ -1,0 +1,23 @@
+6319	OPEN	2026-12-07	2026-12-07	bug(supervisor): a gateway that blocks sandbox-authored proposals also drops the sandbox's denial summaries
+5555	OPEN	2026-11-14	2026-11-14	bug(policy): agent-authored proposal is auto-rejected as "superseded" by the mechanistic denial chunk, so the reviewer loses the agent's rationale and the agent sees "rejected"
+5701	OPEN	2026-11-18	2026-11-18	Draft chunks grow without bound: GetDraftPolicy has no paging and rejected chunks cannot be cleared
+5972	OPEN	2026-11-25	2026-11-25	Add RFC6761 section 6.3 support (*.localhost -> 127.0.0.1 / ::1)
+4295	OPEN	2026-10-07	2026-11-14	bug(cli): --no-keep discards the sandbox audit logs; OCSF lines also flush 1-2 s after exit
+2165	CLOSED	2026-07-07	2026-11-20	Approved mechanistic policy chunk rejects itself when a denial resubmits the same endpoint (dedup upsert id aliasing in SubmitPolicyAnalysis)
+1839	CLOSED	2026-06-09	2026-08-29	feat: audit2allow-style permissive mode for sandbox policy learning
+2821	CLOSED	2026-08-20	2026-08-21	bug(policy): auto-approval leaves unmergeable proposals pending without an actionable reason
+1777	CLOSED	2026-06-05	2026-10-01	bug: flaky private/reserved IP detection in policy advisory security notes
+2921	CLOSED	2026-08-25	2026-09-01	Provider-covered endpoints cannot be extended through agent policy proposals
+814	CLOSED	2026-04-11	2026-10-01	bug: link-local / loopback entries in allowed_ips are silently accepted but never enforced
+1555	CLOSED	2026-05-25	2026-10-01	feat: auto-populate allowed_ips for explicitly declared policy endpoints resolving to private addresses
+1333	CLOSED	2026-05-12	2026-05-26	mechanistic mapper: L4-only by design; retarget e2e smoke and document the split
+205	CLOSED	2026-03-10	2026-04-30	feat: LLM-powered PolicyAdvisor agent harness for intelligent policy recommendations
+204	CLOSED	2026-03-10	2026-03-12	feat: policy recommendation plumbing — denial aggregation, transport, approval pipeline, and mechanistic recommendations
+896	CLOSED	2026-04-20	2026-09-26	Enhanced Provider Management
+825	CLOSED	2026-04-14	2026-04-20	feat: incremental policy updates via openshell policy update
+1245	CLOSED	2026-05-07	2026-05-13	bug: TUI shows no pending rule when a denial is for an existing rule whose allowed_ips is stale
+359	CLOSED	2026-03-16	2026-03-16	feat: support host wildcards and multi-port endpoints in network policies
+153	CLOSED	2026-03-06	2026-03-12	feat: sandbox-initiated policy recommendations with human-in-the-loop approval
+393	CLOSED	2026-03-17	2026-03-23	feat(sandbox): integrate openshell-ocsf crate with dual-file output, OCSF toggle config, and log site migration
+362	CLOSED	2026-03-16	2026-03-16	refactor: deduplicate L4/L7 policy logs — highest layer wins
+392	CLOSED	2026-03-17	2026-03-20	feat(ocsf): create openshell-ocsf crate — standalone OCSF event types, formatters, and tracing layers

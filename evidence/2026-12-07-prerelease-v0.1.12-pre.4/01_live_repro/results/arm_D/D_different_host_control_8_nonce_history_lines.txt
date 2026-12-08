@@ -1,0 +1,2 @@
+  2026-12-08 01:39:21 proposed [616750c6] Rule 'nsa_756de57458818dd4' proposed (confidence: 75%)
+  2026-12-08 01:39:31 rejected [616750c6] Rule 'nsa_756de57458818dd4' rejected

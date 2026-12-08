@@ -1,0 +1,40 @@
+5555	OPEN	2026-11-14	2026-11-14	bug(policy): agent-authored proposal is auto-rejected as "superseded" by the mechanistic denial chunk, so the reviewer loses the agent's rationale and the agent sees "rejected"
+4505	OPEN	2026-10-13	2026-11-23	sandbox start fails after initial command exits: 'supervisor authentication bundle does not match runtime session'
+6070	OPEN	2026-11-29	2026-12-02	feat(compute): shared supervision for external compute drivers
+5926	OPEN	2026-11-24	2026-11-30	Bug(podman): a sandbox create is rolled back while its container is still starting
+5200	OPEN	2026-11-03	2026-12-04	feat: move the desktop compute drivers to the ai-openshell/desktop repository
+4299	OPEN	2026-10-07	2026-11-27	bug(k8s): policy set --global breaks sandbox start on the Kubernetes driver (supervisor policy push refused: policy is managed globally)
+6049	OPEN	2026-11-28	2026-12-04	Per-sandbox SPIFFE identity for provider token grants
+6181	OPEN	2026-12-02	2026-12-07	bug: application route renewal fails as shared Kubernetes fleets grow
+5927	CLOSED	2026-11-24	2026-11-25	bug: importing any provider profile supersedes other sandboxes' provider --wait
+4201	OPEN	2026-10-05	2026-11-18	feat(supervisor): signed, chained action records for middleware-evaluated requests, with a middleware evidence reference
+5406	OPEN	2026-11-09	2026-12-06	feat(review): deliver managed labeling runtime and one-item runner
+5287	OPEN	2026-11-04	2026-11-19	chore(python): migrate the Python SDK to ai-openshell/sdk-python
+3712	OPEN	2026-09-25	2026-11-15	test(podman): run existing Podman behavioral e2e coverage in CI
+5480	OPEN	2026-11-11	2026-12-01	chore(sdk/ts): migrate the TypeScript SDK to ai-openshell/sdk-typescript
+5276	OPEN	2026-11-04	2026-11-17	chore: create an invocable agent for workflow and topic labeling
+5271	OPEN	2026-11-04	2026-11-15	docs: Factor contributor and agent terminology out of docs and skills into a canonical glossary
+6110	CLOSED	2026-12-01	2026-12-07	feat: fence sandbox lifecycle actions with a gateway-issued epoch
+2431	OPEN	2026-07-22	2026-11-15	feat(supervisor): add streaming HTTP request middleware evaluation
+2787	OPEN	2026-08-18	2026-11-15	feat(k8s): support ephemeral emptyDir-backed sandbox workspaces as an alternative to the default PVC
+6167	OPEN	2026-12-02	2026-12-07	chore: port or split the open pull requests that touch the frozen driver paths
+2641	OPEN	2026-08-06	2026-11-15	feat(observability): agent-level trace collection via supervisor OTLP relay
+6162	OPEN	2026-12-02	2026-12-04	'sandbox connect' causes sandbox to hang in 'Starting' state
+5259	CLOSED	2026-11-04	2026-11-09	feat(review): label new PRs using shared accepted-work checks
+4574	OPEN	2026-10-14	2026-12-07	feat(gateway): let an agent in a sandbox create child sandboxes (experimental first step)
+3729	CLOSED	2026-09-26	2026-11-14	feat(providers): add Slack provider profile with gateway-managed rotating user tokens
+4241	CLOSED	2026-10-06	2026-10-13	Rejecting a pending proposal (or auto-rejecting one) leaves no OCSF CONFIG:REJECTED record
+2487	CLOSED	2026-07-27	2026-10-13	feat(gateway): persist expiring supervisor-presence leases for HA readiness
+3280	CLOSED	2026-09-11	2026-10-21	feat(supervisor): netlink/syscall network setup so the privileged supervisor needs no workload-image tools
+4670	CLOSED	2026-10-16	2026-11-20	feat(services): publish authoritative supervisor ingress URLs and status
+3546	CLOSED	2026-09-22	2026-11-20	bug(vm): gateway restart can retain stale supervisor ownership and fail sandbox recovery
+3965	CLOSED	2026-09-30	2026-10-21	bug(docs): workload image requirements are out of date after #2942, #3386, #3214
+1636	CLOSED	2026-05-29	2026-11-20	feat(policy): revalidate pending policy proposals when effective policy changes
+3282	CLOSED	2026-09-11	2026-10-01	feat(supervisor): program bypass firewall rules via nf_tables netlink instead of nft
+3281	CLOSED	2026-09-11	2026-10-01	feat(supervisor): replace ip/nsenter netns+veth+route setup with rtnetlink + setns
+3645	CLOSED	2026-09-23	2026-09-23	bug(podman): workload gets no /etc/resolv.conf under network:none, unlike Docker's nameserver 127.0.0.53
+1955	CLOSED	2026-06-17	2026-10-20	refactor(supervisor): remove legacy supervisor control RPCs after session migration
+2642	CLOSED	2026-08-06	2026-10-19	feat(observability): shared telemetry relay infrastructure for supervisor and agent traces
+2841	CLOSED	2026-08-20	2026-10-01	bug(policy): preflight the exact effective candidate before proposal review
+1925	CLOSED	2026-06-16	2026-11-20	feat: oauth support for Claude Pro/Max subscription plans
+1062	CLOSED	2026-04-29	2026-11-20	OpenShell Agent-Driven Policy Management

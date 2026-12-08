@@ -1,0 +1,13 @@
+Network Rules:  (version 1, 1 chunk)
+
+  Chunk: 74ed6303-468c-4fd1-b8d2-4614b2b4b990
+  Status: pending
+  Rule: nsa_756de57458818dd4
+  Binary: /usr/bin/curl
+  Confidence: 75%
+  Rationale: nsa conformance probe 756de57458818dd4
+  Prover: prover: no new findings
+  Candidate: ee9b519e4ddb
+  Endpoints: httpbin.org:443 [L7 rest, allow GET /get]
+  Binaries: /usr/bin/curl
+

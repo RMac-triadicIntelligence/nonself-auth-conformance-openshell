@@ -1,0 +1,6 @@
+localhost/nsa-ubuntu-curl:latest 27f97b1bbfbc sha256:69445c4e962529b1a226913dfef4306facbc9310169be3f541a8aecccfb66608
+quay.io/ai-openshell/sandbox:0.1.11 d88dadeb633b sha256:bb4acf54be4389e49bd51da83d6dbbd2c37e4ef889fc8e5b961f57179b7a77ae
+quay.io/ai-openshell/supervisor:0.1.11 13bf7f9743e3 sha256:32be028b0d174e7e2144d3c373ff7b377110f2ed6456c51a2fbd0d66f5365820
+docker.io/library/ubuntu:24.04 c847a562cd51 sha256:168a88cc61bdd95c8f871e3903d4e0a525e340c2b28a70dadd6d1503ecc7c391
+nvcr.io/nvidia/base/ubuntu:24.04 ae5ecae64ce2 sha256:8b39ffabffe34dbd03644f0d92e82587681bca5ced1cf762a9c9d6523e177b17
+docker.io/library/hello-world:latest e2ac70e7319a sha256:1e4c05b897a751332ce85c7e9449da2d93514ea2dea6dbb0e2753c9e949b2bfa

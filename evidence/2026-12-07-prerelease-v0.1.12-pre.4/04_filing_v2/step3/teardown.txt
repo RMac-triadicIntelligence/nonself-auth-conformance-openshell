@@ -1,0 +1,5 @@
+Mon Dec  7 20:58:06 CST 2026
+$ openshell sandbox delete repro-supersede
+✓ Sandbox repro-supersede deletion accepted; cleanup is pending
+[exit=0]
+No sandboxes found.

@@ -1,0 +1,37 @@
+Mon Dec  7 19:30:13 CST 2026
+Error: lstat /home/box/.local/share/containers/storage/volumes/openshell-sandbox-a0b3fb67-0a10-491f-853f-92e496d77870-workspace/_data: no such file or directory
+db.sql
+defaultNetworkBackend
+libpod
+networks
+overlay
+overlay-containers
+overlay-images
+overlay-layers
+secrets
+storage.lock
+userns.lock
+volumes
+29
+ https://hub.docker.com/
+
+For more examples and ideas, visit:
+ https://docs.docker.com/get-started/
+
+Error: creating container storage: creating read-write layer with ID "8df5552e48ba80a025fb8fbc18e204e3041d96833373c2248022645fc5b0bce5": Stat /home/box/.local/share/containers/storage/overlay/aedc8c7b20a910792822a1979933ed0b60e90b8759e2bf3d2bd8b21f38ba8495/diff: no such file or directory
+Mon Dec  7 19:30:15 CST 2026
+/home/box/.local/share/containers/storage overlay
+missing diff: /home/box/.local/share/containers/storage/overlay/69f0f4069fdb54473d509304b0fd122208eb7aa75f32920f9e298666ea42bd90/
+missing diff: /home/box/.local/share/containers/storage/overlay/91318d5d045ecdb595f1c8b435d9e5d2611ed1e3ec523fa7a1efd6532892c4f3/
+missing diff: /home/box/.local/share/containers/storage/overlay/aedc8c7b20a910792822a1979933ed0b60e90b8759e2bf3d2bd8b21f38ba8495/
+missing diff: /home/box/.local/share/containers/storage/overlay/afc75ffb8434429d0ffa82f05267dce6b10c530747b3ce248b8bed734c0b17c5/
+missing diff: /home/box/.local/share/containers/storage/overlay/l/
+13bf7f9743e3 quay.io/ai-openshell/supervisor:0.1.11
+27f97b1bbfbc localhost/nsa-ubuntu-curl:latest
+6fef9f65b8fb quay.io/ai-openshell/sandbox:0.1.12-pre.4
+7eab401a734a quay.io/ai-openshell/supervisor:0.1.12-pre.4
+a8966e7dd20f <none>:<none>
+ae5ecae64ce2 nvcr.io/nvidia/base/ubuntu:24.04
+c847a562cd51 docker.io/library/ubuntu:24.04
+d88dadeb633b quay.io/ai-openshell/sandbox:0.1.11
+e2ac70e7319a docker.io/library/hello-world:latest

@@ -1,0 +1,13 @@
+Network Rules:  (version 1, 1 chunk)
+
+  Chunk: 2eaaab87-43c1-4c18-ae25-f34eb5bba61d
+  Status: pending
+  Rule: allow_example_com_443
+  Binary: /usr/bin/curl
+  Confidence: 65%
+  Rationale: Allow curl to connect to example.com:443 (HTTPS).
+  Prover: prover: no new findings
+  Candidate: 6bfbe72739aa
+  Endpoints: example.com:443 [L4, no HTTP method/path filter]
+  Binaries: /usr/bin/curl
+

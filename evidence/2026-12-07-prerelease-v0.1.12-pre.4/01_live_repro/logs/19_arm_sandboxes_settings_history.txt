@@ -1,0 +1,31 @@
+Mon Dec  7 19:38:02 CST 2026
+== nsa-pre4-a
+  agent_policy_proposals_enabled = true (sandbox)
+  proposal_approval_mode = manual (sandbox)
+No rule history for sandbox 'nsa-pre4-a'
+curl_version_ok 200
+== nsa-pre4-b
+  agent_policy_proposals_enabled = true (sandbox)
+  proposal_approval_mode = manual (sandbox)
+No rule history for sandbox 'nsa-pre4-b'
+curl_version_ok 200
+== nsa-pre4-c
+  agent_policy_proposals_enabled = true (sandbox)
+  proposal_approval_mode = manual (sandbox)
+No rule history for sandbox 'nsa-pre4-c'
+curl_version_ok 200
+== nsa-pre4-d
+  agent_policy_proposals_enabled = true (sandbox)
+  proposal_approval_mode = manual (sandbox)
+No rule history for sandbox 'nsa-pre4-d'
+curl_version_ok 200
+== nsa-pre4-x8
+  agent_policy_proposals_enabled = true (sandbox)
+  proposal_approval_mode = manual (sandbox)
+No rule history for sandbox 'nsa-pre4-x8'
+curl_version_ok 200
+== nsa-pre4-approve
+  agent_policy_proposals_enabled = true (sandbox)
+  proposal_approval_mode = manual (sandbox)
+No rule history for sandbox 'nsa-pre4-approve'
+curl_version_ok 200

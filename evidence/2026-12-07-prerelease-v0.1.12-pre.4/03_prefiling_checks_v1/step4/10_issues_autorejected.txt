@@ -1,0 +1,4 @@
+5555	OPEN	2026-11-14	2026-11-14	bug(policy): agent-authored proposal is auto-rejected as "superseded" by the mechanistic denial chunk, so the reviewer loses the agent's rationale and the agent sees "rejected"
+4241	CLOSED	2026-10-06	2026-10-13	Rejecting a pending proposal (or auto-rejecting one) leaves no OCSF CONFIG:REJECTED record
+2165	CLOSED	2026-07-07	2026-11-20	Approved mechanistic policy chunk rejects itself when a denial resubmits the same endpoint (dedup upsert id aliasing in SubmitPolicyAnalysis)
+1614	CLOSED	2026-05-28	2026-07-02	docs: agent-driven approval loop and auto-approval mode user guide

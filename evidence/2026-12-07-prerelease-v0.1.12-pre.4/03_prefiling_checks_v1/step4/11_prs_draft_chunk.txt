@@ -1,0 +1,21 @@
+6098	OPEN	2026-11-30	2026-12-01	docs(rfc): propose gRPC and stored policy field validation (RFC 0027)
+6114	OPEN	2026-12-01	2026-12-01	feat(server): reject unknown protobuf fields at ingress and in stored policies
+5612	MERGED	2026-11-16	2026-11-19	feat(audit): name provider, credential, config, and draft policy resources
+2737	CLOSED	2026-08-13	2026-08-18	2707 configurable uid gid range/ebusto
+1789	CLOSED	2026-06-06	2026-06-06	sandbox,server: surface per-path L7 escalations as fresh draft chunks
+1315	CLOSED	2026-05-11	2026-05-15	fix(server): release dedup slot on decided draft chunks
+2242	MERGED	2026-07-13	2026-07-13	fix(policy): keep approved chunk when a mechanistic denial resubmits its endpoint
+2340	MERGED	2026-07-17	2026-07-22	fix(server): prevent unrelated sandbox deletes from blocking deletion events
+3923	MERGED	2026-09-30	2026-10-01	fix(policy): refresh pending proposals when the sandbox policy changes
+2445	MERGED	2026-07-23	2026-07-30	Wire authorization into workspace model
+1991	MERGED	2026-06-24	2026-06-26	fix(policy): reserve provider rule namespace
+1431	CLOSED	2026-05-18	2026-06-16	feat(policy): extend provider attachment proposals
+972	MERGED	2026-04-24	2026-04-28	refactor(server): unify policy persistence in objects table
+1399	MERGED	2026-05-15	2026-05-19	refactor: deduplicate shared test helpers
+1453	CLOSED	2026-05-19	2026-05-21	feat(policy): validate agent-authored proposals
+2450	CLOSED	2026-07-23	2026-08-23	fix: assorted small validation and robustness fixes
+2243	MERGED	2026-07-13	2026-07-21	feat(workspace): add workspace resource model with scoping, membershi…
+1292	MERGED	2026-05-09	2026-05-18	feat(db) resource version cas
+777	MERGED	2026-04-07	2026-04-08	refactor(server): split grpc.rs into submodules
+1323	MERGED	2026-05-12	2026-05-13	feat(policy): agent-driven policy management — the agent half
+815	MERGED	2026-04-12	2026-04-13	fix(sandbox): validate always-blocked IPs at load time, enrich denial logs, and filter un-fixable proposals

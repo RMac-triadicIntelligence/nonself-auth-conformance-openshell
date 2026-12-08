@@ -1,0 +1,1 @@
+{"comments":0,"number":5555,"state":"OPEN","title":"bug(policy): agent-authored proposal is auto-rejected as \"superseded\" by the mechanistic denial chunk, so the reviewer loses the agent's rationale and the agent sees \"rejected\"","updatedAt":"2026-11-14T02:13:22Z"}

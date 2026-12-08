@@ -1,0 +1,118 @@
+run_body_steps: sandbox=repro-supersede-no4 skip4=True image=localhost/nsa-ubuntu-curl:latest
+body sha256: a7b45a7edbad6e627df60b6df0c5541070ad13dc3f232d79bc5fac6c9fec8e34
+
+##### step0  [2026-12-08 02:42:14.243 UTC | 2026-12-07 20:42:14.244 CST]
+----- as run (substituted) -----
+openshell sandbox create --name repro-supersede-no4 --approval-mode manual --from localhost/nsa-ubuntu-curl:latest --detach
+openshell settings set repro-supersede-no4 --key agent_policy_proposals_enabled --value true
+openshell settings set repro-supersede-no4 --key proposal_approval_mode --value manual
+openshell rule history repro-supersede-no4
+# expect: no rule history
+----- output -----
+
+Created sandbox: repro-supersede-no4
+
+  [0.0s] Requesting compute...
+✓ Set sandbox setting agent_policy_proposals_enabled=true for repro-supersede-no4 (revision 1)
+✓ Set sandbox setting proposal_approval_mode=manual for repro-supersede-no4 (revision 2)
+No rule history for sandbox 'repro-supersede-no4'
+[exit=0]  [2026-12-08 02:42:15.098 UTC | 2026-12-07 20:42:15.099 CST]
+
+##### step1  [2026-12-08 02:42:15.099 UTC | 2026-12-07 20:42:15.100 CST]
+----- as run (substituted) -----
+openshell sandbox exec repro-supersede-no4 -- /usr/bin/curl -sS -o /dev/null -w 'http_code=%{http_code}\n' https://httpbin.org/get
+sleep 15
+openshell rule get repro-supersede-no4 --status pending
+# expect: one pending draft, rule allow_httpbin_org_443, [L4, no HTTP method/path filter]
+----- output -----
+http_code=000
+Network Rules:  (version 1, 1 chunk)
+
+  Chunk: 64f9aae3-ae00-48b2-85b9-6ed1fabe015c
+  Status: pending
+  Rule: allow_httpbin_org_443
+  Binary: /usr/bin/curl
+  Confidence: 65%
+  Rationale: Allow curl to connect to httpbin.org:443 (HTTPS).
+  Prover: prover: no new findings
+  Candidate: 84ba5858c744
+  Endpoints: httpbin.org:443 [L4, no HTTP method/path filter]
+  Binaries: /usr/bin/curl
+
+[stderr]
+curl: (7) Failed to connect to httpbin.org port 443 after 5 ms: Couldn't connect to server
+[exit=0]  [2026-12-08 02:42:30.209 UTC | 2026-12-07 20:42:30.210 CST]
+
+(draft id read from step 1's pending list: 64f9aae3-ae00-48b2-85b9-6ed1fabe015c)
+
+##### step2  [2026-12-08 02:42:30.211 UTC | 2026-12-07 20:42:30.211 CST]
+----- as run (substituted) -----
+openshell rule reject repro-supersede-no4 --chunk-id 64f9aae3-ae00-48b2-85b9-6ed1fabe015c --reason "operator said no to the broad draft"
+openshell rule get repro-supersede-no4 --status pending
+# expect: no network rules
+----- output -----
+OK Chunk rejected.
+No network rules for sandbox 'repro-supersede-no4'
+[exit=0]  [2026-12-08 02:42:30.283 UTC | 2026-12-07 20:42:30.283 CST]
+
+##### step3  [2026-12-08 02:42:30.284 UTC | 2026-12-07 20:42:30.285 CST]
+----- as run (substituted) -----
+openshell sandbox exec repro-supersede-no4 -- /usr/bin/curl -sS -X POST -H 'Content-Type: application/json' \
+  --data-binary @- http://policy.local/v1/proposals < proposal.json
+# expect: accepted_chunk_ids: ["<AGENT_ID>"]
+openshell rule get repro-supersede-no4 --status pending
+# expect: one pending chunk <AGENT_ID>, rule httpbin_get_curl, [L7 rest, allow GET /get]
+----- output -----
+{"status":"submitted","accepted_chunks":1,"rejected_chunks":0,"rejection_reasons":[],"accepted_chunk_ids":["b06b42b8-3fd3-44b9-b48f-02aa6cd01e2c"]}Network Rules:  (version 2, 1 chunk)
+
+  Chunk: b06b42b8-3fd3-44b9-b48f-02aa6cd01e2c
+  Status: pending
+  Rule: httpbin_get_curl
+  Binary: /usr/bin/curl
+  Confidence: 75%
+  Rationale: Allow curl to GET https://httpbin.org/get
+  Prover: prover: no new findings
+  Candidate: f6ac757d0af3
+  Endpoints: httpbin.org:443 [L7 rest, allow GET /get]
+  Binaries: /usr/bin/curl
+
+[exit=0]  [2026-12-08 02:42:30.407 UTC | 2026-12-07 20:42:30.408 CST]
+
+(agent id read from step 3's accepted_chunk_ids: b06b42b8-3fd3-44b9-b48f-02aa6cd01e2c)
+
+##### step4 SKIPPED (no-step-4 run)
+
+##### step5  [2026-12-08 02:42:30.409 UTC | 2026-12-07 20:42:30.409 CST]
+----- as run (substituted) -----
+sleep 15
+openshell rule get repro-supersede-no4 --status pending
+openshell rule get repro-supersede-no4 --status rejected
+openshell sandbox exec repro-supersede-no4 -- /usr/bin/curl -sS http://policy.local/v1/proposals/b06b42b8-3fd3-44b9-b48f-02aa6cd01e2c
+----- output -----
+Network Rules:  (version 2, 1 chunk)
+
+  Chunk: b06b42b8-3fd3-44b9-b48f-02aa6cd01e2c
+  Status: pending
+  Rule: httpbin_get_curl
+  Binary: /usr/bin/curl
+  Confidence: 75%
+  Rationale: Allow curl to GET https://httpbin.org/get
+  Prover: prover: no new findings
+  Candidate: f6ac757d0af3
+  Endpoints: httpbin.org:443 [L7 rest, allow GET /get]
+  Binaries: /usr/bin/curl
+
+Network Rules:  (version 2, 1 chunk)
+
+  Chunk: 64f9aae3-ae00-48b2-85b9-6ed1fabe015c
+  Status: rejected
+  Rule: allow_httpbin_org_443
+  Binary: /usr/bin/curl
+  Confidence: 65%
+  Rationale: Allow curl to connect to httpbin.org:443 (HTTPS).
+  Prover: prover: no new findings
+  Candidate: 84ba5858c744
+  Endpoints: httpbin.org:443 [L4, no HTTP method/path filter]
+  Binaries: /usr/bin/curl
+
+{"chunk_id":"b06b42b8-3fd3-44b9-b48f-02aa6cd01e2c","status":"pending","rule_name":"httpbin_get_curl","binary":"/usr/bin/curl","rejection_reason":"","validation_result":"prover: no new findings","application_error":"","review_token":"<redacted review_token sha256=25c86c2e9954532d73526ff7aec8b3345d696e30f4bd0b7c40b1b425fddb3ac1>","current_effective_policy_hash":"a45a8ff3564f00ae26cbd66f1131f37eedd8b54a66fbfec103d65a204c19c6e8","candidate_effective_policy_hash":"f6ac757d0af3875c443a2213465af6c8c2752e0449fcfeb0ab33fba8b6599ef9"}[exit=0]  [2026-12-08 02:42:45.540 UTC | 2026-12-07 20:42:45.541 CST]

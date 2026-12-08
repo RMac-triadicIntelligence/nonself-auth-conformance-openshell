@@ -1,0 +1,6 @@
+Mon Dec  7 19:29:18 CST 2026
+note: first attempt failed: "unable to create socket: ... no such file or directory" (parent dir missing); created $XDG_RUNTIME_DIR/podman and retried
+total 8
+drwxr-xr-x 2 box box 4096 Dec  7 19:29 .
+drwx------ 7 box box 4096 Dec  7 19:29 ..
+srw------- 1 box box    0 Dec  7 19:29 podman.sock

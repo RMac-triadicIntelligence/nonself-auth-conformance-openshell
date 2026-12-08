@@ -1,0 +1,4 @@
+github.com
+  ✓ Logged in to github.com account RMac-triadicIntelligence (/home/box/.config/gh/hosts.yml)
+  - Active account: true
+  - Git operations protocol: https

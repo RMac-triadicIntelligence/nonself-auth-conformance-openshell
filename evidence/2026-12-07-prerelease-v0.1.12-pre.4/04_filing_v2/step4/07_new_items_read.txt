@@ -1,0 +1,20 @@
+== 6325
+6325 OPEN 2026-12-07T22:49:30Z 2026-12-07T23:29:56Z fix(drivers): skip an empty XDG_RUNTIME_DIR in socket search
+comments 1
+keywords: []
+== 6326
+6326 OPEN 2026-12-07T23:59:27Z 2026-12-08T00:18:29Z feat(server): reclaim sandbox resources orphaned by interrupted deletions
+comments 0
+keywords: ['pending']
+== 6327
+6327 OPEN 2026-12-08T00:35:21Z 2026-12-08T00:35:41Z ci: consolidate macOS Rust Branch Checks to reduce runner queueing
+comments 0
+keywords: []
+== 6328
+6328 OPEN 2026-12-08T00:35:39Z 2026-12-08T00:40:11Z ci: consolidate macOS Rust branch checks
+comments 0
+keywords: []
+== 6329
+6329 OPEN 2026-12-08T02:42:36Z 2026-12-08T02:42:50Z fix(discovery): preserve replacement fences and publish lifecycle rollbacks
+comments 0
+keywords: []

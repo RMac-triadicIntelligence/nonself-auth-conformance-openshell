@@ -1,0 +1,69 @@
+5555	OPEN	2026-11-14	2026-11-14	bug(policy): agent-authored proposal is auto-rejected as "superseded" by the mechanistic denial chunk, so the reviewer loses the agent's rationale and the agent sees "rejected"
+5927	CLOSED	2026-11-24	2026-11-25	bug: importing any provider profile supersedes other sandboxes' provider --wait
+4505	OPEN	2026-10-13	2026-11-23	sandbox start fails after initial command exits: 'supervisor authentication bundle does not match runtime session'
+6070	OPEN	2026-11-29	2026-12-02	feat(compute): shared supervision for external compute drivers
+5926	OPEN	2026-11-24	2026-11-30	Bug(podman): a sandbox create is rolled back while its container is still starting
+5200	OPEN	2026-11-03	2026-12-04	feat: move the desktop compute drivers to the ai-openshell/desktop repository
+4299	OPEN	2026-10-07	2026-11-27	bug(k8s): policy set --global breaks sandbox start on the Kubernetes driver (supervisor policy push refused: policy is managed globally)
+2204	OPEN	2026-07-09	2026-11-15	Use a unified mechanism for build, test, packaging, and release
+6049	OPEN	2026-11-28	2026-12-04	Per-sandbox SPIFFE identity for provider token grants
+6181	OPEN	2026-12-02	2026-12-07	bug: application route renewal fails as shared Kubernetes fleets grow
+4201	OPEN	2026-10-05	2026-11-18	feat(supervisor): signed, chained action records for middleware-evaluated requests, with a middleware evidence reference
+6307	OPEN	2026-12-07	2026-12-07	fix: keep gateway replicas from running lifecycle operations on the same sandbox
+5406	OPEN	2026-11-09	2026-12-06	feat(review): deliver managed labeling runtime and one-item runner
+4739	OPEN	2026-10-20	2026-11-15	Show the backend reason when it rejects a sandbox policy during Attach
+5287	OPEN	2026-11-04	2026-11-19	chore(python): migrate the Python SDK to ai-openshell/sdk-python
+3712	OPEN	2026-09-25	2026-11-15	test(podman): run existing Podman behavioral e2e coverage in CI
+5480	OPEN	2026-11-11	2026-12-01	chore(sdk/ts): migrate the TypeScript SDK to ai-openshell/sdk-typescript
+3559	OPEN	2026-09-22	2026-11-15	feat: gate stable promotion on security qualification instead of pre-release publication
+5271	OPEN	2026-11-04	2026-11-15	docs: Factor contributor and agent terminology out of docs and skills into a canonical glossary
+5276	OPEN	2026-11-04	2026-11-17	chore: create an invocable agent for workflow and topic labeling
+6110	CLOSED	2026-12-01	2026-12-07	feat: fence sandbox lifecycle actions with a gateway-issued epoch
+2431	OPEN	2026-07-22	2026-11-15	feat(supervisor): add streaming HTTP request middleware evaluation
+2787	OPEN	2026-08-18	2026-11-15	feat(k8s): support ephemeral emptyDir-backed sandbox workspaces as an alternative to the default PVC
+4498	OPEN	2026-10-13	2026-11-15	feat(config)!: make push config delivery the default and remove supervisor polling
+6167	OPEN	2026-12-02	2026-12-07	chore: port or split the open pull requests that touch the frozen driver paths
+5561	OPEN	2026-11-14	2026-11-30	feat(providers): add Slack provider profile with gateway-managed rotating user tokens
+2641	OPEN	2026-08-06	2026-11-15	feat(observability): agent-level trace collection via supervisor OTLP relay
+6162	OPEN	2026-12-02	2026-12-04	'sandbox connect' causes sandbox to hang in 'Starting' state
+5259	CLOSED	2026-11-04	2026-11-09	feat(review): label new PRs using shared accepted-work checks
+3056	OPEN	2026-08-31	2026-11-15	feat(api)!: define lifecycle semantics for bidirectional streams
+4574	OPEN	2026-10-14	2026-12-07	feat(gateway): let an agent in a sandbox create child sandboxes (experimental first step)
+3729	CLOSED	2026-09-26	2026-11-14	feat(providers): add Slack provider profile with gateway-managed rotating user tokens
+4241	CLOSED	2026-10-06	2026-10-13	Rejecting a pending proposal (or auto-rejecting one) leaves no OCSF CONFIG:REJECTED record
+2487	CLOSED	2026-07-27	2026-10-13	feat(gateway): persist expiring supervisor-presence leases for HA readiness
+3280	CLOSED	2026-09-11	2026-10-21	feat(supervisor): netlink/syscall network setup so the privileged supervisor needs no workload-image tools
+1749	CLOSED	2026-06-04	2026-11-20	Improve OpenShell Support for HPC-style Shared Compute Environments
+1954	CLOSED	2026-06-17	2026-09-21	feat(supervisor): enforce supervisor session token expiry with proactive reconnect
+4670	CLOSED	2026-10-16	2026-11-20	feat(services): publish authoritative supervisor ingress URLs and status
+3546	CLOSED	2026-09-22	2026-11-20	bug(vm): gateway restart can retain stale supervisor ownership and fail sandbox recovery
+4275	CLOSED	2026-10-07	2026-10-28	feat(supervisor): supervisor-direct OTLP trace relay, first iteration
+1062	CLOSED	2026-04-29	2026-11-20	OpenShell Agent-Driven Policy Management
+1713	CLOSED	2026-06-03	2026-11-20	feat: pluggable policy sourcing via a Policy Provider subsystem
+2165	CLOSED	2026-07-07	2026-11-20	Approved mechanistic policy chunk rejects itself when a denial resubmits the same endpoint (dedup upsert id aliasing in SubmitPolicyAnalysis)
+4508	CLOSED	2026-10-13	2026-11-20	bug(sdk/go): oidc_token.json format is incompatible with the CLI (expires_at/issuer/client_id)
+1636	CLOSED	2026-05-29	2026-11-20	feat(policy): revalidate pending policy proposals when effective policy changes
+3965	CLOSED	2026-09-30	2026-10-21	bug(docs): workload image requirements are out of date after #2942, #3386, #3214
+3282	CLOSED	2026-09-11	2026-10-01	feat(supervisor): program bypass firewall rules via nf_tables netlink instead of nft
+3281	CLOSED	2026-09-11	2026-10-01	feat(supervisor): replace ip/nsenter netns+veth+route setup with rtnetlink + setns
+3645	CLOSED	2026-09-23	2026-09-23	bug(podman): workload gets no /etc/resolv.conf under network:none, unlike Docker's nameserver 127.0.0.53
+1955	CLOSED	2026-06-17	2026-10-20	refactor(supervisor): remove legacy supervisor control RPCs after session migration
+1994	CLOSED	2026-06-24	2026-10-01	feat: gateway inter-pod session forwarding for HA multi-replica deployments
+2797	CLOSED	2026-08-18	2026-08-19	feat: store provider refresh credentials in credential drivers
+2642	CLOSED	2026-08-06	2026-10-19	feat(observability): shared telemetry relay infrastructure for supervisor and agent traces
+2841	CLOSED	2026-08-20	2026-10-01	bug(policy): preflight the exact effective candidate before proposal review
+1925	CLOSED	2026-06-16	2026-11-20	feat: oauth support for Claude Pro/Max subscription plans
+2742	CLOSED	2026-08-14	2026-10-01	feat(providers): add gateway-owned xAI Grok subscription OAuth provider
+3879	CLOSED	2026-09-29	2026-10-01	Oracle Cloud Infrastructure support: OCI GenAI provider profile, OCI request signing, principal refresh
+1719	OPEN	2026-06-03	2026-11-15	Kubernetes Operator
+2469	CLOSED	2026-07-24	2026-11-20	feat(helm): support agentgateway ingress
+2159	CLOSED	2026-07-07	2026-10-01	fix(sandbox): acknowledge initial policy load and expose SDK labels
+2286	CLOSED	2026-07-15	2026-10-01	feat: expose supervisor middleware registrations through Helm values
+2972	CLOSED	2026-08-27	2026-09-18	feat(ci): compose release qualification from targets, flows, and suites
+2589	CLOSED	2026-08-02	2026-10-21	feat: support in-place supervisor upgrade via re-exec
+2578	CLOSED	2026-07-31	2026-09-28	feat(sandbox): reserve namespaces for supervisor control state
+2039	CLOSED	2026-06-29	2026-10-01	inference set --model passthrough — preserve client-supplied model in managed inference
+1520	CLOSED	2026-05-22	2026-10-13	feat(cli): investigate sandbox specs and openshell apply -f
+1825	CLOSED	2026-06-09	2026-10-01	Openshell Inference set multiple models
+1810	CLOSED	2026-06-08	2026-10-01	cleanup(supervisor-*): Cleanup supervisor crates & prepare for split-pod topology
+3331	CLOSED	2026-09-14	2026-12-02	feat(providers): add gateway-owned interactive OAuth login framework

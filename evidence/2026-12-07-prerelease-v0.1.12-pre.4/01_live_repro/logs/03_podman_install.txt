@@ -1,0 +1,15 @@
+Mon Dec  7 19:28:11 CST 2026
+$ sudo apt-get install -y podman uidmap
+update-alternatives: using /usr/sbin/iptables-legacy to provide /usr/sbin/iptables (iptables) in auto mode
+update-alternatives: using /usr/sbin/ip6tables-legacy to provide /usr/sbin/ip6tables (ip6tables) in auto mode
+update-alternatives: using /usr/sbin/iptables-nft to provide /usr/sbin/iptables (iptables) in auto mode
+update-alternatives: using /usr/sbin/ip6tables-nft to provide /usr/sbin/ip6tables (ip6tables) in auto mode
+update-alternatives: using /usr/sbin/arptables-nft to provide /usr/sbin/arptables (arptables) in auto mode
+update-alternatives: using /usr/sbin/ebtables-nft to provide /usr/sbin/ebtables (ebtables) in auto mode
+Setting up containernetworking-plugins (1.1.1+ds1-3+b17) ...
+Processing triggers for libc-bin (2.41-12+deb13u5) ...
+exit=0
+podman version 5.4.2
+uid=1000(box) gid=1000(box) groups=1000(box)
+box:100000:65536
+box:100000:65536

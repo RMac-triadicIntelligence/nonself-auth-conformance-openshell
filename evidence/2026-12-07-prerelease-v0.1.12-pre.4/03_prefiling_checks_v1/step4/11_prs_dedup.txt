@@ -1,0 +1,21 @@
+4170	OPEN	2026-10-03	2026-12-03	fix(compute): explain the root-identity rejection instead of an opaque UID/GID error
+5192	MERGED	2026-11-03	2026-11-06	fix(isolation): enforce workload identity invariants on deserialize
+5213	MERGED	2026-11-03	2026-11-06	perf(identity): bound per-connect procfs work in binary identity resolution
+2992	CLOSED	2026-08-27	2026-08-27	fix(cli): print each provisioning step once in plain output
+3877	MERGED	2026-09-29	2026-11-04	feat(metrics): add opt-in TLS and mTLS support
+2242	MERGED	2026-07-13	2026-07-13	fix(policy): keep approved chunk when a mechanistic denial resubmits its endpoint
+1315	CLOSED	2026-05-11	2026-05-15	fix(server): release dedup slot on decided draft chunks
+3923	MERGED	2026-09-30	2026-10-01	fix(policy): refresh pending proposals when the sandbox policy changes
+1789	CLOSED	2026-06-06	2026-06-06	sandbox,server: surface per-path L7 escalations as fresh draft chunks
+2460	CLOSED	2026-07-24	2026-09-21	feat(kubernetes): create SandboxClaims for matching warm pools
+2850	MERGED	2026-08-20	2026-08-21	fix(policy): validate the applicable advisor candidate
+1323	MERGED	2026-05-12	2026-05-13	feat(policy): agent-driven policy management — the agent half
+1453	CLOSED	2026-05-19	2026-05-21	feat(policy): validate agent-authored proposals
+1902	MERGED	2026-06-14	2026-06-16	feat(providers): add DeepInfra as a built-in inference provider
+1302	CLOSED	2026-05-11	2026-05-13	fix(sandbox): make peer-binary resolution netns-robust
+4320	MERGED	2026-10-07	2026-10-16	feat(config): deliver gateway configuration over the supervisor session
+1784	MERGED	2026-06-05	2026-06-10	feat(providers): support SPIFFE-backed token grants
+222	MERGED	2026-03-11	2026-03-12	feat(policy): add policy recommendation plumbing (#204)
+2243	MERGED	2026-07-13	2026-07-21	feat(workspace): add workspace resource model with scoping, membershi…
+618	CLOSED	2026-03-25	2026-04-16	feat(inference): multi-route proxy with alias-based model routing
+2027	MERGED	2026-06-26	2026-07-21	feat(supervisor-middleware): add network egress middleware

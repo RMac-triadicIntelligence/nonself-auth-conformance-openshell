@@ -1,0 +1,28 @@
+6329	OPEN	2026-12-08T02:42:36Z	fix(discovery): preserve replacement fences and publish lifecycle rollbacks
+6328	OPEN	2026-12-08T00:35:39Z	ci: consolidate macOS Rust branch checks
+6326	OPEN	2026-12-07T23:59:27Z	feat(server): reclaim sandbox resources orphaned by interrupted deletions
+6325	OPEN	2026-12-07T22:49:30Z	fix(drivers): skip an empty XDG_RUNTIME_DIR in socket search
+6323	OPEN	2026-12-07T22:33:07Z	fix(vm): keep the driver socket within sun_path
+6321	OPEN	2026-12-07T22:03:02Z	feat(cli): accept IPv6 in policy update
+6320	OPEN	2026-12-07T21:56:23Z	fix(server): keep reconciling missing sandboxes after a lookup error
+6315	OPEN	2026-12-07T21:38:12Z	test(workloads): add privileged workload suite for Chromium, bubblewrap, and abseil-cpp
+6311	OPEN	2026-12-07T21:21:06Z	fix(sandbox): allow identity-preserving setresuid and setresgid calls
+6310	MERGED	2026-12-07T20:57:14Z	ci: save Rust and mise caches only on main
+6305	OPEN	2026-12-07T18:46:00Z	feat(observability): expose shared supervisor metrics
+6304	CLOSED	2026-12-07T18:10:58Z	fix(ci): reconcile maintainer approval on reviewed heads
+6302	OPEN	2026-12-07T17:51:40Z	refactor(k8s): reconcile warm pools on the lease holder without enabled/revision
+6300	MERGED	2026-12-07T17:32:23Z	fix(sandbox): harden privileged VM BPF LSM seal, placement, and K8s validation
+6299	OPEN	2026-12-07T17:29:39Z	perf(sandbox): materialize provider files on tmpfs and bypass O_RDONLY opens
+6295	OPEN	2026-12-07T16:43:16Z	test(sdk): make the exhausted cleanup-wait test independent of runner speed
+6289	MERGED	2026-12-07T09:58:01Z	fix(deps): update serde_json to 1.0.157
+6288	OPEN	2026-12-07T09:42:57Z	fix(core): keep group access on existing config dirs
+6287	OPEN	2026-12-07T09:14:10Z	fix(kubernetes): apply the restart policy when the agent container is OOM-killed
+6284	OPEN	2026-12-07T05:37:04Z	feat(policy): compose gateway-wide Cedar policies and deny requests on Cedar sandboxes
+6283	OPEN	2026-12-07T05:36:56Z	feat(server): add symbolic Cedar policy analysis with cvc5
+6281	OPEN	2026-12-07T02:58:52Z	fix(sandbox): answer a signal-restarted relay connect with its committed success
+6277	MERGED	2026-12-06T23:34:44Z	feat(secrets): let mTLS operators edit a secret's allowed token endpoints
+6276	OPEN	2026-12-06T21:34:32Z	fix(sandbox): report refused signal and scheduling calls correctly
+6275	MERGED	2026-12-06T17:53:17Z	fix(gator): review new commits while CI dispatch is blocked
+6273	OPEN	2026-12-06T17:02:18Z	feat(labeler): run classification in an OpenShell sandbox
+6271	OPEN	2026-12-06T15:53:48Z	fix(policy): allow read-only /sys/fs/cgroup in restrictive default policy
+6269	MERGED	2026-12-06T14:08:42Z	ci: stop unrelated label changes from cancelling gate runs

@@ -1,0 +1,6 @@
+Rule History:
+
+  2026-12-08 01:41:21 proposed [4c4fd6b0] Rule 'allow_httpbin_org_443' proposed (confidence: 65%)
+  2026-12-08 01:41:23 rejected [4c4fd6b0] Rule 'allow_httpbin_org_443' rejected
+  2026-12-08 01:41:23 proposed [d25b482e] Rule 'nsa_approve7c0ffee1' proposed (confidence: 75%)
+  2026-12-08 01:41:32 rejected [d25b482e] Rule 'nsa_approve7c0ffee1' rejected

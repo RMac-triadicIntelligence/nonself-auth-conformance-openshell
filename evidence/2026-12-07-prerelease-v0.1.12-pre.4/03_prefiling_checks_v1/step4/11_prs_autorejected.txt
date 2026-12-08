@@ -1,0 +1,2 @@
+4281	MERGED	2026-10-07	2026-10-13	fix(server): audit proposal rejections in the gateway
+1528	MERGED	2026-05-22	2026-05-30	feat(policy): add agentic approval loop

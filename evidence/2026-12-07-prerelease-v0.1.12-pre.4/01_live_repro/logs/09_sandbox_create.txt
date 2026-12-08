@@ -1,0 +1,11 @@
+Mon Dec  7 19:30:05 CST 2026
+$ openshell sandbox create --name nsa-pre4-probe --approval-mode manual --from localhost/nsa-ubuntu-curl:latest --detach
+Error:   × code: 'Internal error', message: "create sandbox failed: podman API error
+  │ (500): creating container storage: creating read-write layer with ID
+  │ \"c975fc7d886fc7ef3d6f97c1bc9019ac126480661e00c5cd8fba0cbaa8a1fbb4\":
+  │ Stat /home/box/.local/share/containers/storage/overlay/
+  │ aedc8c7b20a910792822a1979933ed0b60e90b8759e2bf3d2bd8b21f38ba8495/diff: no
+  │ such file or directory"
+
+exit=1
+No sandboxes found.
