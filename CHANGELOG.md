@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-07: restore Disclosure paragraphs in the December 7 reports
+
+- In the four reports under `evidence/2026-12-07-prerelease-v0.1.12-pre.4/`, the original Disclosure paragraphs were restored verbatim (a file name and a truncated sha256; not a secret). The byline suffix and the shortened phrase in `04_filing_v2/REPORT.md` stay as in the previous commit.
+- That folder's `README.md` and `REDACTIONS.md` were updated to match. `SHA256SUMS` and `MANIFEST.sha256` were regenerated for the changed files.
+
 ## 2026-12-07: supersede finding reported upstream; pre-release evidence added
 
 - `README.md`: "Status of disclosure" updated. As of December 3 nothing had been reported; on December 7 the supersede finding was reported upstream as https://github.com/ai-openshell/openshell/issues/6330.

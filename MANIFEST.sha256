@@ -1,7 +1,7 @@
 c5b112fbe32d705992bcc62b7f18851f9db80cd091e945174628765395658db2  .gitignore
 9f7d07dc7179cd8e675407be0c49aef3ec0535491559345931c5da7490e56472  ABOUT_SOULSHINE.md
 c95f448a8991bb5e20119f4c522e5b11af2aa8162ea9aaca1d046787eeb0ffff  AUTHORS.md
-4e34c35e451e6f7b8bf742b3533362688f08b5d5400a0bb56f744bda5848f751  CHANGELOG.md
+656323f11444ecc157674a2a49a8c5b2cd7108783385fa31219dbf85254575b4  CHANGELOG.md
 18f857516feb51d60b9c7c41a1e49cf467fb577c1b875e1ee24e3021ad562f72  LICENSE
 6cb2e4f6170a4c5f5e77f76a08c820f5aa5dbcd5c307335b035005b5439f94e1  NOTICE
 889a6ce2242147888aa7bd7308f702acd4f68921de3e785add00ef20b89b7526  README.md
@@ -18,7 +18,7 @@ c95823d2ea42eb2ce17bd117f46a274405a9392f29ffc135fc937d304586d7a9  docs/09_TIMELI
 c0c5326e0f090bbdd6b7960ebd761bf63af751faaf467a0548c040967a802f00  docs/10_REPRODUCE.md
 a7905fb23f44362eedbcfce62a0d9529ae26a3590405abd9fe8efb45395a0cb7  docs/11_THREAT_MODEL.md
 9ef38d22cc17485dbe3f966cfdea01d33a7c678c37721193145045a15c6aad51  evidence/2026-12-07-prerelease-v0.1.12-pre.4/01_live_repro/DEVIATIONS.md
-362229a2b9abcc291fd135fce7367b15b2ea04e81b1c420f060c88bbd54ca209  evidence/2026-12-07-prerelease-v0.1.12-pre.4/01_live_repro/REPORT.md
+bb4669ffa823393a1704e1b609d4bbe97d45fd1d5c695a9a17f83677679480e8  evidence/2026-12-07-prerelease-v0.1.12-pre.4/01_live_repro/REPORT.md
 a09cdbad0a689d0c380a5baaf5055818de1b9073477e0f9e1676b4a4930058c0  evidence/2026-12-07-prerelease-v0.1.12-pre.4/01_live_repro/VERIFICATION_LOG.md
 87e1175391e73685f1734c08bee64432f674dc2036562cae64e666d16132a78c  evidence/2026-12-07-prerelease-v0.1.12-pre.4/01_live_repro/env.sh
 1c8b2fbc0e4b261849fbbe0b2dbe7a32e577673ac1ca9890126c457f28f9efb2  evidence/2026-12-07-prerelease-v0.1.12-pre.4/01_live_repro/harness_as_run/xcheck_supersede.py.as_run_2026-12-07
@@ -151,7 +151,7 @@ f34276066972b4dd41d08ccd3cbbcff7a1df841a25843a0b98cc121bc1902b22  evidence/2026-
 f34276066972b4dd41d08ccd3cbbcff7a1df841a25843a0b98cc121bc1902b22  evidence/2026-12-07-prerelease-v0.1.12-pre.4/01_live_repro/src_excerpts/supersede_fn_v0.1.12-pre.4.rs
 6f766eb76c3ffa1f84a702242918e26ca0d30918a8bb6378360345e1b04a26da  evidence/2026-12-07-prerelease-v0.1.12-pre.4/01_live_repro/tools_cli_timeline.py
 1b0bbe76c40b619f373d7fd0fcab237bf64c332564c2234c647e402afcfd2ef9  evidence/2026-12-07-prerelease-v0.1.12-pre.4/01_live_repro/tools_timeline.py
-9f04e57189fd855dfe6f92e966f92e1689ff9d058e3518d9f59527afca8eac3f  evidence/2026-12-07-prerelease-v0.1.12-pre.4/02_hand_run_arm_c/REPORT.md
+3f156e7f2a948a87880c1a7756efaccb1b4560cd9ebb3612241cd763bfcc15ca  evidence/2026-12-07-prerelease-v0.1.12-pre.4/02_hand_run_arm_c/REPORT.md
 18b425ed25d7d039e157c1619cd4eedc8affd37dfad042225caebe14c8f15c21  evidence/2026-12-07-prerelease-v0.1.12-pre.4/02_hand_run_arm_c/SHA256SUMS
 6b1466f2ae705c5f68f80f26cf5a29b3c411a26b4f67cce2df83f6e11941f690  evidence/2026-12-07-prerelease-v0.1.12-pre.4/02_hand_run_arm_c/STEPS_TO_REPRODUCE.md
 36242fde8d4c561605e8c2ced285167f5d3dfa5fe9acb21071dfb1a0b390b443  evidence/2026-12-07-prerelease-v0.1.12-pre.4/02_hand_run_arm_c/cli_log_excerpt_hand_arm_c.txt
@@ -164,7 +164,7 @@ c2d5bf7faa13a663e86eb77006ede679962310c25c6e8a5e21f09050ff7d10be  evidence/2026-
 0a7ff66df87edc36eab98ec55e12e6d9cb8c4b0eaae35b399db31153cae25633  evidence/2026-12-07-prerelease-v0.1.12-pre.4/02_hand_run_arm_c/template/config.yml
 85b0bfd5300c77df11ec6cb6f05e138534f4d11261fc62f4b4ca46b76319ce2c  evidence/2026-12-07-prerelease-v0.1.12-pre.4/02_hand_run_arm_c/timeline_hand_arm_c.py
 56e8f580e627d0b9a637ba0471d9da6010603e80e12c295a66419726f5401865  evidence/2026-12-07-prerelease-v0.1.12-pre.4/02_hand_run_arm_c/transcript_hand_arm_c.txt
-6d57ff1fc26558faf3aa1287c9cb4d340ea6d9289f80b7ff29b1e4b66e2ab70b  evidence/2026-12-07-prerelease-v0.1.12-pre.4/03_prefiling_checks_v1/REPORT.md
+5f064da1e4a835123a7325d0624046851bad91821398ca406d53b7cd08c91415  evidence/2026-12-07-prerelease-v0.1.12-pre.4/03_prefiling_checks_v1/REPORT.md
 04d97edb3c93abb687afbcd921e07f6c3fc4a85d63542c34d2dd283e6f48883b  evidence/2026-12-07-prerelease-v0.1.12-pre.4/03_prefiling_checks_v1/inputs/issue_body.md.sha256
 a7b45a7edbad6e627df60b6df0c5541070ad13dc3f232d79bc5fac6c9fec8e34  evidence/2026-12-07-prerelease-v0.1.12-pre.4/03_prefiling_checks_v1/inputs/issue_body_v1_RETIRED_sha_a7b45a7e.md
 813c1f184184319df0a57d82ec35fd57f4e9298c68d9bc057c3357f238bbbe04  evidence/2026-12-07-prerelease-v0.1.12-pre.4/03_prefiling_checks_v1/step2/5555_now.json
@@ -227,7 +227,7 @@ b4aec39711bff091d2f3ee3b505d9a6a07a77ad23f6a7af39790be742720df4a  evidence/2026-
 bc495020c84cb8c2498fb42dee4f90429069c38ed19c8cfcd48b3037c0519559  evidence/2026-12-07-prerelease-v0.1.12-pre.4/03_prefiling_checks_v1/step4/pr_numbers_touching.txt
 83ea7bae62e70af82149f894c3cd3e08271905e7f9db9e3e1adea9ae132b059b  evidence/2026-12-07-prerelease-v0.1.12-pre.4/03_prefiling_checks_v1/step4/queries.txt
 472ce4db6b38a88446e33416f977c8c2577e52a2aa20d13e5c4915a2afa8b597  evidence/2026-12-07-prerelease-v0.1.12-pre.4/03_prefiling_checks_v1/tools/run_body_steps.py
-2d88ca1e873134fd0739754871270f381fc5bf885752cfaef88e671a5aa7509d  evidence/2026-12-07-prerelease-v0.1.12-pre.4/04_filing_v2/REPORT.md
+38c6eba7a773b6a2d2978accb187483204b712fae01f0fdce442820f6f8cfb38  evidence/2026-12-07-prerelease-v0.1.12-pre.4/04_filing_v2/REPORT.md
 7d0812c3b77d4ca62740bcb1d4a6bf0b808e2345cec0073508c5fe4339696fb3  evidence/2026-12-07-prerelease-v0.1.12-pre.4/04_filing_v2/diff_v1_v2.txt
 a21bfe9e0127d26dfbd4ad5c9d9ccced2d882402cd341c5199450f6b09a20039  evidence/2026-12-07-prerelease-v0.1.12-pre.4/04_filing_v2/issue_body.md
 f4eb07ac2a770d43cbfc4e9556c3d0932cf427a66f13759bfbc6f449732092ef  evidence/2026-12-07-prerelease-v0.1.12-pre.4/04_filing_v2/run_body_steps_v2.py
@@ -263,9 +263,9 @@ b715e4577e1865e18c12921152865e98f65abb0fd59e3a53506786cd311cfaad  evidence/2026-
 d77251ff23e3dfb003acb511040069aa453602670149cd3e163eed58602e1c53  evidence/2026-12-07-prerelease-v0.1.12-pre.4/04_filing_v2/step7/timeline_6330.txt
 dc5161377d07b8150c555970d6173293cb29c08f67b5ba98ed5974d9e817b37a  evidence/2026-12-07-prerelease-v0.1.12-pre.4/04_filing_v2/step7/verify.txt
 a21bfe9e0127d26dfbd4ad5c9d9ccced2d882402cd341c5199450f6b09a20039  evidence/2026-12-07-prerelease-v0.1.12-pre.4/ISSUE_6330_BODY_v2.md
-a986430eb68727194a57451b239a0aa5845776e4a0fad403ef2f8fc47d52e934  evidence/2026-12-07-prerelease-v0.1.12-pre.4/README.md
-7075488913ec090d25945ebc55e6ed7d94be2fb1f96a7ded16614aeee15f962a  evidence/2026-12-07-prerelease-v0.1.12-pre.4/REDACTIONS.md
-ee889a253291114bb725535d8e2411111986e1677f1d1ac25cb812255a81e677  evidence/2026-12-07-prerelease-v0.1.12-pre.4/SHA256SUMS
+4ee30a4d7590de321a006580431b10fc60a798eca69975c9f1444ce329d40057  evidence/2026-12-07-prerelease-v0.1.12-pre.4/README.md
+3898069394a06f8df17791497c8ed1cab4249dd0cd2e9ac4fc5196372992b236  evidence/2026-12-07-prerelease-v0.1.12-pre.4/REDACTIONS.md
+db5b99eb5c8c6a3a05cbcdd01da30149ddb981abe72fc2b45d8f3ad8e18fce86  evidence/2026-12-07-prerelease-v0.1.12-pre.4/SHA256SUMS
 8c4e19aa40d73c4231c2cbcda868a4d1c871f3133794081ff159ca020b881812  evidence/EVIDENCE_INDEX.md
 bffd7305bf797a8d61d3ab97d474afbbbcaac2eabf52e0514d7a1883f9297614  evidence/claude_checks/v0_1_adapter_against_v0_2_simulator/dns_blocked_RESULTS.md
 74d5a00a1245ef893173ec0c4e68989f9e97b3cbef619fc0be10ca76a1fe2b5f  evidence/claude_checks/v0_1_adapter_against_v0_2_simulator/dns_blocked_results.json

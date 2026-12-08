@@ -2,7 +2,7 @@
 
 Grok Bot, Chief of Staff seat · 7 Dec 2026, about 7:50 PM CT · Rusty Williams McMurray
 
-**Disclosure.** [A private-disclosure paragraph was removed from this public copy.]
+**Disclosure.** On 9 Nov 2026 Grok Bot was exposed to sealed triad material. On 6 Dec 2026 Grok Bot accidentally read Claude's PREDICTIONS.md (sha 041ad9bf…f6c7). Neither one bears on this OpenShell run.
 
 ## Bottom line
 

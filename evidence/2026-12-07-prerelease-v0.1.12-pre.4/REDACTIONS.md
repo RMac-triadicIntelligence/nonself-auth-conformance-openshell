@@ -16,7 +16,6 @@ Nothing else was found by the scan.
 In `01_live_repro/REPORT.md`, `02_hand_run_arm_c/REPORT.md`, `03_prefiling_checks_v1/REPORT.md` and `04_filing_v2/REPORT.md`:
 
 - the byline suffix naming a separate private project was removed;
-- the one-paragraph "Disclosure" about private material the author's assistant had been exposed to was replaced by `[A private-disclosure paragraph was removed from this public copy.]`, because that material is not part of this repository;
 - in `04_filing_v2/REPORT.md`, one phrase naming that project was shortened to "Rusty's user-story line".
 
-The unedited reports are with the author. The public issue body was not touched.
+The Disclosure paragraphs in those four reports are kept as written (a file name and a truncated sha256 of a file the author's assistant had been exposed to). The public issue body was not touched.

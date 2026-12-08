@@ -42,7 +42,7 @@ That contradicted its own counter, `other_pending_chunks_for_host: 1`, printed a
 - The mTLS keys and certificates of the throwaway gateway, and its state directories. They are not evidence and must not be published.
 - Partial copies of the gateway log that are exact byte-prefixes of `01_live_repro/logs/gateway/gateway_final_log_2026-12-07.log` (checked with `cmp`). The one first-start log of an earlier gateway process is kept.
 - Five of the runner's own log files whose names begin with `12_` or `13_` (two setup logs and the four `12_arm_*` command logs), and two such search-output files in `04_filing_v2/step4/`, under the repository's rule on those name prefixes. The same facts are in the arm result folders, `logs/cli_logs/` and the reports.
-- The review-and-report headers of the four reports in this folder carried a private-disclosure paragraph and a byline naming a separate private project. Those two items were removed from this public copy (see `REDACTIONS.md`). Everything else in the reports is unchanged.
+- The review-and-report headers of the four reports in this folder carried a byline naming a separate private project. That suffix was removed from this public copy (see `REDACTIONS.md`). The Disclosure paragraphs are kept as written. Everything else in the reports is unchanged.
 - The two briefs that instructed the filing run, and the large lists of open pull requests used for the duplicate search (the search commands and results are kept).
 
 ## Secret scan
