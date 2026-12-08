@@ -182,6 +182,7 @@ Expect `{'PASS': 19}`, the hash above, `19/19 killed`, and `25/25 cases met`. Ru
 | `docs/08_LIMITS_AND_OPEN_QUESTIONS.md` | What these results do not establish |
 | `docs/09_TIMELINE.md` | The day, in UTC, with a file for every line |
 | `docs/10_REPRODUCE.md` | Run it yourself |
+| `docs/11_THREAT_MODEL.md` | What adversary do the results assume, and what do they leave out? |
 
 ## What is in the repository
 
@@ -190,7 +191,7 @@ Expect `{'PASS': 19}`, the hash above, `19/19 killed`, and `25/25 cases met`. Ru
 | `harness/` | The battery v0.2: 19 probes, the reference loop, the OpenShell adapter, both mutation lanes, a simulator of the `openshell` CLI, the X8 script, and results shipped from the builder's runs |
 | `evidence/` | The four archives the runner returned, as returned apart from listed omissions, each with its original checksum list. Start at `evidence/EVIDENCE_INDEX.md` |
 | `handoff/` | The two packs the builder wrote for the runner, as shipped. The runner was assumed to have nothing |
-| `docs/` | The ten documents above |
+| `docs/` | The eleven documents above |
 | `third_party/` | OpenShell's license, because the evidence quotes its source |
 
 ## What this is not
